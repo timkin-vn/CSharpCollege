@@ -33,7 +33,17 @@ namespace Calculator.Wpf
 
         private void DotButton_Click(object sender, RoutedEventArgs e)
         {
-            ViewModel.PressOperatin(",");
+            if (DisplayLabel != null && double.TryParse(DisplayLabel.Text, out double num))
+            {
+                if (num >= 0)
+                {
+                    long result = (long)Math.Sqrt(num);
+
+                    // Сбрасываем и вводим готовый ответ корня во ViewModel
+                    ViewModel.PressClear();
+                    ViewModel.PressDigit(result.ToString());
+                }
+            }
         }
 
         private void SignButton_Click(object sender, RoutedEventArgs e)

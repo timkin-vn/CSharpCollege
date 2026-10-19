@@ -275,7 +275,7 @@
             this.DotButton.Name = "DotButton";
             this.DotButton.Size = new System.Drawing.Size(112, 91);
             this.DotButton.TabIndex = 19;
-            this.DotButton.Text = ",";
+            this.DotButton.Text = "√";
             this.DotButton.UseVisualStyleBackColor = true;
             this.DotButton.Click += new System.EventHandler(this.DotButton_Click);
             // 

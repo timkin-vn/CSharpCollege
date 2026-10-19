@@ -48,8 +48,19 @@ namespace Calculator
 
         private void DotButton_Click(object sender, EventArgs e)
         {
-            _calculatorService.PressOperation(_calculatorModel, ",");
-            DisplayResult();
+            if (double.TryParse(DisplayLabel.Text, out double num))
+            {
+                if (num >= 0)
+                {
+                    long result = (long)Math.Sqrt(num);
+
+                    _calculatorService.PressClear(_calculatorModel);
+
+                    _calculatorService.PressDigit(_calculatorModel, result.ToString());
+
+                    DisplayResult();
+                }
+            }
         }
 
         private void SignButton_Click(object sender, EventArgs e)

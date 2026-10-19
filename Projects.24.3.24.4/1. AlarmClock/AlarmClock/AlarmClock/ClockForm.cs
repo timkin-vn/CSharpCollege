@@ -78,5 +78,13 @@ namespace AlarmClock
                 Text = "Будильник";
             }
         }
+
+        private void StopAlarmButton_Click(object sender, EventArgs e)
+        {
+            _clockState.IsAlarmActive = false;
+            _clockState.IsAwakeActivated = false;
+            UpdateView();
+            MessageBox.Show("Будильник успешно отключен!", "Инфо");
+        }
     }
 }
