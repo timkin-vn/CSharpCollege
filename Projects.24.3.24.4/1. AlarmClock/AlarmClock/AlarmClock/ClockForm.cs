@@ -1,8 +1,15 @@
-﻿using System;
-using System.Media;
-using System.Windows.Forms;
-using AlarmClock.Forms;
+﻿using AlarmClock.Forms;
 using AlarmClock.Model;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Media;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace AlarmClock
 {
@@ -19,29 +26,36 @@ namespace AlarmClock
         {
             DisplayLabel.Text = DateTime.Now.ToLongTimeString();
 
-            if (_clockState.IsAlarmActive == false)
+            if (!_clockState.IsAlarmActive)
             {
                 return;
             }
 
-            if (_clockState.IsAwakeActivated == false &&
+            if (!_clockState.IsAwakeActivated &&
                 DateTime.Now.Minute == _clockState.AlarmTime.Minute &&
                 DateTime.Now.Hour == _clockState.AlarmTime.Hour)
             {
                 _clockState.IsAwakeActivated = true;
 
                 var awakeForm = new AwakeForm { ClockState = _clockState };
-                awakeForm.ShowDialog();
+                awakeForm.FormClosed += AwakeForm_FormClosed;
 
-                _clockState.IsAlarmActive = false;
-                _clockState.IsAwakeActivated = false;
-                UpdateView();
+                awakeForm.ShowDialog();
             }
 
             if (_clockState.IsSoundActive && _clockState.IsAwakeActivated)
             {
                 SystemSounds.Beep.Play();
             }
+        }
+
+        private void AwakeForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            ((Form)sender).FormClosed -= AwakeForm_FormClosed;
+
+            _clockState.IsAlarmActive = false;
+            _clockState.IsAwakeActivated = false;
+            UpdateView();
         }
 
         private void ExitButton_Click(object sender, EventArgs e)
@@ -71,7 +85,7 @@ namespace AlarmClock
         {
             if (_clockState.IsAlarmActive)
             {
-                Text = "Будильник. Ожидается срабатывание в " + _clockState.AlarmTime.ToShortTimeString();
+                Text = $"Будильник. Ожидается срабатывание в {_clockState.AlarmTime.ToShortTimeString()}";
             }
             else
             {
