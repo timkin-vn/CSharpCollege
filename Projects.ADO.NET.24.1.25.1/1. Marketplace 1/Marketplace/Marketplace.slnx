@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Marketplace.Business/Marketplace.Business.csproj" Id="1de7dc56-5a3a-4beb-9a23-05cd5d272a29" />
+  <Project Path="Marketplace.Common/Marketplace.Common.csproj" Id="7945fbb3-2b26-42bc-b4b8-db3769ab1ea9" />
+  <Project Path="Marketplace.DataAccess/Marketplace.DataAccess.csproj" Id="5685b68f-0fed-436e-8fef-b1b5fcd5ca91" />
+  <Project Path="Marketplace.UnitTests/Marketplace.UnitTests.csproj" Id="021d8373-ebfa-470f-a154-b707c769cfff" />
+  <Project Path="Marketplace.Wpf/Marketplace.Wpf.csproj" />
+</Solution>
