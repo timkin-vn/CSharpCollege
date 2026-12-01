@@ -1,0 +1,96 @@
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\CardFile.Common.dll.config
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\CardFile.Common.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\CardFile.Common.pdb
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\AutoMapper.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Bcl.HashCode.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Bcl.TimeProvider.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Extensions.Options.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Extensions.Primitives.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.IdentityModel.Logging.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.IdentityModel.Tokens.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Buffers.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Diagnostics.DiagnosticSource.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Memory.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Numerics.Vectors.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Text.Encodings.Web.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Text.Json.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Threading.Tasks.Extensions.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\AutoMapper.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Bcl.HashCode.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Bcl.TimeProvider.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Extensions.DependencyInjection.Abstractions.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Extensions.Logging.Abstractions.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Extensions.Options.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Extensions.Primitives.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.IdentityModel.Abstractions.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.IdentityModel.JsonWebTokens.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.IdentityModel.Logging.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.IdentityModel.Tokens.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Buffers.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Diagnostics.DiagnosticSource.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Memory.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Numerics.Vectors.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Text.Encodings.Web.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Text.Json.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Threading.Tasks.Extensions.xml
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\obj\Debug\CardFile.Common.csproj.AssemblyReference.cache
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\obj\Debug\CardFile.Common.csproj.CoreCompileInputs.cache
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\obj\Debug\CardFile.C61ACAD1.Up2Date
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\obj\Debug\CardFile.Common.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\obj\Debug\CardFile.Common.pdb
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\CardFile.Common.dll.config
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\CardFile.Common.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\CardFile.Common.pdb
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\AutoMapper.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Bcl.HashCode.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Bcl.TimeProvider.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Extensions.Options.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Extensions.Primitives.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.IdentityModel.Logging.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.IdentityModel.Tokens.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Buffers.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Diagnostics.DiagnosticSource.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Memory.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Numerics.Vectors.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Text.Encodings.Web.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Text.Json.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Threading.Tasks.Extensions.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\AutoMapper.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Bcl.HashCode.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Bcl.TimeProvider.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Extensions.DependencyInjection.Abstractions.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Extensions.Logging.Abstractions.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Extensions.Options.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.Extensions.Primitives.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.IdentityModel.Abstractions.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.IdentityModel.JsonWebTokens.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.IdentityModel.Logging.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\Microsoft.IdentityModel.Tokens.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Buffers.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Diagnostics.DiagnosticSource.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Memory.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Numerics.Vectors.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Text.Encodings.Web.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Text.Json.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\bin\Debug\System.Threading.Tasks.Extensions.xml
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\obj\Debug\CardFile.Common.csproj.AssemblyReference.cache
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\obj\Debug\CardFile.Common.csproj.CoreCompileInputs.cache
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\obj\Debug\CardFile.C61ACAD1.Up2Date
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\obj\Debug\CardFile.Common.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\obj\Debug\CardFile.Common.pdb
