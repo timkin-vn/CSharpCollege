@@ -1,0 +1,72 @@
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image1.jpg
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image3.jpg
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image4.jpg
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image5.jpg
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image7.jpg
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\AlarmClock.exe.config
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\AlarmClock.exe
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\AlarmClock.pdb
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.csproj.AssemblyReference.cache
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.AlarmClockForm.resources
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.Forms.AboutForm.resources
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.Forms.AwakeForm.resources
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.Forms.SettingsForm.resources
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.Properties.Resources.resources
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.csproj.GenerateResource.cache
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.csproj.CoreCompileInputs.cache
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.exe
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.pdb
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image1.jpg
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image3.jpg
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image4.jpg
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image5.jpg
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image7.jpg
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\AlarmClock.exe.config
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\AlarmClock.exe
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\AlarmClock.pdb
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.csproj.AssemblyReference.cache
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.AlarmClockForm.resources
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.Forms.AboutForm.resources
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.Forms.AwakeForm.resources
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.Forms.SettingsForm.resources
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.Properties.Resources.resources
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.csproj.GenerateResource.cache
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.csproj.CoreCompileInputs.cache
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.exe
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.pdb
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image1.jpg
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image3.jpg
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image4.jpg
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image5.jpg
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image7.jpg
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\AlarmClock.exe.config
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\AlarmClock.exe
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\AlarmClock.pdb
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.csproj.AssemblyReference.cache
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.AlarmClockForm.resources
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.Forms.AboutForm.resources
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.Forms.AwakeForm.resources
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.Forms.SettingsForm.resources
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.Properties.Resources.resources
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.csproj.GenerateResource.cache
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.csproj.CoreCompileInputs.cache
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.exe
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.pdb
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image1.jpg
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image3.jpg
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image4.jpg
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image5.jpg
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\Images\Image7.jpg
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\AlarmClock.exe.config
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\AlarmClock.exe
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\bin\Debug\AlarmClock.pdb
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.csproj.AssemblyReference.cache
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.AlarmClockForm.resources
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.Forms.AboutForm.resources
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.Forms.AwakeForm.resources
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.Forms.SettingsForm.resources
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.Properties.Resources.resources
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.csproj.GenerateResource.cache
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.csproj.CoreCompileInputs.cache
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.exe
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\1. AlarmClock\AlarmClock\AlarmClock\obj\Debug\AlarmClock.pdb

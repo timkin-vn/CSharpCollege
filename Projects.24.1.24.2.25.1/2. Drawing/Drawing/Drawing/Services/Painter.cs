@@ -1,10 +1,7 @@
 ﻿using Drawing.Models;
-using System;
-using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Drawing.Services
 {
@@ -30,6 +27,7 @@ namespace Drawing.Services
         public void Paint(Graphics g)
         {
             _graphics = g;
+            _graphics.SmoothingMode = SmoothingMode.AntiAlias;
 
             _builder.DrawPicture(this);
 
