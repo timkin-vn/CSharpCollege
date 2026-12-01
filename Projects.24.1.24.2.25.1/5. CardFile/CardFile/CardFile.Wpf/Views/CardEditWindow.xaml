@@ -5,76 +5,97 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:CardFile.Wpf.Views" xmlns:viewmodels="clr-namespace:CardFile.Wpf.ViewModels"
         mc:Ignorable="d"
-        Title="Правка карточки" Height="350" Width="450" ResizeMode="NoResize">
+        Title="Карточка фильма в афише" Height="520" Width="480" ResizeMode="NoResize"
+        Background="#0B0F19" Foreground="#F8FAFC" WindowStartupLocation="CenterScreen">
+
     <Window.DataContext>
         <viewmodels:CardViewModel />
     </Window.DataContext>
-    
-    <Grid>
+
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,6"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#131A2A"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="CaretBrush" Value="White"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Margin" Value="0,5"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="22">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition />
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition />
+            <ColumnDefinition Width="155"/>
+            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <TextBlock Grid.Row="0" Grid.Column="0" Text="Фамилия:" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="5" />
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Название фильма:"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding LastName}"/>
 
-        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding LastName}" VerticalAlignment="Center" HorizontalAlignment="Left" Width="200" Margin="5" />
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Жанр:"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding FirstName}"/>
 
-        <TextBlock Grid.Row="1" Grid.Column="0" Text="Имя:" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="5" />
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Режиссёр:"/>
+        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding MiddleName}"/>
 
-        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding FirstName}" VerticalAlignment="Center" HorizontalAlignment="Left" Width="200" Margin="5" />
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Мировая премьера:"/>
+        <DatePicker Grid.Row="3" Grid.Column="1" SelectedDate="{Binding BirthDate}" Margin="0,5"/>
 
-        <TextBlock Grid.Row="2" Grid.Column="0" Text="Отчество:" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="5" />
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Кинотеатр / Зал:"/>
+        <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding Department}"/>
 
-        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding MiddleName}" VerticalAlignment="Center" HorizontalAlignment="Left" Width="200" Margin="5" />
+        <TextBlock Grid.Row="5" Grid.Column="0" Text="Формат (IMAX / 3D):"/>
+        <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding Position}"/>
 
-        <TextBlock Grid.Row="3" Grid.Column="0" Text="Дата рождения:" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="5" />
+        <TextBlock Grid.Row="6" Grid.Column="0" Text="Начало проката:"/>
+        <DatePicker Grid.Row="6" Grid.Column="1" SelectedDate="{Binding EmploymentDate}" Margin="0,5"/>
 
-        <DatePicker Grid.Row="3" Grid.Column="1" SelectedDate="{Binding BirthDate}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="5" />
-
-        <TextBlock Grid.Row="4" Grid.Column="0" Text="Подраздение:" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="5" />
-
-        <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding Department}" VerticalAlignment="Center" HorizontalAlignment="Left" Width="200" Margin="5" />
-
-        <TextBlock Grid.Row="5" Grid.Column="0" Text="Должность:" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="5" />
-
-        <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding Position}" VerticalAlignment="Center" HorizontalAlignment="Left" Width="200" Margin="5" />
-
-        <TextBlock Grid.Row="6" Grid.Column="0" Text="Дата трудоустройства:" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="5" />
-
-        <DatePicker Grid.Row="6" Grid.Column="1" SelectedDate="{Binding EmploymentDate}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="5" />
-
-        <TextBlock Grid.Row="7" Grid.Column="0" Text="Дата увольнения:" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="5" />
-
-        <StackPanel Grid.Row="7" Grid.Column="1" Orientation="Horizontal">
-            <DatePicker SelectedDate="{Binding DismissalDate}" IsEnabled="{Binding IsDismissalDateEnabled}" VerticalAlignment="Center" Margin="5" />
-
-            <CheckBox VerticalAlignment="Center" IsChecked="{Binding IsWorkingTillNow}" Margin="5" Checked="IsWorkingTillNowCheckBox_Checked" Unchecked="IsWorkingTillNowCheckBox_Unchecked">
-                <TextBlock Text="Работает до сих пор" VerticalAlignment="Center" />
+        <TextBlock Grid.Row="7" Grid.Column="0" Text="Окончание проката:"/>
+        <StackPanel Grid.Row="7" Grid.Column="1" Orientation="Vertical" Margin="0,4">
+            <DatePicker SelectedDate="{Binding DismissalDate}" IsEnabled="{Binding IsDismissalDateEnabled}"/>
+            <CheckBox IsChecked="{Binding IsWorkingTillNow}" Foreground="#34D399" Margin="0,6,0,0"
+                      Checked="IsWorkingTillNowCheckBox_Checked" Unchecked="IsWorkingTillNowCheckBox_Unchecked">
+                <TextBlock Text="Фильм сейчас в прокате" Foreground="#34D399" Margin="0"/>
             </CheckBox>
         </StackPanel>
 
-        <TextBlock Grid.Row="8" Grid.Column="0" Text="Оклад:" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="5" />
+        <TextBlock Grid.Row="8" Grid.Column="0" Text="Цена билета (₽):"/>
+        <TextBox Grid.Row="8" Grid.Column="1" Text="{Binding Salary}"/>
 
-        <TextBox Grid.Row="8" Grid.Column="1" Text="{Binding Salary}" VerticalAlignment="Center" HorizontalAlignment="Left" Width="200" Margin="5" />
+        <TextBlock Grid.Row="9" Grid.Column="0" Text="Возрастной рейтинг:"/>
+        <TextBox Grid.Row="9" Grid.Column="1" Text="{Binding Email}"/>
 
-        <StackPanel Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
-            <Button Content="OK" Padding="5" Margin="5" Click="OkButton_Click" />
-
-            <Button Content="Отмена" Padding="5" Margin="5" Click="CancelButton_Click" />
+        <StackPanel Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal"
+                    HorizontalAlignment="Right" VerticalAlignment="Bottom">
+            <Button Content="Очистить" Padding="14,7" Margin="0,0,8,0" Background="#1E293B" Foreground="White"
+                    BorderThickness="0" Cursor="Hand" Click="ClearButton_Click"/>
+            <Button Content="Сохранить" Padding="18,7" Margin="0,0,8,0" Background="#E11D48" Foreground="White"
+                    FontWeight="Bold" BorderThickness="0" Cursor="Hand" Click="OkButton_Click"/>
+            <Button Content="Отмена" Padding="14,7" Background="#334155" Foreground="White"
+                    BorderThickness="0" Cursor="Hand" Click="CancelButton_Click"/>
         </StackPanel>
     </Grid>
 </Window>

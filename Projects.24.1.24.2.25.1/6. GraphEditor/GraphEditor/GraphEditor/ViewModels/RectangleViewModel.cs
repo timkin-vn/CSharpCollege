@@ -1,168 +1,55 @@
 ﻿using GraphEditor.Business.Models;
-using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace GraphEditor.ViewModels
 {
     internal class RectangleViewModel
     {
-        public int Dx { get; set; }
+        private const int MarkerSize = 8;
 
-        public int Dy { get; set; }
+        public Rectangle Rectangle { get; set; }
 
-        public int Left { get; set; }
+        public ShapeType ShapeType { get; set; }
 
-        public int Top { get; set; }
+        public Color FillColor { get; set; }
 
-        public int Width { get; set; }
+        public Color BorderColor { get; set; }
 
-        public int Height { get; set; }
-
-        public int Right => Left + Width;
-
-        public int Bottom => Top + Height;
-
-        public EditMode EditMode { get; set; }
-
-        public Color FillColor { get; set; } = Color.Yellow;
-
-        public Color BorderColor { get; set; } = Color.Blue;
-
-        public IEnumerable<MarkerViewModel> Markers => new[]
+        public IEnumerable<MarkerViewModel> Markers
         {
-            new MarkerViewModel
+            get
             {
-                Rectangle = new Rectangle
-                {
-                    X = Left - MarkerViewModel.MarkerHalfSize,
-                    Y = Top - MarkerViewModel.MarkerHalfSize,
-                    Width = MarkerViewModel.MarkerHalfSize * 2,
-                    Height = MarkerViewModel.MarkerHalfSize * 2,
-                },
-                IsActive = false,
-                EditMode = EditMode.ResizeTL,
-                Cursor = Cursors.SizeNWSE,
-            },
-            new MarkerViewModel
-            {
-                Rectangle = new Rectangle
-                {
-                    X = (Left + Right) / 2 - MarkerViewModel.MarkerHalfSize,
-                    Y = Top - MarkerViewModel.MarkerHalfSize,
-                    Width = MarkerViewModel.MarkerHalfSize * 2,
-                    Height = MarkerViewModel.MarkerHalfSize * 2,
-                },
-                IsActive = false,
-                EditMode = EditMode.ResizeT,
-                Cursor = Cursors.SizeNS,
-            },
-            new MarkerViewModel
-            {
-                Rectangle = new Rectangle
-                {
-                    X = Right - MarkerViewModel.MarkerHalfSize,
-                    Y = Top - MarkerViewModel.MarkerHalfSize,
-                    Width = MarkerViewModel.MarkerHalfSize * 2,
-                    Height = MarkerViewModel.MarkerHalfSize * 2,
-                },
-                IsActive = false,
-                EditMode = EditMode.ResizeTR,
-                Cursor = Cursors.SizeNESW,
-            },
-            new MarkerViewModel
-            {
-                Rectangle = new Rectangle
-                {
-                    X = Right - MarkerViewModel.MarkerHalfSize,
-                    Y = (Top + Bottom) /2 - MarkerViewModel.MarkerHalfSize,
-                    Width = MarkerViewModel.MarkerHalfSize * 2,
-                    Height = MarkerViewModel.MarkerHalfSize * 2,
-                },
-                IsActive = true,
-                EditMode = EditMode.ResizeR,
-                Cursor = Cursors.SizeWE,
-            },
-            new MarkerViewModel
-            {
-                Rectangle = new Rectangle
-                {
-                    X = Right - MarkerViewModel.MarkerHalfSize,
-                    Y = Bottom - MarkerViewModel.MarkerHalfSize,
-                    Width = MarkerViewModel.MarkerHalfSize * 2,
-                    Height = MarkerViewModel.MarkerHalfSize * 2,
-                },
-                IsActive = true,
-                EditMode = EditMode.ResizeBR,
-                Cursor = Cursors.SizeNWSE,
-            },
-            new MarkerViewModel
-            {
-                Rectangle = new Rectangle
-                {
-                    X = (Left + Right) / 2 - MarkerViewModel.MarkerHalfSize,
-                    Y = Bottom - MarkerViewModel.MarkerHalfSize,
-                    Width = MarkerViewModel.MarkerHalfSize * 2,
-                    Height = MarkerViewModel.MarkerHalfSize * 2,
-                },
-                IsActive = false,
-                EditMode = EditMode.ResizeB,
-                Cursor = Cursors.SizeNS,
-            },
-            new MarkerViewModel
-            {
-                Rectangle = new Rectangle
-                {
-                    X = Left - MarkerViewModel.MarkerHalfSize,
-                    Y = Bottom - MarkerViewModel.MarkerHalfSize,
-                    Width = MarkerViewModel.MarkerHalfSize * 2,
-                    Height = MarkerViewModel.MarkerHalfSize * 2,
-                },
-                IsActive = false,
-                EditMode = EditMode.ResizeBL,
-                Cursor = Cursors.SizeNESW,
-            },
-            new MarkerViewModel
-            {
-                Rectangle = new Rectangle
-                {
-                    X = Left - MarkerViewModel.MarkerHalfSize,
-                    Y = (Top + Bottom) /2 - MarkerViewModel.MarkerHalfSize,
-                    Width = MarkerViewModel.MarkerHalfSize * 2,
-                    Height = MarkerViewModel.MarkerHalfSize * 2,
-                },
-                IsActive = false,
-                EditMode = EditMode.ResizeL,
-                Cursor = Cursors.SizeWE,
-            },
-        };
+                int half = MarkerSize / 2;
+                int midX = Rectangle.Left + Rectangle.Width / 2 - half;
+                int midY = Rectangle.Top + Rectangle.Height / 2 - half;
+                int left = Rectangle.Left - half;
+                int right = Rectangle.Right - half;
+                int top = Rectangle.Top - half;
+                int bottom = Rectangle.Bottom - half;
 
-        public Rectangle Rectangle => new Rectangle
-        {
-            X = Width < 0 ? Left + Width : Left,
-            Y = Height < 0 ? Top + Height : Top,
-            Width = Width < 0 ? -Width : Width,
-            Height = Height < 0 ? -Height : Height,
-        };
+                return new[]
+                {
+                    new MarkerViewModel { EditMode = EditMode.ResizeTL, Cursor = Cursors.SizeNWSE, Rectangle = new Rectangle(left, top, MarkerSize, MarkerSize) },
+                    new MarkerViewModel { EditMode = EditMode.ResizeT,  Cursor = Cursors.SizeNS,   Rectangle = new Rectangle(midX, top, MarkerSize, MarkerSize) },
+                    new MarkerViewModel { EditMode = EditMode.ResizeTR, Cursor = Cursors.SizeNESW, Rectangle = new Rectangle(right, top, MarkerSize, MarkerSize) },
+                    new MarkerViewModel { EditMode = EditMode.ResizeR,  Cursor = Cursors.SizeWE,   Rectangle = new Rectangle(right, midY, MarkerSize, MarkerSize) },
+                    new MarkerViewModel { EditMode = EditMode.ResizeBR, Cursor = Cursors.SizeNWSE, Rectangle = new Rectangle(right, bottom, MarkerSize, MarkerSize) },
+                    new MarkerViewModel { EditMode = EditMode.ResizeB,  Cursor = Cursors.SizeNS,   Rectangle = new Rectangle(midX, bottom, MarkerSize, MarkerSize) },
+                    new MarkerViewModel { EditMode = EditMode.ResizeBL, Cursor = Cursors.SizeNESW, Rectangle = new Rectangle(left, bottom, MarkerSize, MarkerSize) },
+                    new MarkerViewModel { EditMode = EditMode.ResizeL,  Cursor = Cursors.SizeWE,   Rectangle = new Rectangle(left, midY, MarkerSize, MarkerSize) },
+                };
+            }
+        }
 
-        public static RectangleViewModel FromBusiness(RectangleModel model)
-        {
-            return new RectangleViewModel
+        public static RectangleViewModel FromBusiness(RectangleModel model) =>
+            new RectangleViewModel
             {
-                Left = model.Left,
-                Top = model.Top,
-                Width = model.Width,
-                Height = model.Height,
-                EditMode = model.EditMode,
+                Rectangle = new Rectangle(model.Left, model.Top, model.Width, model.Height),
+                ShapeType = model.ShapeType,
                 FillColor = model.FillColor,
                 BorderColor = model.BorderColor,
-                Dx = model.Dx,
-                Dy = model.Dy,
             };
-        }
     }
 }

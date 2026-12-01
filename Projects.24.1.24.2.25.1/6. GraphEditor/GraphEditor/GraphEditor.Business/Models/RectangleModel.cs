@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Drawing;
 
 namespace GraphEditor.Business.Models
 {
@@ -27,13 +22,15 @@ namespace GraphEditor.Business.Models
 
         public EditMode EditMode { get; set; }
 
+        public ShapeType ShapeType { get; set; } = ShapeType.Rectangle;
+
         public Color FillColor { get; set; } = Color.Yellow;
 
         public Color BorderColor { get; set; } = Color.Blue;
 
         public bool IsInside(PointModel loc) =>
             loc.X >= Left && loc.X <= Right &&
-                loc.Y >= Top && loc.Y <= Bottom;
+            loc.Y >= Top && loc.Y <= Bottom;
 
         public void Normalize()
         {
