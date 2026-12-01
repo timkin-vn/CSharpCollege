@@ -3,24 +3,29 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:FifteenGame.Wpf.Views" xmlns:viewmodels="clr-namespace:FifteenGame.Wpf.ViewModels"
+        xmlns:viewmodels="clr-namespace:FifteenGame.Wpf.ViewModels"
         mc:Ignorable="d"
-        Title="Вход в систему" Height="150" Width="300" MinHeight="150" MinWidth="300" MaxHeight="150" MaxWidth="300">
+        Title="Вход в систему" Height="200" Width="300" WindowStartupLocation="CenterScreen">
     <Window.DataContext>
         <viewmodels:UserLoginWindowViewModel />
     </Window.DataContext>
-    
-    <Grid>
+
+    <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
-            <RowDefinition />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0" Text="Имя пользователя:" Margin="5" />
+        <TextBlock Text="Имя пользователя:" Margin="0,0,0,5" />
 
-        <TextBox Grid.Row="1" Margin="5" Text="{Binding UserName}" />
+        <TextBox Grid.Row="1" Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}" FontSize="14" Padding="5" />
 
-        <Button Grid.Row="2" Content="OK" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5" Padding="5" Click="OkButton_Click" />
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <!-- Вот здесь мы используем правильные имена обработчиков -->
+            <Button Content="Войти" Width="80" Margin="0,0,10,0" Click="LoginButton_Click" />
+            <Button Content="Создать" Width="80" Click="CreateButton_Click" />
+        </StackPanel>
     </Grid>
 </Window>

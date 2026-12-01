@@ -1,9 +1,4 @@
 ﻿using FifteenGame.Common.BusinessModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FifteenGame.Common.Contracts.Services
 {
@@ -13,9 +8,11 @@ namespace FifteenGame.Common.Contracts.Services
 
         GameModel GetByUserId(int userId);
 
+        GameModel StartNewGame(int userId);
+
         bool? IsGameOver(int gameId);
 
-        GameModel MakeMove(int gameId, MoveDirection direction);
+        GameModel MakeMove(int gameId, int row, int column, int cellValue);
 
         void RemoveGame(int gameId);
     }
