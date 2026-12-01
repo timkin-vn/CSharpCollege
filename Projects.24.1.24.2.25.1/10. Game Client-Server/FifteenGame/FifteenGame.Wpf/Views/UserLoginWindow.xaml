@@ -5,12 +5,13 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:FifteenGame.Wpf.Views" xmlns:viewmodels="clr-namespace:FifteenGame.Wpf.ViewModels"
         mc:Ignorable="d"
-        Title="Вход в систему" Height="150" Width="300" MinHeight="150" MinWidth="300" MaxHeight="150" MaxWidth="300">
+        Title="Вход в систему" Height="155" Width="320" MinHeight="155" MinWidth="320" MaxHeight="155" MaxWidth="320"
+        WindowStartupLocation="CenterOwner">
     <Window.DataContext>
         <viewmodels:UserLoginWindowViewModel />
     </Window.DataContext>
-    
-    <Grid>
+
+    <Grid Margin="8">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -19,8 +20,11 @@
 
         <TextBlock Grid.Row="0" Text="Имя пользователя:" Margin="5" />
 
-        <TextBox Grid.Row="1" Margin="5" Text="{Binding UserName}" />
+        <TextBox Grid.Row="1" Margin="5" Padding="4" Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}" />
 
-        <Button Grid.Row="2" Content="OK" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5" Padding="5" Click="OkButton_Click" />
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5">
+            <Button Content="Войти" Width="85" Padding="6,4" Margin="0,0,8,0" IsDefault="True" Click="LoginButton_Click" />
+            <Button Content="Создать" Width="85" Padding="6,4" Click="CreateButton_Click" />
+        </StackPanel>
     </Grid>
 </Window>

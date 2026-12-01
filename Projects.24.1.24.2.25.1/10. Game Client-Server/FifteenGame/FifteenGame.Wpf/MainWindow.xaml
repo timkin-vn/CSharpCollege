@@ -5,72 +5,161 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:FifteenGame.Wpf" xmlns:viewmodels="clr-namespace:FifteenGame.Wpf.ViewModels"
         mc:Ignorable="d"
-        Title="Игра 15" Height="550" Width="800" MinHeight="550" MinWidth="450" Loaded="Window_Loaded">
-    <Window.DataContext>
-        <viewmodels:MainWindowViewModel />
-    </Window.DataContext>
-    
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition />
-        </Grid.RowDefinitions>
+        Title="Крестики-нолики с ботом" Height="660" Width="540" ResizeMode="CanMinimize"
+        Background="#0F172A" Foreground="#F8FAFC" WindowStartupLocation="CenterScreen"
+        Loaded="Window_Loaded">
 
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition />
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition />
-        </Grid.ColumnDefinitions>
+	<Window.DataContext>
+		<viewmodels:MainWindowViewModel />
+	</Window.DataContext>
 
-        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
-            <TextBlock Text="Количество ходов: " Margin="5" FontSize="18" />
-            <TextBlock Text="{Binding MoveCount}" Margin="5" FontSize="18" />
-        </StackPanel>
+	<Window.Resources>
+		<Style x:Key="ArenaBtn" TargetType="Button">
+			<Setter Property="Background" Value="#1E293B"/>
+			<Setter Property="Foreground" Value="#F8FAFC"/>
+			<Setter Property="FontFamily" Value="Segoe UI"/>
+			<Setter Property="FontSize" Value="13"/>
+			<Setter Property="FontWeight" Value="Bold"/>
+			<Setter Property="Padding" Value="14,8"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="Button">
+						<Border x:Name="bdr" Background="{TemplateBinding Background}" CornerRadius="8"
+                                Padding="{TemplateBinding Padding}" BorderThickness="1" BorderBrush="#334155">
+							<ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+						</Border>
+						<ControlTemplate.Triggers>
+							<Trigger Property="IsMouseOver" Value="True">
+								<Setter TargetName="bdr" Property="Opacity" Value="0.85"/>
+							</Trigger>
+						</ControlTemplate.Triggers>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
 
-        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
-            <TextBlock Text="Игрок: " Margin="5" FontSize="18" />
-            <TextBlock Text="{Binding UserName}" Margin="5" FontSize="18" />
-        </StackPanel>
+		<Style x:Key="PrimaryArenaBtn" TargetType="Button" BasedOn="{StaticResource ArenaBtn}">
+			<Setter Property="Background" Value="#3B82F6"/>
+			<Setter Property="Foreground" Value="White"/>
+		</Style>
 
-        <ItemsControl Grid.Row="3" Grid.Column="1" ItemsSource="{Binding Cells}">
-            <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="100" />
-                            <RowDefinition Height="100" />
-                            <RowDefinition Height="100" />
-                            <RowDefinition Height="100" />
-                        </Grid.RowDefinitions>
+		<Style x:Key="SwitchUserBtn" TargetType="Button" BasedOn="{StaticResource ArenaBtn}">
+			<Setter Property="FontSize" Value="11"/>
+			<Setter Property="Padding" Value="8,2"/>
+			<Setter Property="Foreground" Value="#38BDF8"/>
+		</Style>
+	</Window.Resources>
 
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="100" />
-                            <ColumnDefinition Width="100" />
-                            <ColumnDefinition Width="100" />
-                            <ColumnDefinition Width="100" />
-                        </Grid.ColumnDefinitions>
-                    </Grid>
-                </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
+	<Grid Margin="22">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="Auto"/>
+		</Grid.RowDefinitions>
 
-            <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                    <Grid Tag="{Binding Direction}" MouseDown="Grid_MouseDown">
-                        <Rectangle Margin="5" Stroke="Brown" StrokeThickness="3" RadiusX="10" RadiusY="10" Fill="LightBlue" />
-                        <TextBlock Text="{Binding Text}" FontSize="36" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Grid>
-                </DataTemplate>
-            </ItemsControl.ItemTemplate>
+		<!-- Заголовок, игрок со сменой аккаунта и выбор сложности бота -->
+		<DockPanel Grid.Row="0" Margin="0,0,0,14">
+			<StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+				<TextBlock Text="Сложность:" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="13"/>
+				<ComboBox Width="140" SelectedIndex="{Binding DifficultyIndex}" Padding="8,5" FontSize="13">
+					<ComboBoxItem Content="Легко"/>
+					<ComboBoxItem Content="Сложно"/>
+					<ComboBoxItem Content="Невозможно"/>
+				</ComboBox>
+			</StackPanel>
 
-            <ItemsControl.ItemContainerStyle>
-                <Style TargetType="ContentPresenter">
-                    <Setter Property="Grid.Row" Value="{Binding Row}" />
-                    <Setter Property="Grid.Column" Value="{Binding Column}" />
-                </Style>
-            </ItemsControl.ItemContainerStyle>
-        </ItemsControl>
-    </Grid>
+			<StackPanel VerticalAlignment="Center">
+				<TextBlock Text="КРЕСТИКИ-НОЛИКИ" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
+				<StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+					<TextBlock Text="{Binding UserName, StringFormat='Игрок: {0}'}" FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center"/>
+					<Button Content="Сменить" Style="{StaticResource SwitchUserBtn}" Margin="8,0,0,0" Click="SwitchUser_Click"/>
+				</StackPanel>
+			</StackPanel>
+		</DockPanel>
+
+		<!-- Табло счёта -->
+		<Grid Grid.Row="1" Margin="0,0,0,14">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="*"/>
+				<ColumnDefinition Width="10"/>
+				<ColumnDefinition Width="*"/>
+				<ColumnDefinition Width="10"/>
+				<ColumnDefinition Width="*"/>
+			</Grid.ColumnDefinitions>
+
+			<Border Grid.Column="0" Background="#1E293B" CornerRadius="10" Padding="10,8" BorderThickness="1" BorderBrush="#334155">
+				<StackPanel HorizontalAlignment="Center">
+					<TextBlock Text="ВЫ (X)" Foreground="#38BDF8" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center"/>
+					<TextBlock Text="{Binding PlayerWins}" Foreground="White" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center"/>
+				</StackPanel>
+			</Border>
+
+			<Border Grid.Column="2" Background="#1E293B" CornerRadius="10" Padding="10,8" BorderThickness="1" BorderBrush="#334155">
+				<StackPanel HorizontalAlignment="Center">
+					<TextBlock Text="НИЧЬИ" Foreground="#FBBF24" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center"/>
+					<TextBlock Text="{Binding Draws}" Foreground="White" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center"/>
+				</StackPanel>
+			</Border>
+
+			<Border Grid.Column="4" Background="#1E293B" CornerRadius="10" Padding="10,8" BorderThickness="1" BorderBrush="#334155">
+				<StackPanel HorizontalAlignment="Center">
+					<TextBlock Text="БОТ (O)" Foreground="#F43F5E" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center"/>
+					<TextBlock Text="{Binding BotWins}" Foreground="White" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center"/>
+				</StackPanel>
+			</Border>
+		</Grid>
+
+		<!-- Игровое поле 3x3 и статус -->
+		<StackPanel Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center">
+			<TextBlock Text="{Binding StatusMessage}" Foreground="{Binding StatusColor}"
+                       FontSize="19" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,12"/>
+
+			<ItemsControl ItemsSource="{Binding Cells}">
+				<ItemsControl.ItemsPanel>
+					<ItemsPanelTemplate>
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition Height="112"/>
+								<RowDefinition Height="112"/>
+								<RowDefinition Height="112"/>
+							</Grid.RowDefinitions>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="112"/>
+								<ColumnDefinition Width="112"/>
+								<ColumnDefinition Width="112"/>
+							</Grid.ColumnDefinitions>
+						</Grid>
+					</ItemsPanelTemplate>
+				</ItemsControl.ItemsPanel>
+
+				<ItemsControl.ItemTemplate>
+					<DataTemplate>
+						<Border Margin="6" CornerRadius="14" Background="{Binding CellBackground}"
+                                BorderBrush="{Binding CellBorder}" BorderThickness="2" Cursor="Hand"
+                                MouseLeftButtonDown="Cell_MouseLeftButtonDown">
+							<TextBlock Text="{Binding Symbol}" Foreground="{Binding SymbolColor}"
+                                       FontSize="54" FontWeight="Bold"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+						</Border>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+
+				<ItemsControl.ItemContainerStyle>
+					<Style TargetType="ContentPresenter">
+						<Setter Property="Grid.Row" Value="{Binding Row}"/>
+						<Setter Property="Grid.Column" Value="{Binding Column}"/>
+					</Style>
+				</ItemsControl.ItemContainerStyle>
+			</ItemsControl>
+		</StackPanel>
+
+		<!-- Нижние кнопки управления -->
+		<StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,12,0,0">
+			<Button Content="Новая игра (Вы первый)" Style="{StaticResource PrimaryArenaBtn}" Margin="0,0,10,0" Click="NewGamePlayerFirst_Click"/>
+			<Button Content="Ход бота первым" Style="{StaticResource ArenaBtn}" Margin="0,0,10,0" Click="NewGameBotFirst_Click"/>
+			<Button Content="Сбросить счёт" Style="{StaticResource ArenaBtn}" Click="ResetScore_Click"/>
+		</StackPanel>
+	</Grid>
 </Window>

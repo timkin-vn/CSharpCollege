@@ -2,11 +2,6 @@
 using FifteenGame.Common.Contracts.Services;
 using FifteenGame.Common.Infrastructure;
 using Ninject;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FifteenGame.Wpf.ViewModels
 {
@@ -22,13 +17,13 @@ namespace FifteenGame.Wpf.ViewModels
 
         public bool FindUser()
         {
-            _userModel = _userService.GetUserByName(UserName);
+            _userModel = _userService.GetUserByName(UserName?.Trim());
             return _userModel != null;
         }
 
         public void CreateUser()
         {
-            _userModel = _userService.GetOrCreateUser(UserName);
+            _userModel = _userService.GetOrCreateUser(UserName?.Trim());
         }
 
         public void CommitUser()
