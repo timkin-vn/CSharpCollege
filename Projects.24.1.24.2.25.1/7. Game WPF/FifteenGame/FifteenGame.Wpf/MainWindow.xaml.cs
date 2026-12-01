@@ -1,25 +1,9 @@
-﻿using FifteenGame.Business.Models;
-using FifteenGame.Wpf.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using FifteenGame.Wpf.ViewModels;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace FifteenGame.Wpf
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindowViewModel ViewModel => (MainWindowViewModel)DataContext;
@@ -29,18 +13,27 @@ namespace FifteenGame.Wpf
             InitializeComponent();
         }
 
-        private void Grid_MouseDown(object sender, MouseButtonEventArgs e)
+        private void Cell_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            var direction = (MoveDirection)((FrameworkElement)sender).Tag;
-            ViewModel.MakeMove(direction, OnGameFinished);
+            if (sender is FrameworkElement element && element.DataContext is CellViewModel cell)
+            {
+                ViewModel.MakePlayerMove(cell);
+            }
         }
 
-        private void OnGameFinished()
+        private void NewGamePlayerFirst_Click(object sender, RoutedEventArgs e)
         {
-            if (MessageBox.Show("Игра окончена. Повторить?", "Поздравляем!", MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
-            {
-                ViewModel.Initialize();
-            }
+            ViewModel.NewGame(botStarts: false);
+        }
+
+        private void NewGameBotFirst_Click(object sender, RoutedEventArgs e)
+        {
+            ViewModel.NewGame(botStarts: true);
+        }
+
+        private void ResetScore_Click(object sender, RoutedEventArgs e)
+        {
+            ViewModel.ResetScore();
         }
     }
 }

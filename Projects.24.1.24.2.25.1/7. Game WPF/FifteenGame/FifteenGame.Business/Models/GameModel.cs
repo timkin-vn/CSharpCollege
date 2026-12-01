@@ -25,5 +25,7 @@ namespace FifteenGame.Business.Models
         public int FreeCellRow { get; internal set; }
 
         public int FreeCellColumn { get; internal set; }
+
+        public int MoveCount { get; internal set; }
     }
 }
