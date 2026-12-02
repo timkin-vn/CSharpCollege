@@ -35,9 +35,12 @@
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.toolStripSplitButton1 = new System.Windows.Forms.ToolStripSplitButton();
             this.FillColorMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.BorderColorMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripDropDownButton1 = new System.Windows.Forms.ToolStripDropDownButton();
             this.MoveForwardMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.MoveBackwardMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.FillColorDialog = new System.Windows.Forms.ColorDialog();
+            this.BorderColorDialog = new System.Windows.Forms.ColorDialog();
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.файлToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.FileCreateMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -98,7 +101,8 @@
             // 
             this.toolStripSplitButton1.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             this.toolStripSplitButton1.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.FillColorMenuItem});
+            this.FillColorMenuItem,
+            this.BorderColorMenuItem});
             this.toolStripSplitButton1.Image = ((System.Drawing.Image)(resources.GetObject("toolStripSplitButton1.Image")));
             this.toolStripSplitButton1.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripSplitButton1.Name = "toolStripSplitButton1";
@@ -112,11 +116,19 @@
             this.FillColorMenuItem.Text = "Цвет заливки";
             this.FillColorMenuItem.Click += new System.EventHandler(this.FillColorMenuItem_Click);
             // 
+            // BorderColorMenuItem
+            // 
+            this.BorderColorMenuItem.Name = "BorderColorMenuItem";
+            this.BorderColorMenuItem.Size = new System.Drawing.Size(147, 22);
+            this.BorderColorMenuItem.Text = "Цвет границы";
+            this.BorderColorMenuItem.Click += new System.EventHandler(this.BorderColorMenuItem_Click);
+            // 
             // toolStripDropDownButton1
             // 
             this.toolStripDropDownButton1.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             this.toolStripDropDownButton1.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.MoveForwardMenuItem});
+            this.MoveForwardMenuItem,
+            this.MoveBackwardMenuItem});
             this.toolStripDropDownButton1.Image = ((System.Drawing.Image)(resources.GetObject("toolStripDropDownButton1.Image")));
             this.toolStripDropDownButton1.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripDropDownButton1.Name = "toolStripDropDownButton1";
@@ -129,6 +141,13 @@
             this.MoveForwardMenuItem.Size = new System.Drawing.Size(113, 22);
             this.MoveForwardMenuItem.Text = "Вперед";
             this.MoveForwardMenuItem.Click += new System.EventHandler(this.MoveForwardMenuItem_Click);
+            // 
+            // MoveBackwardMenuItem
+            // 
+            this.MoveBackwardMenuItem.Name = "MoveBackwardMenuItem";
+            this.MoveBackwardMenuItem.Size = new System.Drawing.Size(113, 22);
+            this.MoveBackwardMenuItem.Text = "Назад";
+            this.MoveBackwardMenuItem.Click += new System.EventHandler(this.MoveBackwardMenuItem_Click);
             // 
             // menuStrip1
             // 
@@ -251,9 +270,12 @@
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.ToolStripSplitButton toolStripSplitButton1;
         private System.Windows.Forms.ToolStripMenuItem FillColorMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem BorderColorMenuItem;
         private System.Windows.Forms.ColorDialog FillColorDialog;
+        private System.Windows.Forms.ColorDialog BorderColorDialog;
         private System.Windows.Forms.ToolStripDropDownButton toolStripDropDownButton1;
         private System.Windows.Forms.ToolStripMenuItem MoveForwardMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem MoveBackwardMenuItem;
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.ToolStripMenuItem файлToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem FileCreateMenuItem;
@@ -269,4 +291,3 @@
         private System.Windows.Forms.SaveFileDialog FileExportDialog;
     }
 }
-

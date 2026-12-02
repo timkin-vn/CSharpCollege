@@ -1,60 +1,168 @@
 ﻿<Window x:Class="Calculator.Wpf.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Calculator.Wpf" xmlns:viewmodels="clr-namespace:Calculator.Wpf.ViewModels"
-        mc:Ignorable="d"
-        Title="Калькулятор" Height="450" Width="800" MinHeight="450" MinWidth="400" MaxHeight="450" MaxWidth="1200">
-    <Window.DataContext>
-        <viewmodels:MainWindowViewModel />
-    </Window.DataContext>
-    
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition />
-            <RowDefinition Height="0.5*" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
+        xmlns:viewmodels="clr-namespace:Calculator.Wpf.ViewModels"
+        Title="Калькулятор" Height="530" Width="690" ResizeMode="CanMinimize"
+        Background="#18181B" WindowStartupLocation="CenterScreen" KeyDown="Window_KeyDown">
 
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition />
-            <ColumnDefinition />
-            <ColumnDefinition />
-            <ColumnDefinition Width="0.5*" />
-            <ColumnDefinition />
-            <ColumnDefinition />
-        </Grid.ColumnDefinitions>
+	<Window.DataContext>
+		<viewmodels:MainWindowViewModel />
+	</Window.DataContext>
 
-        <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="6" Text="{Binding Result}" TextAlignment="Right"
-                   FontSize="48" VerticalAlignment="Center" Background="Black" Foreground="LightGoldenrodYellow"
-                   Margin="10" Padding="10"/>
+	<Window.Resources>
+		<Style x:Key="FlatCalcButton" TargetType="Button">
+			<Setter Property="Background" Value="{Binding DigitBtnBg}"/>
+			<Setter Property="Foreground" Value="{Binding PrimaryText}"/>
+			<Setter Property="FontFamily" Value="Segoe UI"/>
+			<Setter Property="FontSize" Value="20"/>
+			<Setter Property="FontWeight" Value="Bold"/>
+			<Setter Property="Margin" Value="4"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="Focusable" Value="False"/>
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="Button">
+						<Border x:Name="border" Background="{TemplateBinding Background}">
+							<ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+						</Border>
+						<ControlTemplate.Triggers>
+							<Trigger Property="IsMouseOver" Value="True">
+								<Setter TargetName="border" Property="Opacity" Value="0.85"/>
+							</Trigger>
+							<Trigger Property="IsPressed" Value="True">
+								<Setter TargetName="border" Property="Opacity" Value="0.65"/>
+							</Trigger>
+						</ControlTemplate.Triggers>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
 
-        <Button Grid.Row="2" Grid.Column="0" Margin="10,10,5,5" Content="7" FontSize="36" VerticalAlignment="Center" Click="DigitButton_Click" />
-        <Button Grid.Row="2" Grid.Column="1" Margin="5,10,5,5" Content="8" FontSize="36" VerticalAlignment="Center" Click="DigitButton_Click" />
-        <Button Grid.Row="2" Grid.Column="2" Margin="5,10,10,5" Content="9" FontSize="36" VerticalAlignment="Center" Click="DigitButton_Click" />
+		<Style x:Key="FuncButton" TargetType="Button" BasedOn="{StaticResource FlatCalcButton}">
+			<Setter Property="Background" Value="{Binding FuncBtnBg}"/>
+			<Setter Property="Foreground" Value="{Binding PrimaryText}"/>
+		</Style>
 
-        <Button Grid.Row="2" Grid.Column="4" Grid.ColumnSpan="2" Margin="10,10,10,5" Content="C" FontSize="36" VerticalAlignment="Center" Click="ClearButton_Click" />
+		<Style x:Key="OperatorButton" TargetType="Button" BasedOn="{StaticResource FlatCalcButton}">
+			<Setter Property="Background" Value="#F59E0B"/>
+			<Setter Property="Foreground" Value="Black"/>
+		</Style>
 
-        <Button Grid.Row="3" Grid.Column="0" Margin="10,5,5,5" Content="4" FontSize="36" VerticalAlignment="Center" Click="DigitButton_Click" />
-        <Button Grid.Row="3" Grid.Column="1" Margin="5,5,5,5" Content="5" FontSize="36" VerticalAlignment="Center" Click="DigitButton_Click" />
-        <Button Grid.Row="3" Grid.Column="2" Margin="5,5,10,5" Content="6" FontSize="36" VerticalAlignment="Center" Click="DigitButton_Click" />
+		<Style x:Key="ClearButton" TargetType="Button" BasedOn="{StaticResource FlatCalcButton}">
+			<Setter Property="Background" Value="#DC2626"/>
+			<Setter Property="Foreground" Value="White"/>
+		</Style>
+	</Window.Resources>
 
-        <Button Grid.Row="3" Grid.Column="4" Margin="10,5,5,5" Content="+" FontSize="36" VerticalAlignment="Center" Click="OperationButton_Click" />
-        <Button Grid.Row="3" Grid.Column="5" Margin="5,5,10,5" Content="-" FontSize="36" VerticalAlignment="Center" Click="OperationButton_Click" />
+	<Grid Margin="16">
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="380"/>
+			<ColumnDefinition Width="18"/>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
 
-        <Button Grid.Row="4" Grid.Column="0" Margin="10,5,5,5" Content="1" FontSize="36" VerticalAlignment="Center" Click="DigitButton_Click" />
-        <Button Grid.Row="4" Grid.Column="1" Margin="5,5,5,5" Content="2" FontSize="36" VerticalAlignment="Center" Click="DigitButton_Click" />
-        <Button Grid.Row="4" Grid.Column="2" Margin="5,5,10,5" Content="3" FontSize="36" VerticalAlignment="Center" Click="DigitButton_Click" />
+		<Grid Grid.Column="0">
+			<Grid.RowDefinitions>
+				<RowDefinition Height="102"/>
+				<RowDefinition Height="12"/>
+				<RowDefinition Height="*"/>
+			</Grid.RowDefinitions>
 
-        <Button Grid.Row="4" Grid.Column="4" Margin="10,5,5,5" Content="*" FontSize="36" VerticalAlignment="Center" Click="OperationButton_Click" />
-        <Button Grid.Row="4" Grid.Column="5" Margin="5,5,10,5" Content="/" FontSize="36" VerticalAlignment="Center" Click="OperationButton_Click" />
+			<Border Grid.Row="0" Background="{Binding PanelBg}" Padding="12,8" Margin="4,0">
+				<Grid>
+					<Grid.RowDefinitions>
+						<RowDefinition Height="26"/>
+						<RowDefinition Height="*"/>
+					</Grid.RowDefinitions>
 
-        <Button Grid.Row="5" Grid.Column="0" Margin="10,5,5,10" Content="0" FontSize="36" VerticalAlignment="Center" Click="DigitButton_Click" />
+					<TextBlock Grid.Row="0" Text="{Binding Expression}" Foreground="{Binding SecondaryText}"
+                               FontSize="15" TextAlignment="Right" VerticalAlignment="Bottom"/>
 
-        <Button Grid.Row="5" Grid.Column="4" Grid.ColumnSpan="2" Margin="10,5,10,10" Content="=" FontSize="36" VerticalAlignment="Center" Click="OperationButton_Click" />
-    </Grid>
+					<TextBlock Grid.Row="1" Text="{Binding Result}" FontSize="38" FontWeight="Bold"
+                               TextAlignment="Right" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+						<TextBlock.Style>
+							<Style TargetType="TextBlock">
+								<Setter Property="Foreground" Value="{Binding PrimaryText}"/>
+								<Style.Triggers>
+									<DataTrigger Binding="{Binding HasError}" Value="True">
+										<Setter Property="Foreground" Value="#EF4444"/>
+										<Setter Property="FontSize" Value="26"/>
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</TextBlock.Style>
+					</TextBlock>
+				</Grid>
+			</Border>
+
+			<Grid Grid.Row="2">
+				<Grid.RowDefinitions>
+					<RowDefinition Height="*"/>
+					<RowDefinition Height="*"/>
+					<RowDefinition Height="*"/>
+					<RowDefinition Height="*"/>
+					<RowDefinition Height="*"/>
+					<RowDefinition Height="*"/>
+				</Grid.RowDefinitions>
+
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="*"/>
+					<ColumnDefinition Width="*"/>
+					<ColumnDefinition Width="*"/>
+					<ColumnDefinition Width="*"/>
+				</Grid.ColumnDefinitions>
+
+				<Button Grid.Row="0" Grid.Column="0" Content="%" Style="{StaticResource FuncButton}" Click="PercentButton_Click"/>
+				<Button Grid.Row="0" Grid.Column="1" Content="√" Style="{StaticResource FuncButton}" Click="SquareRootButton_Click"/>
+				<Button Grid.Row="0" Grid.Column="2" Content="x²" Style="{StaticResource FuncButton}" Click="SquareButton_Click"/>
+				<Button Grid.Row="0" Grid.Column="3" Content="1/x" Style="{StaticResource FuncButton}" Click="ReciprocalButton_Click"/>
+
+				<Button Grid.Row="1" Grid.Column="0" Content="C" Style="{StaticResource ClearButton}" Click="ClearButton_Click"/>
+				<Button Grid.Row="1" Grid.Column="1" Content="⌫" Style="{StaticResource FuncButton}" Click="BackspaceButton_Click"/>
+				<Button Grid.Row="1" Grid.Column="2" Content="±" Style="{StaticResource FuncButton}" Click="NegateButton_Click"/>
+				<Button Grid.Row="1" Grid.Column="3" Content="/" Style="{StaticResource OperatorButton}" Click="OperationButton_Click"/>
+
+				<Button Grid.Row="2" Grid.Column="0" Content="7" Style="{StaticResource FlatCalcButton}" Click="DigitButton_Click"/>
+				<Button Grid.Row="2" Grid.Column="1" Content="8" Style="{StaticResource FlatCalcButton}" Click="DigitButton_Click"/>
+				<Button Grid.Row="2" Grid.Column="2" Content="9" Style="{StaticResource FlatCalcButton}" Click="DigitButton_Click"/>
+				<Button Grid.Row="2" Grid.Column="3" Content="*" Style="{StaticResource OperatorButton}" Click="OperationButton_Click"/>
+
+				<Button Grid.Row="3" Grid.Column="0" Content="4" Style="{StaticResource FlatCalcButton}" Click="DigitButton_Click"/>
+				<Button Grid.Row="3" Grid.Column="1" Content="5" Style="{StaticResource FlatCalcButton}" Click="DigitButton_Click"/>
+				<Button Grid.Row="3" Grid.Column="2" Content="6" Style="{StaticResource FlatCalcButton}" Click="DigitButton_Click"/>
+				<Button Grid.Row="3" Grid.Column="3" Content="-" Style="{StaticResource OperatorButton}" Click="OperationButton_Click"/>
+
+				<Button Grid.Row="4" Grid.Column="0" Content="1" Style="{StaticResource FlatCalcButton}" Click="DigitButton_Click"/>
+				<Button Grid.Row="4" Grid.Column="1" Content="2" Style="{StaticResource FlatCalcButton}" Click="DigitButton_Click"/>
+				<Button Grid.Row="4" Grid.Column="2" Content="3" Style="{StaticResource FlatCalcButton}" Click="DigitButton_Click"/>
+				<Button Grid.Row="4" Grid.Column="3" Content="+" Style="{StaticResource OperatorButton}" Click="OperationButton_Click"/>
+
+				<Button Grid.Row="5" Grid.Column="0" Content="0" Style="{StaticResource FlatCalcButton}" Click="DigitButton_Click"/>
+				<Button Grid.Row="5" Grid.Column="1" Content="," Style="{StaticResource FlatCalcButton}" Click="DecimalButton_Click"/>
+				<Button Grid.Row="5" Grid.Column="2" Grid.ColumnSpan="2" Content="=" Style="{StaticResource OperatorButton}" Click="OperationButton_Click"/>
+			</Grid>
+		</Grid>
+
+		<Grid Grid.Column="2">
+			<Grid.RowDefinitions>
+				<RowDefinition Height="34"/>
+				<RowDefinition Height="*"/>
+				<RowDefinition Height="10"/>
+				<RowDefinition Height="40"/>
+			</Grid.RowDefinitions>
+
+			<DockPanel Grid.Row="0" VerticalAlignment="Top">
+				<Button DockPanel.Dock="Right" Content="{Binding ThemeButtonText}" Style="{StaticResource FuncButton}"
+                        Margin="0" Padding="10,4" FontSize="12" Click="ToggleThemeButton_Click"/>
+				<TextBlock Text="Журнал" Foreground="#F59E0B" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+			</DockPanel>
+
+			<ListBox Grid.Row="1" ItemsSource="{Binding History}"
+                     Background="{Binding PanelBg}" Foreground="{Binding PrimaryText}" BorderThickness="0"
+                     FontSize="14" Padding="6" MouseDoubleClick="HistoryListBox_MouseDoubleClick"/>
+
+			<Button Grid.Row="3" Content="Очистить журнал" Style="{StaticResource FlatCalcButton}"
+                    Margin="0" FontSize="13" Foreground="{Binding SecondaryText}" Click="ClearHistoryButton_Click"/>
+		</Grid>
+	</Grid>
 </Window>

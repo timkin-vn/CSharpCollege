@@ -1,0 +1,30 @@
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\bin\Debug\Drawing.exe.config
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\bin\Debug\Drawing.exe
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\bin\Debug\Drawing.pdb
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.csproj.AssemblyReference.cache
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.DrawingForm.resources
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.Properties.Resources.resources
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.csproj.GenerateResource.cache
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.csproj.CoreCompileInputs.cache
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.exe
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.pdb
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\bin\Debug\Drawing.exe.config
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\bin\Debug\Drawing.exe
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\bin\Debug\Drawing.pdb
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.csproj.AssemblyReference.cache
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.DrawingForm.resources
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.Properties.Resources.resources
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.csproj.GenerateResource.cache
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.csproj.CoreCompileInputs.cache
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.exe
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.pdb
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\bin\Debug\Drawing.exe.config
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\bin\Debug\Drawing.exe
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\bin\Debug\Drawing.pdb
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.csproj.AssemblyReference.cache
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.DrawingForm.resources
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.Properties.Resources.resources
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.csproj.GenerateResource.cache
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.csproj.CoreCompileInputs.cache
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.exe
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.pdb

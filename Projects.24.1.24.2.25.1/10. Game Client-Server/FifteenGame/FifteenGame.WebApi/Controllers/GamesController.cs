@@ -4,11 +4,6 @@ using FifteenGame.Common.Contracts.Services;
 using FifteenGame.Common.Definitions;
 using FifteenGame.Common.Infrastructure;
 using Ninject;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
 using System.Web.Http;
 
 namespace FifteenGame.WebApi.Controllers
@@ -31,6 +26,13 @@ namespace FifteenGame.WebApi.Controllers
             return ToDto(_gameService.GetByUserId(userId));
         }
 
+        [HttpPost]
+        [Route("api/games/start-new/{userId}")]
+        public GameReply StartNewGame(int userId)
+        {
+            return ToDto(_gameService.StartNewGame(userId));
+        }
+
         [HttpGet]
         [Route("api/games/is-over/{gameId}")]
         public BooleanReply IsGameOver(int gameId)
@@ -45,12 +47,12 @@ namespace FifteenGame.WebApi.Controllers
         [Route("api/games/make-move")]
         public GameReply MakeMove([FromBody] MakeMoveRequest request)
         {
-            if (!Enum.TryParse<MoveDirection>(request.Direction, out var moveDirection))
+            if (request == null)
             {
                 return null;
             }
 
-            return ToDto(_gameService.MakeMove(request.GameId, moveDirection));
+            return ToDto(_gameService.MakeMove(request.GameId, request.Row, request.Column, request.CellValue));
         }
 
         [HttpDelete]

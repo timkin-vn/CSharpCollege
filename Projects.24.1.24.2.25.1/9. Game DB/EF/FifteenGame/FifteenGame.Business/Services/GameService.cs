@@ -3,17 +3,25 @@ using FifteenGame.Common.Contracts.Repositories;
 using FifteenGame.Common.Contracts.Services;
 using FifteenGame.Common.Definitions;
 using FifteenGame.Common.Dtos;
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FifteenGame.Business.Services
 {
     public class GameService : IGameService
     {
         private readonly IGameRepository _repository;
+
+        private static readonly int[][] WinLines =
+        {
+            new[] { 0, 1, 2 },
+            new[] { 3, 4, 5 },
+            new[] { 6, 7, 8 },
+            new[] { 0, 3, 6 },
+            new[] { 1, 4, 7 },
+            new[] { 2, 5, 8 },
+            new[] { 0, 4, 8 },
+            new[] { 2, 4, 6 }
+        };
 
         public GameService(IGameRepository repository)
         {
@@ -32,34 +40,26 @@ namespace FifteenGame.Business.Services
             var dto = dtos.LastOrDefault();
             if (dto != null)
             {
-                return FromDto(dto);
-            }
-
-            var game = new GameModel
-            {
-                UserId = userId,
-            };
-
-            Shuffle(game);
-            var gameId = _repository.Save(ToDto(game));
-
-            return GetByGameId(gameId);
-        }
-
-        public void Initialize(GameModel model)
-        {
-            int value = 1;
-            for (int row = 0; row < Constants.RowCount; row++)
-            {
-                for (int column = 0; column < Constants.ColumnCount; column++)
+                var existing = FromDto(dto);
+                if (!IsGameOver(existing))
                 {
-                    model[row, column] = value++;
+                    return existing;
                 }
             }
 
-            model[Constants.RowCount - 1, Constants.ColumnCount - 1] = Constants.FreeCellValue;
-            model.FreeCellRow = Constants.RowCount - 1;
-            model.FreeCellColumn = Constants.ColumnCount - 1;
+            return StartNewGame(userId);
+        }
+
+        public GameModel StartNewGame(int userId)
+        {
+            var game = new GameModel
+            {
+                UserId = userId,
+                MoveCount = 0
+            };
+
+            var gameId = _repository.Save(ToDto(game));
+            return GetByGameId(gameId);
         }
 
         public bool? IsGameOver(int gameId)
@@ -75,28 +75,23 @@ namespace FifteenGame.Business.Services
 
         public bool IsGameOver(GameModel model)
         {
-            int freeCellRow = model.FreeCellRow;
-            if (freeCellRow != Constants.RowCount - 1)
+            foreach (var line in WinLines)
             {
-                return false;
-            }
+                int a = model[line[0] / 3, line[0] % 3];
+                int b = model[line[1] / 3, line[1] % 3];
+                int c = model[line[2] / 3, line[2] % 3];
 
-            int freeCellColumn = model.FreeCellColumn;
-            if (freeCellColumn != Constants.ColumnCount - 1)
-            {
-                return false;
-            }
-
-            int value = 1;
-            for (int row = 0; row < Constants.RowCount; row++)
-            {
-                for (int column = 0; column < Constants.ColumnCount; column++)
+                if (a != Constants.FreeCellValue && a == b && a == c)
                 {
-                    if (row == freeCellRow && column == freeCellColumn)
-                    {
-                        return model[row, column] == Constants.FreeCellValue;
-                    }
-                    else if (model[row, column] != value++)
+                    return true;
+                }
+            }
+
+            for (int r = 0; r < Constants.RowCount; r++)
+            {
+                for (int c = 0; c < Constants.ColumnCount; c++)
+                {
+                    if (model[r, c] == Constants.FreeCellValue)
                     {
                         return false;
                     }
@@ -106,75 +101,27 @@ namespace FifteenGame.Business.Services
             return true;
         }
 
-        public GameModel MakeMove(int gameId, MoveDirection direction)
+        public GameModel MakeMove(int gameId, int row, int column, int cellValue)
         {
             var dto = _repository.GetByGameId(gameId);
-            var model = FromDto(dto);
+            if (dto == null) return null;
 
-            MakeMove(model, direction);
+            var model = FromDto(dto);
+            if (row < 0 || row >= Constants.RowCount || column < 0 || column >= Constants.ColumnCount)
+            {
+                return model;
+            }
+
+            if (model[row, column] != Constants.FreeCellValue)
+            {
+                return model;
+            }
+
+            model[row, column] = cellValue;
+            model.MoveCount++;
 
             _repository.Save(ToDto(model));
             return model;
-        }
-
-        public bool MakeMove(GameModel model, MoveDirection direction)
-        {
-            switch (direction)
-            {
-                case MoveDirection.Left:
-                    if (model.FreeCellColumn == Constants.ColumnCount - 1)
-                    {
-                        return false;
-                    }
-
-                    model[model.FreeCellRow, model.FreeCellColumn] = model[model.FreeCellRow, model.FreeCellColumn + 1];
-                    model[model.FreeCellRow, model.FreeCellColumn + 1] = Constants.FreeCellValue;
-                    model.FreeCellColumn++;
-
-                    model.MoveCount++;
-                    return true;
-
-                case MoveDirection.Right:
-                    if (model.FreeCellColumn == 0)
-                    {
-                        return false;
-                    }
-
-                    model[model.FreeCellRow, model.FreeCellColumn] = model[model.FreeCellRow, model.FreeCellColumn - 1];
-                    model[model.FreeCellRow, model.FreeCellColumn - 1] = Constants.FreeCellValue;
-                    model.FreeCellColumn--;
-
-                    model.MoveCount++;
-                    return true;
-
-                case MoveDirection.Up:
-                    if (model.FreeCellRow == Constants.RowCount - 1)
-                    {
-                        return false;
-                    }
-
-                    model[model.FreeCellRow, model.FreeCellColumn] = model[model.FreeCellRow + 1, model.FreeCellColumn];
-                    model[model.FreeCellRow + 1, model.FreeCellColumn] = Constants.FreeCellValue;
-                    model.FreeCellRow++;
-
-                    model.MoveCount++;
-                    return true;
-
-                case MoveDirection.Down:
-                    if (model.FreeCellRow == 0)
-                    {
-                        return false;
-                    }
-
-                    model[model.FreeCellRow, model.FreeCellColumn] = model[model.FreeCellRow - 1, model.FreeCellColumn];
-                    model[model.FreeCellRow - 1, model.FreeCellColumn] = Constants.FreeCellValue;
-                    model.FreeCellRow--;
-
-                    model.MoveCount++;
-                    return true;
-            }
-
-            return false;
         }
 
         public void RemoveGame(int gameId)
@@ -182,26 +129,9 @@ namespace FifteenGame.Business.Services
             _repository.Remove(gameId);
         }
 
-        public void Shuffle(GameModel model)
-        {
-            Initialize(model);
-
-            var rnd = new Random();
-            for (int i = 0; i < 1000; i++)
-            {
-                var nextMove = (MoveDirection)(rnd.Next(4) + 1);
-                MakeMove(model, nextMove);
-            }
-
-            model.MoveCount = 0;
-        }
-
         private GameModel FromDto(GameDto dto)
         {
-            if (dto == null)
-            {
-                return null;
-            }
+            if (dto == null) return null;
 
             var result = new GameModel
             {
@@ -215,11 +145,6 @@ namespace FifteenGame.Business.Services
                 for (int column = 0; column < Constants.ColumnCount; column++)
                 {
                     result[row, column] = dto.Cells[row, column];
-                    if (result[row, column] == Constants.FreeCellValue)
-                    {
-                        result.FreeCellRow = row;
-                        result.FreeCellColumn = column;
-                    }
                 }
             }
 

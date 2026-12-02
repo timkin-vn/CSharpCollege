@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 
 namespace Calculator.Business.Models
 {
@@ -15,5 +11,14 @@ namespace Calculator.Business.Models
         public string OperationCode { get; internal set; }
 
         internal bool IsLastDigitPressed { get; set; }
+
+        // Новые свойства для дробного ввода, выражения и истории
+        public string InputBuffer { get; internal set; } = "0";
+
+        public string ExpressionText { get; internal set; } = "";
+
+        public string ErrorMessage { get; internal set; } = null;
+
+        public List<string> History { get; } = new List<string>();
     }
 }

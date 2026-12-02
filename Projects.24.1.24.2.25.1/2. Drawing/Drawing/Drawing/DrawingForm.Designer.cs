@@ -36,7 +36,8 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Name = "DrawingForm";
-            this.Text = "Рисунок";
+            this.Text = "Паровозик";
+            this.BackColor = System.Drawing.Color.LightSkyBlue;
             this.Paint += new System.Windows.Forms.PaintEventHandler(this.DrawingForm_Paint);
             this.Resize += new System.EventHandler(this.DrawingForm_Resize);
             this.ResumeLayout(false);

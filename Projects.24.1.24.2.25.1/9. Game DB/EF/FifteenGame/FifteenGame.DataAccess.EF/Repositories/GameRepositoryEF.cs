@@ -6,8 +6,6 @@ using FifteenGame.DataAccess.EF.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FifteenGame.DataAccess.EF.Repositories
 {
@@ -109,33 +107,38 @@ namespace FifteenGame.DataAccess.EF.Repositories
                 }
 
                 game.MoveCount = gameDto.MoveCount;
-                context.SaveChanges();
 
-                bool cellsUpdated = false;
                 for (int row = 0; row < Constants.RowCount; row++)
                 {
                     for (int column = 0; column < Constants.ColumnCount; column++)
                     {
-                        if (gameDto.Cells[row, column] == Constants.FreeCellValue)
-                        {
-                            continue;
-                        }
+                        int newValue = gameDto.Cells[row, column];
+                        var existingCell = game.Cells.FirstOrDefault(c => c.Row == row && c.Column == column);
 
-                        var selectedCell = game.Cells.First(c => c.Value == gameDto.Cells[row, column]);
-                        if (selectedCell.Row != row || selectedCell.Column != column)
+                        if (newValue == Constants.FreeCellValue)
                         {
-                            selectedCell.Row = row;
-                            selectedCell.Column = column;
-                            cellsUpdated = true;
+                            if (existingCell != null)
+                            {
+                                context.Cells.Remove(existingCell);
+                            }
+                        }
+                        else if (existingCell == null)
+                        {
+                            game.Cells.Add(new Cell
+                            {
+                                Row = row,
+                                Column = column,
+                                Value = newValue
+                            });
+                        }
+                        else if (existingCell.Value != newValue)
+                        {
+                            existingCell.Value = newValue;
                         }
                     }
                 }
 
-                if (cellsUpdated)
-                {
-                    context.SaveChanges();
-                }
-
+                context.SaveChanges();
                 return gameDto.Id;
             }
         }
@@ -164,7 +167,11 @@ namespace FifteenGame.DataAccess.EF.Repositories
 
             foreach (var cell in game.Cells)
             {
-                result.Cells[cell.Row, cell.Column] = cell.Value;
+                if (cell.Row >= 0 && cell.Row < Constants.RowCount &&
+                    cell.Column >= 0 && cell.Column < Constants.ColumnCount)
+                {
+                    result.Cells[cell.Row, cell.Column] = cell.Value;
+                }
             }
 
             return result;

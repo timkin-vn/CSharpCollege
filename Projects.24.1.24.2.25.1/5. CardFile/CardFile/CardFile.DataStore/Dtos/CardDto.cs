@@ -61,6 +61,8 @@ namespace CardFile.DataStore.Dtos
         /// </summary>
         public decimal Salary { get; set; }
 
+        public string Email { get; set; }
+
         public CardDto Clone()
         {
             return Mapping.Mapper.Map<CardDto>(this);

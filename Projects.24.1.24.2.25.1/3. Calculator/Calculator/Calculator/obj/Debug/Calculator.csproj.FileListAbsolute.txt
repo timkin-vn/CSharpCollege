@@ -1,0 +1,52 @@
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.exe.config
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.exe
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.pdb
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.Business.dll
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.Business.pdb
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.csproj.AssemblyReference.cache
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.CalculatorForm.resources
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.Properties.Resources.resources
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.csproj.GenerateResource.cache
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.csproj.CoreCompileInputs.cache
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.csproj.Up2Date
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.exe
+C:\Users\user\Рабочий стол\Проекты по C# у Тимкина\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.pdb
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.exe.config
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.exe
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.pdb
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.Business.dll
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.Business.pdb
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.csproj.AssemblyReference.cache
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.CalculatorForm.resources
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.Properties.Resources.resources
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.csproj.GenerateResource.cache
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.csproj.CoreCompileInputs.cache
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.csproj.Up2Date
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.exe
+C:\Users\user\Рабочий стол\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.pdb
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.exe.config
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.exe
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.pdb
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.Business.dll
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.Business.pdb
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.csproj.AssemblyReference.cache
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.CalculatorForm.resources
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.Properties.Resources.resources
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.csproj.GenerateResource.cache
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.csproj.CoreCompileInputs.cache
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.csproj.Up2Date
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.exe
+C:\Users\user\Desktop\Измененные проекты по C#\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.pdb
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.exe.config
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.exe
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.pdb
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.Business.dll
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\bin\Debug\Calculator.Business.pdb
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.csproj.AssemblyReference.cache
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.CalculatorForm.resources
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.Properties.Resources.resources
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.csproj.GenerateResource.cache
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.csproj.CoreCompileInputs.cache
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.csproj.Up2Date
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.exe
+C:\Users\user\Desktop\Kochetkov_Dmitry_24_1_projects\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Debug\Calculator.pdb
