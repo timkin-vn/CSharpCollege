@@ -39,10 +39,12 @@ namespace Marketplace.Wpf
             services.AddSingleton<MainWindow>();
             services.AddSingleton<StartPage>();
             services.AddSingleton<UserLoginPage>();
+            services.AddSingleton<ClientRegistrationPage>();
 
             services.AddSingleton<MainWindowViewModel>();
             services.AddSingleton<StartPageViewModel>();
             services.AddSingleton<UserLoginPageViewModel>();
+            services.AddSingleton<ClientRegistrationPageViewModel>();
 
             services.AddSingleton<ContentManager>();
             services.AddSingleton<ApplicationData>();

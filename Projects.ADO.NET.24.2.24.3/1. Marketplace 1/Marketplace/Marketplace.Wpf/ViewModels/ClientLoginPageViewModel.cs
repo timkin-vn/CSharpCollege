@@ -13,16 +13,21 @@ namespace Marketplace.Wpf.ViewModels
 
         private readonly IClientService _clientService;
 
-        internal ClientLoginPage ClientLoginPage { get; set; }
+        private readonly ClientRegistrationPage _clientRegistrationPage;
+
+        internal Func<bool> CreateNewClientQuestion;
 
         private RelayCommand _checkUserLogin;
 
         public ClientLoginPageViewModel() { }
 
-        public ClientLoginPageViewModel(ContentManager contentManager, IClientService clientService)
+        public ClientLoginPageViewModel(ContentManager contentManager, 
+            IClientService clientService, 
+            ClientRegistrationPage clientRegistrationPage)
         {
             _contentManager = contentManager;
             _clientService = clientService;
+            _clientRegistrationPage = clientRegistrationPage;
         }
 
         public string ClientLogin { get; set; }
@@ -41,10 +46,10 @@ namespace Marketplace.Wpf.ViewModels
                 return;
             }
 
-            if (ClientLoginPage.CreateNewClientQuestion())
+            if (CreateNewClientQuestion?.Invoke() ?? false)
             {
                 // Отобразить страницу регистрации клиента:
-                // _contentManager.SetContent(_clientRegistrationPage);
+                _contentManager.SetContent(_clientRegistrationPage);
             }
         }
     }

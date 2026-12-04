@@ -23,7 +23,7 @@ namespace Marketplace.Wpf.Views
         {
             InitializeComponent();
             DataContext = viewModel;
-            viewModel.ClientLoginPage = this;
+            viewModel.CreateNewClientQuestion += CreateNewClientQuestion;
         }
 
         public bool CreateNewClientQuestion()
