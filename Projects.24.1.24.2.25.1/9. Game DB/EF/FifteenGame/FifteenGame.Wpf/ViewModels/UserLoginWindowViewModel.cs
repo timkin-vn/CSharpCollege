@@ -13,15 +13,26 @@ namespace FifteenGame.Wpf.ViewModels
 {
     public class UserLoginWindowViewModel : ViewModelBase
     {
-        private readonly IUserService _userService = NinjectKernel.Instance.Get<IUserService>();
+        private IUserService _userService = NinjectKernel.Instance.Get<IUserService>();
 
         private UserModel _userModel;
 
-        public string UserName { get; set; }
+        private string _userName;
 
-        internal MainWindowViewModel MainViewModel { get; set; }
+        public string UserName
+        {
+            get => _userName;
+            set
+            {
+                _userName = value;
+                OnPropertyChanged(nameof(UserName));
+            }
+        }
 
-        public bool FindUser()
+        // Вот то самое свойство для связи окон
+        public MainWindow MainWindow { get; set; }
+
+        public bool Login()
         {
             _userModel = _userService.GetUserByName(UserName);
             return _userModel != null;
@@ -34,7 +45,7 @@ namespace FifteenGame.Wpf.ViewModels
 
         public void CommitUser()
         {
-            MainViewModel.CommitUser(_userModel);
+            MainWindow?.ViewModel?.CommitUser(_userModel);
         }
     }
 }

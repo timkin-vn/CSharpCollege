@@ -3,8 +3,6 @@ using CardFile.DataStore.Infrastructure;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace CardFile.DataStore.DataCollection
 {
@@ -12,61 +10,107 @@ namespace CardFile.DataStore.DataCollection
     {
         private readonly List<CardDto> _cards = new List<CardDto>();
 
-        internal int NextId { get; set; } = 5;
+        internal int NextId { get; set; } = 8;
 
         public CardCollection()
         {
             _cards.Add(new CardDto
             {
                 Id = 1,
-                FirstName = "Андрей",
-                MiddleName = "Геннадьевич",
-                LastName = "Захаров",
-                BirthDate = new DateTime(1985, 11, 7),
-                Department = "Отдел разработки",
-                Position = "Руководитель проекта",
-                EmploymentDate = new DateTime(2010, 4, 18),
+                FirstName = "Фантастика / Приключения",
+                MiddleName = "Дени Вильнёв",
+                LastName = "Дюна: Мессия",
+                BirthDate = new DateTime(2026, 12, 18),
+                Department = "Зал №1 (IMAX)",
+                Position = "IMAX 3D",
+                EmploymentDate = new DateTime(2026, 12, 18),
                 DismissalDate = null,
-                Salary = 250000m,
+                Salary = 1800m,
+                Email = "16+"
             });
             _cards.Add(new CardDto
             {
                 Id = 2,
-                FirstName = "Нина",
-                MiddleName = "Аркадьевна",
-                LastName = "Шевченко",
-                BirthDate = new DateTime(1990, 8, 21),
-                Department = "Отдел тестирования",
-                Position = "Старший тестировщик",
-                EmploymentDate = new DateTime(2015, 2, 14),
-                DismissalDate = new DateTime(2024, 11, 3),
-                Salary = 200000m,
+                FirstName = "Фантастика / Экшн",
+                MiddleName = "Энтони и Джо Руссо",
+                LastName = "Мстители: Судный день",
+                BirthDate = new DateTime(2026, 12, 18),
+                Department = "Зал №2 (VIP Lounge)",
+                Position = "Dolby Atmos 3D",
+                EmploymentDate = new DateTime(2026, 12, 18),
+                DismissalDate = null,
+                Salary = 2800m,
+                Email = "16+"
             });
             _cards.Add(new CardDto
             {
                 Id = 3,
-                FirstName = "Виктор",
-                MiddleName = "Петрович",
-                LastName = "Васильев",
-                BirthDate = new DateTime(2001, 3, 11),
-                Department = "Отдел разработки",
-                Position = "Ведущий разработчик",
-                EmploymentDate = new DateTime(2020, 9, 25),
+                FirstName = "Новогодняя комедия",
+                MiddleName = "Александр Котт",
+                LastName = "Ёлки 13",
+                BirthDate = new DateTime(2026, 12, 17),
+                Department = "Зал №3 (Премьерный)",
+                Position = "2D",
+                EmploymentDate = new DateTime(2026, 12, 17),
                 DismissalDate = null,
-                Salary = 300000m,
+                Salary = 750m,
+                Email = "12+"
             });
             _cards.Add(new CardDto
             {
                 Id = 4,
-                FirstName = "Ольга",
-                MiddleName = "Владимировна",
-                LastName = "Меднис",
-                BirthDate = new DateTime(1981, 9, 2),
-                Department = "Бухгалтерия",
-                Position = "Главный бухгалтер",
-                EmploymentDate = new DateTime(2010, 9, 25),
-                DismissalDate = new DateTime(2023, 3, 18),
-                Salary = 150000m,
+                FirstName = "Рождественская мелодрама",
+                MiddleName = "Михаил Локшин",
+                LastName = "Серебряные коньки: Новогодняя ночь",
+                BirthDate = new DateTime(2026, 12, 24),
+                Department = "Зал №2 (VIP Lounge)",
+                Position = "Dolby Vision",
+                EmploymentDate = new DateTime(2026, 12, 24),
+                DismissalDate = null,
+                Salary = 1950m,
+                Email = "12+"
+            });
+            _cards.Add(new CardDto
+            {
+                Id = 5,
+                FirstName = "Рождественское фэнтези",
+                MiddleName = "Роберт Земекис",
+                LastName = "Рождественская история",
+                BirthDate = new DateTime(2026, 12, 25),
+                Department = "Зал №1 (IMAX)",
+                Position = "IMAX 3D",
+                EmploymentDate = new DateTime(2026, 12, 25),
+                DismissalDate = null,
+                Salary = 1100m,
+                Email = "6+"
+            });
+            _cards.Add(new CardDto
+            {
+                Id = 6,
+                FirstName = "Семейная комедия",
+                MiddleName = "Крис Коламбус",
+                LastName = "Один дома (Новогодний спецпоказ)",
+                BirthDate = new DateTime(2026, 12, 30),
+                Department = "Зал №4 (Уютный)",
+                Position = "2D Реставрация",
+                EmploymentDate = new DateTime(2026, 12, 30),
+                DismissalDate = null,
+                Salary = 550m,
+                Email = "0+"
+            });
+            _cards.Add(new CardDto
+            {
+                Id = 7,
+                FirstName = "Драма / Триллер",
+                MiddleName = "Кристофер Нолан",
+                LastName = "Одиссея",
+                BirthDate = new DateTime(2026, 7, 17),
+                Department = "Зал №2 (VIP Lounge)",
+                Position = "70mm Film",
+                EmploymentDate = new DateTime(2026, 10, 15),
+                DismissalDate = new DateTime(2026, 11, 28),
+                Salary = 2400m,
+                Email = "16+"
             });
 
             MapperInitialization.PreRegister();
@@ -74,17 +118,6 @@ namespace CardFile.DataStore.DataCollection
 
         public IEnumerable<CardDto> GetAll()
         {
-            //return _cards;
-
-            //var result = new List<CardDto>();
-
-            //foreach (var card in _cards)
-            //{
-            //    result.Add(card.Clone());
-            //}
-
-            //return result;
-
             return _cards.Select(c => c.Clone()).ToList();
         }
 

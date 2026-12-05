@@ -1,62 +1,277 @@
 ﻿@model FifteenGame.Web.Models.GameViewModel
 
 @{
-    ViewBag.Title = "Игра 15";
-    bool isGameOver = (bool?)ViewBag.IsGameOver ?? false;
+    ViewBag.Title = "Крестики-нолики с ботом";
 }
 
-<main>
-    <h2>Игра 15</h2>
-
-    @if (isGameOver)
-    {
-        <h2 class="text-danger">Поздравляем! Игра завершена.</h2>
-
-        <div>
-            @Html.ActionLink("Повторить", "Index", new {}, new { @class = "btn btn-success" })
-        </div>
+<style>
+    html, body {
+        background-color: #0b0f19 !important;
+        color: #f8fafc;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
     }
 
-    <div class="container">
-        @for (int row = 0; row < Model.RowCount; row++)
-        {
-            <div class="row">
-                <div class="col-2"></div>
+    .container.body-content {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
 
-                @for (int column = 0; column < Model.ColumnCount; column++)
-                {
-                    if (Model.Cells[row, column].IsEmpty)
-                    {
-                        <div class="col-2"></div>
-                        continue;
-                    }
+    footer, hr {
+        display: none !important;
+    }
 
-                    if (isGameOver || Model.Cells[row, column].Direction == FifteenGame.Business.Models.MoveDirection.None)
-                    {
-                        @*<div class="col-2 d-grid p-2 text-center">
-                            <div class="btn btn-success fs-3">@Model.Cells[row, column].Text</div>
-                        </div>*@
+    .ttt-arena {
+        width: 100%;
+        min-height: calc(100vh - 56px);
+        background: #0f172a;
+        color: #f8fafc;
+        padding: 28px 40px;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
 
-                        <div class="col-2 d-grid p-2 text-center">
-                            <img src="@Url.Content($"~/Content/img/{@Model.Cells[row, column].Text}.png")"
-                                 style="width: 150px; height: 150px; display: block; margin: auto;" />
-                        </div>
+    .ttt-inner {
+        width: 100%;
+        max-width: 780px;
+    }
 
-                        continue;
-                    }
+    .ttt-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 22px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
 
-                    <div class="col-2 d-grid p-2 text-center">
-                        @*@Html.ActionLink(Model.Cells[row, column].Text, "MakeMove",
-                            new { directionText = Model.Cells[row, column].DirectionText },
-                            new { @class = "btn btn-success fs-3" })*@
+    .ttt-title {
+        font-size: 28px;
+        font-weight: 800;
+        margin: 0;
+        letter-spacing: 0.5px;
+    }
 
-                        <a href="@Url.Action("MakeMove", "Game", new { directionText = Model.Cells[row, column].DirectionText })">
-                            <img src="@Url.Content($"~/Content/img/{@Model.Cells[row, column].Text}.png")"
-                                    style="width: 150px; height: 150px; display: block; margin: auto;" />
-                        </a>
-                    </div>
-                }
-            </div>
+    .ttt-diff-group {
+        display: flex;
+        gap: 8px;
+    }
+
+    .ttt-diff-btn {
+        padding: 8px 16px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none !important;
+        background: #1e293b;
+        color: #94a3b8;
+        border: 1px solid #334155;
+        transition: 0.15s;
+    }
+
+        .ttt-diff-btn:hover {
+            color: #fff;
+            border-color: #64748b;
         }
+
+        .ttt-diff-btn.active {
+            background: #3b82f6;
+            color: #fff;
+            border-color: #3b82f6;
+        }
+
+    .ttt-scoreboard {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 22px;
+    }
+
+    .ttt-score-card {
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 14px;
+        padding: 14px;
+        text-align: center;
+    }
+
+    .ttt-score-label {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    .ttt-score-val {
+        font-size: 32px;
+        font-weight: 800;
+        color: #fff;
+    }
+
+    .ttt-status {
+        text-align: center;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #38bdf8;
+    }
+
+        .ttt-status.win {
+            color: #34d399;
+        }
+
+        .ttt-status.lose {
+            color: #fb7185;
+        }
+
+        .ttt-status.draw {
+            color: #fbbf24;
+        }
+
+    .ttt-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 145px);
+        grid-template-rows: repeat(3, 145px);
+        gap: 16px;
+        justify-content: center;
+        margin-bottom: 26px;
+    }
+
+    .ttt-cell {
+        background: #1e293b;
+        border: 2px solid #334155;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 72px;
+        font-weight: 800;
+        text-decoration: none !important;
+        transition: 0.15s;
+        user-select: none;
+    }
+
+    a.ttt-cell:hover {
+        background: #273549;
+        border-color: #38bdf8;
+        transform: translateY(-2px);
+    }
+
+    .ttt-cell.winning {
+        background: #064e3b !important;
+        border-color: #10b981 !important;
+    }
+
+    .sym-x {
+        color: #38bdf8;
+    }
+
+    .sym-o {
+        color: #f43f5e;
+    }
+
+    .ttt-controls {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .ttt-action-btn {
+        padding: 12px 22px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none !important;
+        background: #1e293b;
+        color: #f8fafc;
+        border: 1px solid #334155;
+        transition: 0.15s;
+    }
+
+        .ttt-action-btn:hover {
+            background: #334155;
+            color: #fff;
+        }
+
+        .ttt-action-btn.primary {
+            background: #3b82f6;
+            border-color: #3b82f6;
+            color: #fff;
+        }
+
+            .ttt-action-btn.primary:hover {
+                background: #2563eb;
+            }
+</style>
+
+<main class="ttt-arena">
+    <div class="ttt-inner">
+        <div class="ttt-header">
+            <h2 class="ttt-title">КРЕСТИКИ-НОЛИКИ</h2>
+            <div class="ttt-diff-group">
+                <a href="@Url.Action("SetDifficulty", "Game", new { difficulty = 0 })"
+                   class="ttt-diff-btn @(Model.Difficulty == 0 ? "active" : "")">Легко</a>
+                <a href="@Url.Action("SetDifficulty", "Game", new { difficulty = 1 })"
+                   class="ttt-diff-btn @(Model.Difficulty == 1 ? "active" : "")">Сложно</a>
+                <a href="@Url.Action("SetDifficulty", "Game", new { difficulty = 2 })"
+                   class="ttt-diff-btn @(Model.Difficulty == 2 ? "active" : "")">Невозможно</a>
+            </div>
+        </div>
+
+        <div class="ttt-scoreboard">
+            <div class="ttt-score-card">
+                <span class="ttt-score-label" style="color: #38bdf8;">Вы (X)</span>
+                <span class="ttt-score-val">@Model.PlayerWins</span>
+            </div>
+            <div class="ttt-score-card">
+                <span class="ttt-score-label" style="color: #fbbf24;">Ничьи</span>
+                <span class="ttt-score-val">@Model.Draws</span>
+            </div>
+            <div class="ttt-score-card">
+                <span class="ttt-score-label" style="color: #f43f5e;">Бот (O)</span>
+                <span class="ttt-score-val">@Model.BotWins</span>
+            </div>
+        </div>
+
+        @{
+            string statusClass = "";
+            if (Model.StatusMessage.Contains("победили")) { statusClass = "win"; }
+            else if (Model.StatusMessage.Contains("Бот")) { statusClass = "lose"; }
+            else if (Model.StatusMessage.Contains("Ничья")) { statusClass = "draw"; }
+        }
+        <div class="ttt-status @statusClass">@Model.StatusMessage</div>
+
+        <div class="ttt-grid">
+            @foreach (var cell in Model.Cells)
+            {
+                string symClass = cell.Symbol == "X" ? "sym-x" : "sym-o";
+                string winClass = cell.IsWinningCell ? "winning" : "";
+
+                if (!Model.IsGameOver && cell.IsEmpty)
+                {
+                    <a href="@Url.Action("MakeMove", "Game", new { index = cell.Index })"
+                       class="ttt-cell @winClass"></a>
+                }
+                else
+                {
+                    <div class="ttt-cell @winClass @symClass">@cell.Symbol</div>
+                }
+            }
+        </div>
+
+        <div class="ttt-controls">
+            <a href="@Url.Action("Index", "Game", new { botStarts = false })" class="ttt-action-btn primary">Новая игра (Вы первый)</a>
+            <a href="@Url.Action("Index", "Game", new { botStarts = true })" class="ttt-action-btn">Ход бота первым</a>
+            <a href="@Url.Action("Index", "Game", new { resetScore = true })" class="ttt-action-btn">Сбросить счёт</a>
+        </div>
     </div>
 </main>

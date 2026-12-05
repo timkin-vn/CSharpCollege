@@ -1,26 +1,10 @@
-﻿using FifteenGame.Common.BusinessModels;
-using FifteenGame.Wpf.ViewModels;
+﻿using FifteenGame.Wpf.ViewModels;
 using FifteenGame.Wpf.Views;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace FifteenGame.Wpf
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindowViewModel ViewModel => (MainWindowViewModel)DataContext;
@@ -30,25 +14,52 @@ namespace FifteenGame.Wpf
             InitializeComponent();
         }
 
-        private void Grid_MouseDown(object sender, MouseButtonEventArgs e)
+        private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            var direction = (MoveDirection)((FrameworkElement)sender).Tag;
-            ViewModel.MakeMove(direction, OnGameFinished);
-        }
-
-        private void OnGameFinished()
-        {
-            if (MessageBox.Show("Игра окончена. Повторить?", "Поздравляем!", MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
+            if (!ShowLoginDialog())
             {
-                ViewModel.Initialize();
+                Close();
             }
         }
 
-        private void Window_Loaded(object sender, RoutedEventArgs e)
+        private void SwitchUser_Click(object sender, RoutedEventArgs e)
+        {
+            if (ShowLoginDialog())
+            {
+                ViewModel.PlayerWins = 0;
+                ViewModel.BotWins = 0;
+                ViewModel.Draws = 0;
+            }
+        }
+
+        private bool ShowLoginDialog()
         {
             var dialog = new UserLoginWindow();
-            dialog.ViewModel.MainViewModel = ViewModel;
-            dialog.ShowDialog();
+            dialog.ViewModel.MainWindow = this;
+            return dialog.ShowDialog() == true;
+        }
+
+        private void Cell_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (sender is FrameworkElement element && element.DataContext is CellViewModel cell)
+            {
+                ViewModel.MakePlayerMove(cell);
+            }
+        }
+
+        private void NewGamePlayerFirst_Click(object sender, RoutedEventArgs e)
+        {
+            ViewModel.NewGame(botStarts: false);
+        }
+
+        private void NewGameBotFirst_Click(object sender, RoutedEventArgs e)
+        {
+            ViewModel.NewGame(botStarts: true);
+        }
+
+        private void ResetScore_Click(object sender, RoutedEventArgs e)
+        {
+            ViewModel.ResetScore();
         }
     }
 }

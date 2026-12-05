@@ -57,5 +57,9 @@ namespace CardFile.Business.Models
         /// Оклад
         /// </summary>
         public decimal Salary { get; set; }
+        /// <summary>
+        /// Email
+        /// </summary>
+        public string Email { get; set; }
     }
 }

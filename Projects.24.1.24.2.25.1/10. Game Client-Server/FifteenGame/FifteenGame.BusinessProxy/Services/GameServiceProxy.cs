@@ -3,13 +3,8 @@ using FifteenGame.Common.BusinessDtos;
 using FifteenGame.Common.BusinessModels;
 using FifteenGame.Common.Contracts.Services;
 using FifteenGame.Common.Definitions;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Net.Http.Json;
-using System.Text;
 using System.Text.Json;
-using System.Threading.Tasks;
 
 namespace FifteenGame.BusinessProxy.Services
 {
@@ -39,6 +34,18 @@ namespace FifteenGame.BusinessProxy.Services
             }
         }
 
+        public GameModel StartNewGame(int userId)
+        {
+            using (var httpClient = HttpConnection.HttpClient)
+            {
+                var response = httpClient.PostAsync($"api/games/start-new/{userId}", null).Result;
+                response.EnsureSuccessStatusCode();
+
+                var reply = JsonSerializer.Deserialize<GameReply>(response.Content.ReadAsStringAsync().Result);
+                return FromDto(reply);
+            }
+        }
+
         public bool? IsGameOver(int gameId)
         {
             using (var httpClient = HttpConnection.HttpClient)
@@ -51,11 +58,17 @@ namespace FifteenGame.BusinessProxy.Services
             }
         }
 
-        public GameModel MakeMove(int gameId, MoveDirection direction)
+        public GameModel MakeMove(int gameId, int row, int column, int cellValue)
         {
             using (var httpClient = HttpConnection.HttpClient)
             {
-                var httpContent = JsonContent.Create(new MakeMoveRequest { GameId = gameId, Direction = direction.ToString() });
+                var httpContent = JsonContent.Create(new MakeMoveRequest
+                {
+                    GameId = gameId,
+                    Row = row,
+                    Column = column,
+                    CellValue = cellValue
+                });
                 var response = httpClient.PostAsync("api/games/make-move", httpContent).Result;
                 response.EnsureSuccessStatusCode();
 

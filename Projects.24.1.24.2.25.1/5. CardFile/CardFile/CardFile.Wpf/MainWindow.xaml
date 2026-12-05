@@ -5,49 +5,190 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:CardFile.Wpf" xmlns:viewmodels="clr-namespace:CardFile.Wpf.ViewModels"
         mc:Ignorable="d"
-        Title="{Binding WindowTitle}" Height="450" Width="800" Loaded="Window_Loaded" Initialized="Window_Initialized">
+        Title="{Binding WindowTitle}" Height="640" Width="1080" MinHeight="520" MinWidth="900"
+        Background="#0B0F19" Foreground="#F8FAFC" WindowStartupLocation="CenterScreen"
+        Loaded="Window_Loaded" Initialized="Window_Initialized">
+
     <Window.DataContext>
         <viewmodels:MainWindowViewModel />
     </Window.DataContext>
 
-    <DockPanel>
-        <Menu DockPanel.Dock="Top">
-            <MenuItem Header="_Файл">
-                <MenuItem Header="_Открыть..." Click="FileOpenMenuItem_Click" />
-                <MenuItem Header="_Сохранить" Click="FileSaveMenuItem_Click" />
-                <MenuItem Header="Со_хранить как..." Click="FileSaveAsMenuItem_Click" />
-                <Separator />
-                <MenuItem Header="В_ыход" Click="FileExitMenuItem_Click" />
-            </MenuItem>
-        </Menu>
-        
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
+    <Window.Resources>
+        <Style x:Key="CinemaBtn" TargetType="Button">
+            <Setter Property="Background" Value="#1E293B"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bdr" Background="{TemplateBinding Background}" CornerRadius="8"
+                                Padding="{TemplateBinding Padding}" BorderThickness="1" BorderBrush="#334155">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bdr" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bdr" Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
-            <DataGrid Grid.Row="0" ItemsSource="{Binding Cards}" SelectedItem="{Binding SelectedCard}" SelectionChanged="DataGrid_SelectionChanged"
-                      AutoGenerateColumns="False" IsReadOnly="True"
-                      CanUserAddRows="False" SelectionMode="Single" Margin="5">
-                <DataGrid.Columns>
-                    <DataGridTextColumn Header="ФИО" Binding="{Binding Fio}" />
-                    <DataGridTextColumn Header="Дата рождения" Binding="{Binding BirthDateText}" />
-                    <DataGridTextColumn Header="Подразделение" Binding="{Binding Department}" />
-                    <DataGridTextColumn Header="Должность" Binding="{Binding Position}" />
-                    <DataGridTextColumn Header="Дата трудоустройства" Binding="{Binding EmploymentDateText}" />
-                    <DataGridTextColumn Header="Дата увольнения" Binding="{Binding DismissalDateText}" />
-                    <DataGridTextColumn Header="Оклад" Binding="{Binding SalaryText}" />
-                </DataGrid.Columns>
-            </DataGrid>
-            
-            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="Создать" Padding="5" Margin="5" VerticalAlignment="Center" Click="CreateButton_Click" />
-                <Button Content="Правка" IsEnabled="{Binding IsEditButtonEnabled}" Padding="5" Margin="5" VerticalAlignment="Center" 
-                        Click="EditButton_Click" />
-                <Button Content="Удалить" IsEnabled="{Binding IsDeleteButtonEnabled}" Padding="5" Margin="5" VerticalAlignment="Center" 
-                        Click="DeleteButton_Click" />
+        <Style x:Key="PrimaryBtn" TargetType="Button" BasedOn="{StaticResource CinemaBtn}">
+            <Setter Property="Background" Value="#E11D48"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style x:Key="AccentBtn" TargetType="Button" BasedOn="{StaticResource CinemaBtn}">
+            <Setter Property="Background" Value="#F59E0B"/>
+            <Setter Property="Foreground" Value="#0B0F19"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,16">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="Открыть афишу" Style="{StaticResource CinemaBtn}" Margin="0,0,8,0" Click="FileOpenMenuItem_Click"/>
+                <Button Content="Сохранить" Style="{StaticResource CinemaBtn}" Margin="0,0,8,0" Click="FileSaveMenuItem_Click"/>
+                <Button Content="Сохранить как..." Style="{StaticResource CinemaBtn}" Click="FileSaveAsMenuItem_Click"/>
             </StackPanel>
+
+            <TextBlock Text="КИНОАФИША И РАСПИСАНИЕ СЕАНСОВ" FontSize="22" FontWeight="Bold"
+                       Foreground="#F8FAFC" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <Border Grid.Row="1" Background="#131A2A" CornerRadius="10" Padding="14" Margin="0,0,0,14" BorderThickness="1" BorderBrush="#1E293B">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Content="+ Добавить фильм" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,0" Click="CreateButton_Click"/>
+                    <Button Content="Редактировать" Style="{StaticResource AccentBtn}" IsEnabled="{Binding IsEditButtonEnabled}" Margin="0,0,8,0" Click="EditButton_Click"/>
+                    <Button Content="Удалить" Style="{StaticResource CinemaBtn}" IsEnabled="{Binding IsDeleteButtonEnabled}" Click="DeleteButton_Click"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Поиск:" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="13"/>
+                    <TextBox Width="250" Padding="8,6" Background="#0B0F19" Foreground="White" CaretBrush="White"
+                             BorderBrush="#334155" BorderThickness="1" FontSize="13"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <TextBlock Text="Статус:" Foreground="#94A3B8" VerticalAlignment="Center" Margin="18,0,8,0" FontSize="13"/>
+                    <ComboBox Width="165" SelectedIndex="{Binding StatusFilterIndex}" Padding="8,6" FontSize="13">
+                        <ComboBoxItem Content="Все фильмы"/>
+                        <ComboBoxItem Content="Сейчас в прокате"/>
+                        <ComboBoxItem Content="Прокат завершён"/>
+                    </ComboBox>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <DataGrid Grid.Row="2" ItemsSource="{Binding Cards}" SelectedItem="{Binding SelectedCard}"
+                  SelectionChanged="DataGrid_SelectionChanged" MouseDoubleClick="DataGrid_MouseDoubleClick"
+                  AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionMode="Single"
+                  Background="#131A2A" Foreground="#F8FAFC" RowBackground="#131A2A" AlternatingRowBackground="#172033"
+                  BorderBrush="#1E293B" BorderThickness="1" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#1E293B"
+                  HeadersVisibility="Column" RowHeight="38" ColumnHeaderHeight="40" FontSize="13">
+
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background" Value="#1E293B"/>
+                    <Setter Property="Foreground" Value="#F59E0B"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+                    <Setter Property="Padding" Value="12,0"/>
+                    <Setter Property="BorderThickness" Value="0,0,1,0"/>
+                    <Setter Property="BorderBrush" Value="#334155"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+
+            <DataGrid.CellStyle>
+                <Style TargetType="DataGridCell">
+                    <Setter Property="Padding" Value="10,0"/>
+                    <Setter Property="BorderThickness" Value="0"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="DataGridCell">
+                                <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                                    <ContentPresenter VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#312E81"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.CellStyle>
+
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsWorkingTillNow}" Value="False">
+                            <Setter Property="Background" Value="#2A121A"/>
+                            <Setter Property="Foreground" Value="#FDA4AF"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название фильма" Binding="{Binding MovieTitle}" Width="1.6*" FontWeight="Bold"/>
+                <DataGridTextColumn Header="Жанр и режиссёр" Binding="{Binding GenreAndDirector}" Width="1.5*"/>
+                <DataGridTextColumn Header="Рейтинг" Binding="{Binding AgeRating}" Width="75"/>
+                <DataGridTextColumn Header="Кинотеатр / Зал" Binding="{Binding Department}" Width="1.2*"/>
+                <DataGridTextColumn Header="Формат" Binding="{Binding Position}" Width="105"/>
+                <DataGridTextColumn Header="Премьера" Binding="{Binding BirthDateText}" Width="95"/>
+                <DataGridTextColumn Header="Старт проката" Binding="{Binding EmploymentDateText}" Width="105"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding StatusText}" Width="95"/>
+                <DataGridTextColumn Header="Билет" Binding="{Binding SalaryText}" Width="90" FontWeight="Bold"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Grid Grid.Row="3" Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="#131A2A" CornerRadius="10" Padding="14,10" BorderThickness="1" BorderBrush="#1E293B">
+                <StackPanel>
+                    <TextBlock Text="ВСЕГО ФИЛЬМОВ В АФИШЕ" Foreground="#94A3B8" FontSize="11" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding TotalMoviesCount}" Foreground="#38BDF8" FontSize="22" FontWeight="Bold" Margin="0,2,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Background="#131A2A" CornerRadius="10" Padding="14,10" BorderThickness="1" BorderBrush="#1E293B">
+                <StackPanel>
+                    <TextBlock Text="СЕЙЧАС В ПРОКАТЕ" Foreground="#94A3B8" FontSize="11" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding ActiveMoviesCount}" Foreground="#34D399" FontSize="22" FontWeight="Bold" Margin="0,2,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="4" Background="#131A2A" CornerRadius="10" Padding="14,10" BorderThickness="1" BorderBrush="#1E293B">
+                <StackPanel>
+                    <TextBlock Text="СРЕДНЯЯ ЦЕНА БИЛЕТА" Foreground="#94A3B8" FontSize="11" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding AverageTicketPrice}" Foreground="#F59E0B" FontSize="22" FontWeight="Bold" Margin="0,2,0,0"/>
+                </StackPanel>
+            </Border>
         </Grid>
-    </DockPanel>
+    </Grid>
 </Window>

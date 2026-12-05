@@ -2,25 +2,12 @@
 using CardFile.Wpf.Views;
 using Microsoft.Win32;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace CardFile.Wpf
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindowViewModel ViewModel => (MainWindowViewModel)DataContext;
@@ -34,8 +21,9 @@ namespace CardFile.Wpf
         {
             var dialog = new OpenFileDialog
             {
-                Filter = "Текстовые файлы|*.txt|Файлы CSV|*.csv|Двоичные файлы картотеки|*.cardbin" +
-                    "|XML-файлы картотеки|*.cardxml|JSON-файлы картотеки|*.cardjson|ZIP-архив картотеки|*.cardzip",
+                Title = "Открыть файл киноафиши",
+                Filter = "Текстовые файлы афиши|*.txt|Файлы CSV афиши|*.csv|Двоичные файлы киноафиши|*.cardbin" +
+                    "|XML-файлы киноафиши|*.cardxml|JSON-файлы киноафиши|*.cardjson|ZIP-архив киноафиши|*.cardzip",
             };
 
             if (dialog.ShowDialog() == true)
@@ -79,8 +67,9 @@ namespace CardFile.Wpf
         {
             var dialog = new SaveFileDialog
             {
-                Filter = "Текстовые файлы|*.txt|Файлы CSV|*.csv|Двоичные файлы картотеки|*.cardbin" +
-                    "|XML-файлы картотеки|*.cardxml|JSON-файлы картотеки|*.cardjson|ZIP-архив картотеки|*.cardzip",
+                Title = "Сохранить киноафишу как...",
+                Filter = "Текстовые файлы афиши|*.txt|Файлы CSV афиши|*.csv|Двоичные файлы киноафиши|*.cardbin" +
+                    "|XML-файлы киноафиши|*.cardxml|JSON-файлы киноафиши|*.cardjson|ZIP-архив киноафиши|*.cardzip",
             };
 
             if (dialog.ShowDialog() == true)
@@ -107,29 +96,30 @@ namespace CardFile.Wpf
             var card = ViewModel.GetNewCard();
             window.ViewModel.LoadViewModel(card);
 
-            if (window.ShowDialog() != true)
-            {
-                return;
-            }
+            if (window.ShowDialog() != true) return;
 
             ViewModel.SaveNewCard(window.ViewModel);
         }
 
         private void EditButton_Click(object sender, RoutedEventArgs e)
         {
+            OpenSelectedForEdit();
+        }
+
+        private void DataGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            OpenSelectedForEdit();
+        }
+
+        private void OpenSelectedForEdit()
+        {
             var card = ViewModel.GetSelectedCard();
-            if (card == null)
-            {
-                return;
-            }
+            if (card == null) return;
 
             var window = new CardEditWindow();
             window.ViewModel.LoadViewModel(card);
 
-            if (window.ShowDialog() != true)
-            {
-                return;
-            }
+            if (window.ShowDialog() != true) return;
 
             ViewModel.SaveEditedCard(window.ViewModel);
         }

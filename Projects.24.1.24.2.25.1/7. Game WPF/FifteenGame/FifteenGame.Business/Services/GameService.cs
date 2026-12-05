@@ -23,6 +23,9 @@ namespace FifteenGame.Business.Services
             model[GameModel.RowCount - 1, GameModel.ColumnCount - 1] = GameModel.FreeCellValue;
             model.FreeCellRow = GameModel.RowCount - 1;
             model.FreeCellColumn = GameModel.ColumnCount - 1;
+
+            
+            model.MoveCount = 0;
         }
 
         public bool MakeMove(GameModel model, MoveDirection direction)
@@ -38,6 +41,7 @@ namespace FifteenGame.Business.Services
                     model[model.FreeCellRow, model.FreeCellColumn] = model[model.FreeCellRow, model.FreeCellColumn + 1];
                     model[model.FreeCellRow, model.FreeCellColumn + 1] = GameModel.FreeCellValue;
                     model.FreeCellColumn++;
+                    model.MoveCount++; 
                     return true;
 
                 case MoveDirection.Right:
@@ -49,6 +53,7 @@ namespace FifteenGame.Business.Services
                     model[model.FreeCellRow, model.FreeCellColumn] = model[model.FreeCellRow, model.FreeCellColumn - 1];
                     model[model.FreeCellRow, model.FreeCellColumn - 1] = GameModel.FreeCellValue;
                     model.FreeCellColumn--;
+                    model.MoveCount++; 
                     return true;
 
                 case MoveDirection.Up:
@@ -60,6 +65,7 @@ namespace FifteenGame.Business.Services
                     model[model.FreeCellRow, model.FreeCellColumn] = model[model.FreeCellRow + 1, model.FreeCellColumn];
                     model[model.FreeCellRow + 1, model.FreeCellColumn] = GameModel.FreeCellValue;
                     model.FreeCellRow++;
+                    model.MoveCount++; 
                     return true;
 
                 case MoveDirection.Down:
@@ -71,6 +77,7 @@ namespace FifteenGame.Business.Services
                     model[model.FreeCellRow, model.FreeCellColumn] = model[model.FreeCellRow - 1, model.FreeCellColumn];
                     model[model.FreeCellRow - 1, model.FreeCellColumn] = GameModel.FreeCellValue;
                     model.FreeCellRow--;
+                    model.MoveCount++; 
                     return true;
             }
 
@@ -87,6 +94,8 @@ namespace FifteenGame.Business.Services
                 var nextMove = (MoveDirection)(rnd.Next(4) + 1);
                 MakeMove(model, nextMove);
             }
+
+            model.MoveCount = 0;
         }
 
         public bool IsGameOver(GameModel model)

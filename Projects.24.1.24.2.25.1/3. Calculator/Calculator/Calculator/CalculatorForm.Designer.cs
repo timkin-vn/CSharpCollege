@@ -46,6 +46,8 @@
             this.SubtractButton = new System.Windows.Forms.Button();
             this.EqualButton = new System.Windows.Forms.Button();
             this.MoveXToYButton = new System.Windows.Forms.Button();
+            this.SquareRootButton = new System.Windows.Forms.Button();
+            this.SquareButton = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // DisplayLabel
@@ -96,7 +98,7 @@
             // Digit0Button
             // 
             this.Digit0Button.Font = new System.Drawing.Font("Microsoft Sans Serif", 27.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.Digit0Button.Location = new System.Drawing.Point(13, 347);
+            this.Digit0Button.Location = new System.Drawing.Point(240, 347);
             this.Digit0Button.Name = "Digit0Button";
             this.Digit0Button.Size = new System.Drawing.Size(107, 63);
             this.Digit0Button.TabIndex = 4;
@@ -248,6 +250,28 @@
             this.MoveXToYButton.Visible = false;
             this.MoveXToYButton.Click += new System.EventHandler(this.MoveXToYButton_Click);
             // 
+            // SquareRootButton
+            // 
+            this.SquareRootButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 27.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.SquareRootButton.Location = new System.Drawing.Point(12, 347);
+            this.SquareRootButton.Name = "SquareRootButton";
+            this.SquareRootButton.Size = new System.Drawing.Size(107, 63);
+            this.SquareRootButton.TabIndex = 18;
+            this.SquareRootButton.Text = "√";
+            this.SquareRootButton.UseVisualStyleBackColor = true;
+            this.SquareRootButton.Click += new System.EventHandler(this.SquareRootButton_Click);
+            // 
+            // SquareButton
+            // 
+            this.SquareButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 27.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.SquareButton.Location = new System.Drawing.Point(126, 347);
+            this.SquareButton.Name = "SquareButton";
+            this.SquareButton.Size = new System.Drawing.Size(107, 63);
+            this.SquareButton.TabIndex = 19;
+            this.SquareButton.Text = "x²";
+            this.SquareButton.UseVisualStyleBackColor = true;
+            this.SquareButton.Click += new System.EventHandler(this.SquareButton_Click);
+            // 
             // CalculatorForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -255,6 +279,8 @@
             this.ClientSize = new System.Drawing.Size(646, 422);
             this.Controls.Add(this.MoveXToYButton);
             this.Controls.Add(this.EqualButton);
+            this.Controls.Add(this.SquareRootButton);
+            this.Controls.Add(this.SquareButton);
             this.Controls.Add(this.SubtractButton);
             this.Controls.Add(this.AddButton);
             this.Controls.Add(this.DivideButton);
@@ -299,6 +325,8 @@
         private System.Windows.Forms.Button SubtractButton;
         private System.Windows.Forms.Button EqualButton;
         private System.Windows.Forms.Button MoveXToYButton;
+        private System.Windows.Forms.Button SquareRootButton;
+        private System.Windows.Forms.Button SquareButton;
     }
 }
 
