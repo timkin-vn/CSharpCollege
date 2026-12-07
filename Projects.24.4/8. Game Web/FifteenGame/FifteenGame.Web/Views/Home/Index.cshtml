@@ -1,0 +1,11 @@
+﻿@{
+    ViewBag.Title = "Игра на совпадения";
+}
+
+<main>
+    <section class="row" aria-labelledby="gameTitle">
+        <h1 id="gameTitle">Игра на совпадения</h1>
+        <p class="lead">Найдите все пары одинаковых карточек.</p>
+        <p>@Html.ActionLink("Начать игру", "Index", "Game", null, new { @class = "btn btn-primary btn-lg" })</p>
+    </section>
+</main>

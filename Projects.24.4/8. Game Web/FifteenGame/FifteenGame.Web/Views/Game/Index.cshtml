@@ -1,0 +1,50 @@
+﻿@model FifteenGame.Web.Models.GameViewModel
+
+@{
+    ViewBag.Title = "Игра на coincidências";
+    bool isGameOver = (bool?)ViewBag.IsGameOver ?? false;
+}
+
+<main>
+    <h2>Игра на совпадения</h2>
+    <p>Откройте две одинаковые карточки. Найдите все 8 пар.</p>
+
+    @if (isGameOver)
+    {
+        <h2 class="text-danger">Поздравляем! Игра завершена</h2>
+        <div>
+            @Html.ActionLink("Повторить", "Index", new { }, new { @class = "btn btn-success" })
+        </div>
+    }
+
+    <div class="container">
+        @for (int row = 0; row < Model.RowCount; row++)
+        {
+            <div class="row">
+                <div class="col-2"></div>
+                @for (int column = 0; column < Model.ColumnCount; column++)
+                {
+                    var cell = Model.Cells[row, column];
+                    if (cell.IsEmpty)
+                    {
+                        <div class="col-2"></div>
+                        continue;
+                    }
+
+                    <div class="col-2 d-grid p-2 text-center">
+                        @if (isGameOver || cell.IsVisible)
+                        {
+                            <div class="btn btn-success fs-3" style="height: 100px; padding-top: 25px;">@cell.Text</div>
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("MakeMove", "Game", new { directionText = cell.DirectionText })">
+                                <div class="btn btn-primary fs-3" style="width: 100%; height: 100px; padding-top: 25px;">?</div>
+                            </a>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</main>
