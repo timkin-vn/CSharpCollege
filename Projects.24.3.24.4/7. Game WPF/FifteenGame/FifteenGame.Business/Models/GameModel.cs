@@ -8,22 +8,32 @@ namespace FifteenGame.Business.Models
 {
     public class GameModel
     {
-        public const int RowCount = 4;
+        public const int RowCount = 5;
+        public const int ColumnCount = 5;
+        public const int InitialMoney = 2000;
+        public const int ShopCost = 300;
+        public const int TargetTurns = 10; // Сколько ходов нужно продержаться для победы
 
-        public const int ColumnCount = 4;
+        // Двумерные массивы для хранения состояния поля
+        private int[,] _peopleCount = new int[RowCount, ColumnCount];
+        private bool[,] _hasShop = new bool[RowCount, ColumnCount];
+        private bool[,] _isVeggie = new bool[RowCount, ColumnCount];    // ЗОЖ матрица
+        private bool[,] _isRevealed = new bool[RowCount, ColumnCount];  // Раскрыта ли ячейка для игрока
 
-        public const int FreeCellValue = -1;
+        public int GetPeopleCount(int row, int column) => _peopleCount[row, column];
+        public void SetPeopleCount(int row, int column, int value) => _peopleCount[row, column] = value;
 
-        private int[,] _cells = new int[RowCount, ColumnCount];
+        public bool GetHasShop(int row, int column) => _hasShop[row, column];
+        public void SetHasShop(int row, int column, bool value) => _hasShop[row, column] = value;
 
-        public int this[int row, int column]
-        {
-            get => _cells[row, column];
-            internal set => _cells[row, column] = value;
-        }
+        public bool GetIsVeggie(int row, int column) => _isVeggie[row, column];
+        public void SetIsVeggie(int row, int column, bool value) => _isVeggie[row, column] = value;
 
-        public int FreeCellRow { get; internal set; }
+        public bool GetIsRevealed(int row, int column) => _isRevealed[row, column];
+        public void SetIsRevealed(int row, int column, bool value) => _isRevealed[row, column] = value;
 
-        public int FreeCellColumn { get; internal set; }
+        // Текущие показатели игры
+        public int Money { get; internal set; }
+        public int TurnsPlayed { get; internal set; }
     }
 }

@@ -1,0 +1,7 @@
+PostgreSQL_Ready package
+Target database: FifteenGame.2.Dev.24.3.24.4
+PostgreSQL: 16
+EF: 6.5.2
+EF6.Npgsql: 6.4.3
+Npgsql: 6.0.13
+EF migrations included in history: 6

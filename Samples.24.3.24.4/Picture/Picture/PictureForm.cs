@@ -97,5 +97,10 @@ namespace Picture
         {
             Refresh();
         }
+
+        private void PictureForm_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
