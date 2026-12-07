@@ -10,6 +10,12 @@ namespace FifteenGame.DataAccess.EF.DataContext
 {
     public class FifteenGameDataContext : DbContext
     {
+        static FifteenGameDataContext()
+        {
+            // База данных и таблицы создаются/обновляются автоматически по миграциям при первом обращении
+            Database.SetInitializer(new MigrateDatabaseToLatestVersion<FifteenGameDataContext, Migrations.Configuration>());
+        }
+
         public FifteenGameDataContext() : base("EFMain")
         { }
 

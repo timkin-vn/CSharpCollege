@@ -135,10 +135,6 @@
       <Project>{7a5ab4a1-2c20-49bb-8f27-6fd780f61863}</Project>
       <Name>FifteenGame.DataAccess.EF</Name>
     </ProjectReference>
-    <ProjectReference Include="..\FifteenGame.DataAccess\FifteenGame.DataAccess.csproj">
-      <Project>{862d32ae-c86d-4fc2-897a-4bfd168a729f}</Project>
-      <Name>FifteenGame.DataAccess</Name>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets" Condition="Exists('$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets')" />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

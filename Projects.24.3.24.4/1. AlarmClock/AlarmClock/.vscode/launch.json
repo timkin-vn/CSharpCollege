@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "AlarmClock",
+      "type": "clr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/AlarmClock/bin/Debug/AlarmClock.exe",
+      "cwd": "${workspaceFolder}/AlarmClock/bin/Debug"
+    }
+  ]
+}

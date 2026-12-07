@@ -167,17 +167,9 @@
       <Project>{dc6afa33-5af3-4c57-b540-de9c2a908061}</Project>
       <Name>FifteenGame.BusinessProxy</Name>
     </ProjectReference>
-    <ProjectReference Include="..\FifteenGame.Business\FifteenGame.Business.csproj">
-      <Project>{445a0b3c-c111-42be-8c02-031212179002}</Project>
-      <Name>FifteenGame.Business</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\..\9. Game DB\EF\FifteenGame\FifteenGame.Common\FifteenGame.Common.csproj">
       <Project>{eb3f32e3-5184-4e11-9d86-92a0a7f3a8d5}</Project>
       <Name>FifteenGame.Common</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\FifteenGame.DataAccess.EF\FifteenGame.DataAccess.EF.csproj">
-      <Project>{7a5ab4a1-2c20-49bb-8f27-6fd780f61863}</Project>
-      <Name>FifteenGame.DataAccess.EF</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
