@@ -31,6 +31,8 @@ namespace GraphEditor.Business.Models
 
         public Color BorderColor { get; set; } = Color.Blue;
 
+        public bool IsEllipse { get; set; } = false;
+
         public bool IsInside(PointModel loc) =>
             loc.X >= Left && loc.X <= Right &&
                 loc.Y >= Top && loc.Y <= Bottom;

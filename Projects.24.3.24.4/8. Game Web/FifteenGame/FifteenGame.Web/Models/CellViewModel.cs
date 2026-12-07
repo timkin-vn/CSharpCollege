@@ -12,6 +12,10 @@ namespace FifteenGame.Web.Models
 
         public string Text => Value.ToString();
 
+        public int Row { get; set; }
+
+        public int Column { get; set; }
+
         public MoveDirection Direction { get; set; }
 
         public string DirectionText => Direction.ToString();

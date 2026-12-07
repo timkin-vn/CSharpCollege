@@ -1,29 +1,22 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FifteenGame.Business.Models
 {
     public class GameModel
     {
         public const int RowCount = 4;
-
         public const int ColumnCount = 4;
 
-        public const int FreeCellValue = -1;
-
-        private int[,] _cells = new int[RowCount, ColumnCount];
+        private readonly int[,] _grid = new int[RowCount, ColumnCount];
 
         public int this[int row, int column]
         {
-            get => _cells[row, column];
-            internal set => _cells[row, column] = value;
+            get => _grid[row, column];
+            set => _grid[row, column] = value;
         }
 
-        public int FreeCellRow { get; internal set; }
-
-        public int FreeCellColumn { get; internal set; }
+        public static int FreeCellValue => -1;
+        public int FreeCellRow { get; set; }
+        public int FreeCellColumn { get; set; }
     }
 }

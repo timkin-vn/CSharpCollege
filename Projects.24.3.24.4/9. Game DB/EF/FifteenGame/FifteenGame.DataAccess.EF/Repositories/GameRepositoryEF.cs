@@ -108,33 +108,20 @@ namespace FifteenGame.DataAccess.EF.Repositories
                 }
 
                 game.MoveCount = gameDto.MoveCount;
-                context.SaveChanges();
 
-                bool updated = false;
                 for (int row = 0; row < Constants.RowCount; row++)
                 {
                     for (int column = 0; column < Constants.ColumnCount; column++)
                     {
-                        if (gameDto.Cells[row, column] == Constants.FreeCellValue)
+                        var selectedCell = game.Cells.FirstOrDefault(c => c.Row == row && c.Column == column);
+                        if (selectedCell != null && selectedCell.Value != gameDto.Cells[row, column])
                         {
-                            continue;
-                        }
-
-                        var selectedCell = game.Cells.First(c => c.Value == gameDto.Cells[row, column]);
-                        if (selectedCell.Row != row || selectedCell.Column != column)
-                        {
-                            selectedCell.Row = row;
-                            selectedCell.Column = column;
-                            updated = true;
+                            selectedCell.Value = gameDto.Cells[row, column];
                         }
                     }
                 }
 
-                if (updated)
-                {
-                    context.SaveChanges();
-                }
-
+                context.SaveChanges();
                 return gameDto.Id;
             }
         }

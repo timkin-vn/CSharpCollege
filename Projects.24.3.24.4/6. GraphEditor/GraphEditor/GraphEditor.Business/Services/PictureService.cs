@@ -16,6 +16,8 @@ namespace GraphEditor.Business.Services
 
         public static Color DefaultBorderColor { get; set; } = Color.Blue;
 
+        public static bool IsNextShapeEllipse { get; set; } = false;
+
         public PictureService()
         {
             PictureModel.Rectangles.Add(new RectangleModel { Left = 150, Top = 50, Width = 200, Height = 100, FillColor = Color.LightSkyBlue, });
@@ -35,6 +37,7 @@ namespace GraphEditor.Business.Services
                 Height = 0,
                 FillColor = DefaultFillColor,
                 BorderColor = DefaultBorderColor,
+                IsEllipse = IsNextShapeEllipse
             };
 
             PictureModel.Rectangles.Add(newRectangle);
@@ -51,6 +54,8 @@ namespace GraphEditor.Business.Services
             {
                 return;
             }
+
+            DefaultFillColor = selectedRect.FillColor;
 
             selectedRect.EditMode = EditMode.Moving;
             selectedRect.Dx = loc.X - selectedRect.Left;
@@ -137,6 +142,40 @@ namespace GraphEditor.Business.Services
             var rect = PictureModel.Rectangles[index];
             PictureModel.Rectangles[index] = PictureModel.Rectangles[index + 1];
             PictureModel.Rectangles[index + 1] = rect;
+        }
+        public void MoveBackward()
+        {
+            if (PictureModel.SelectedRectangle == null)
+            {
+                return;
+            }
+
+            var index = PictureModel.Rectangles.IndexOf(PictureModel.SelectedRectangle);
+            if (index <= 0)
+            {
+                return;
+            }
+
+            var rect = PictureModel.Rectangles[index];
+            PictureModel.Rectangles[index] = PictureModel.Rectangles[index - 1];
+            PictureModel.Rectangles[index - 1] = rect;
+        }
+        public void MoveToFront()
+        {
+            var rect = PictureModel.SelectedRectangle;
+            if (rect == null) return;
+
+            PictureModel.Rectangles.Remove(rect);
+            PictureModel.Rectangles.Add(rect);
+        }
+
+        public void MoveToBack()
+        {
+            var rect = PictureModel.SelectedRectangle;
+            if (rect == null) return;
+
+            PictureModel.Rectangles.Remove(rect);
+            PictureModel.Rectangles.Insert(0, rect);
         }
 
         public void Save(string fileName)

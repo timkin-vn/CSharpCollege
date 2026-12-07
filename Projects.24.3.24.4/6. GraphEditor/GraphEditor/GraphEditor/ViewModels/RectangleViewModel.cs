@@ -33,6 +33,8 @@ namespace GraphEditor.ViewModels
 
         public Color BorderColor { get; set; } = Color.Blue;
 
+        public bool IsEllipse { get; set; } = false;
+
         public IEnumerable<MarkerViewModel> Markers => new[]
         {
             new MarkerViewModel
@@ -162,6 +164,7 @@ namespace GraphEditor.ViewModels
                 BorderColor = model.BorderColor,
                 Dx = model.Dx,
                 Dy = model.Dy,
+                IsEllipse = model.IsEllipse
             };
         }
     }

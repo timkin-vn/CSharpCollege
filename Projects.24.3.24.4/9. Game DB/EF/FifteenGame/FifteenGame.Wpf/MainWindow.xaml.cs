@@ -18,9 +18,6 @@ using System.Windows.Shapes;
 
 namespace FifteenGame.Wpf
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindowViewModel ViewModel => (MainWindowViewModel)DataContext;
@@ -32,13 +29,23 @@ namespace FifteenGame.Wpf
 
         private void Grid_MouseDown(object sender, MouseButtonEventArgs e)
         {
-            var direction = (MoveDirection)((FrameworkElement)sender).Tag;
-            ViewModel.MakeMove(direction, OnGameFinished);
+            if (e.ChangedButton != MouseButton.Left) return;
+
+            var grid = sender as Grid;
+            if (grid == null) return;
+
+            var cellViewModel = grid.DataContext as CellViewModel;
+            if (cellViewModel == null) return;
+
+            if (ViewModel != null)
+            {
+                ViewModel.ClickCell(cellViewModel, OnGameFinished);
+            }
         }
 
         private void OnGameFinished()
         {
-            if (MessageBox.Show("Ира окончена. Повторить?", "Поздравляем!", MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
+            if (MessageBox.Show("Игра окончена. Повторить?", "Поздравляем!", MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
             {
                 ViewModel.Initialize();
             }

@@ -23,8 +23,16 @@ namespace GraphEditor.ViewServices
                 pen = new Pen(rectangle.BorderColor, 3);
                 var brush = new SolidBrush(rectangle.FillColor);
 
-                g.FillRectangle(brush, rectangle.Rectangle);
-                g.DrawRectangle(pen, rectangle.Rectangle);
+                if (rectangle.IsEllipse)
+                {
+                    g.FillEllipse(brush, rectangle.Rectangle);
+                    g.DrawEllipse(pen, rectangle.Rectangle);
+                }
+                else
+                {
+                    g.FillRectangle(brush, rectangle.Rectangle);
+                    g.DrawRectangle(pen, rectangle.Rectangle);
+                }
             }
 
             if (isInteractive)

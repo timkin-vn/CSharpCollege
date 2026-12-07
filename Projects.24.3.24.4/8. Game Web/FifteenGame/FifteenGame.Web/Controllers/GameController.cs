@@ -2,9 +2,6 @@
 using FifteenGame.Business.Services;
 using FifteenGame.Web.Models;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 namespace FifteenGame.Web.Controllers
@@ -13,7 +10,6 @@ namespace FifteenGame.Web.Controllers
     {
         private readonly GameService _service = new GameService();
 
-        // GET: Game
         public ActionResult Index()
         {
             var model = GetGameModel();
@@ -23,30 +19,32 @@ namespace FifteenGame.Web.Controllers
             return View(ToViewModel(model));
         }
 
-        public ActionResult MakeMove(string directionText)
+        public ActionResult ClickLamp(int row, int column)
         {
             var model = GetGameModel();
-            if (Enum.TryParse<MoveDirection>(directionText, out var direction))
-            {
-                _service.MakeMove(model, direction);
-                SaveGameModel(model);
 
-                if (_service.IsGameOver(model))
-                {
-                    ViewBag.IsGameOver = true;
-                }
+            _service.ToggleLamp(model, row, column);
+            SaveGameModel(model);
+
+            if (_service.IsGameOver(model))
+            {
+                ViewBag.IsGameOver = true;
             }
 
             return View("Index", ToViewModel(model));
         }
 
+        public ActionResult MakeMove(string directionText)
+        {
+            return RedirectToAction("Index");
+        }
+
         private GameModel GetGameModel()
         {
-            if (Session.IsNewSession)
+            if (Session["GameModel"] == null)
             {
                 Session["GameModel"] = new GameModel();
             }
-
             return (GameModel)Session["GameModel"];
         }
 
@@ -66,30 +64,10 @@ namespace FifteenGame.Web.Controllers
                     result.Cells[row, column] = new CellViewModel
                     {
                         Value = model[row, column],
-                        Direction = MoveDirection.None,
-                        IsEmpty = model[row, column] == GameModel.FreeCellValue,
+                        Row = row,
+                        Column = column
                     };
                 }
-            }
-
-            if (model.FreeCellColumn > 0)
-            {
-                result.Cells[model.FreeCellRow, model.FreeCellColumn - 1].Direction = MoveDirection.Right;
-            }
-
-            if (model.FreeCellColumn < GameModel.ColumnCount - 1)
-            {
-                result.Cells[model.FreeCellRow, model.FreeCellColumn + 1].Direction = MoveDirection.Left;
-            }
-
-            if (model.FreeCellRow > 0)
-            {
-                result.Cells[model.FreeCellRow - 1, model.FreeCellColumn].Direction = MoveDirection.Down;
-            }
-
-            if (model.FreeCellRow < GameModel.RowCount - 1)
-            {
-                result.Cells[model.FreeCellRow + 1, model.FreeCellColumn].Direction = MoveDirection.Up;
             }
 
             return result;

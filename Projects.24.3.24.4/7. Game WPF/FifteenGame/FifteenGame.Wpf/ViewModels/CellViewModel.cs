@@ -1,9 +1,6 @@
 ﻿using FifteenGame.Business.Models;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Windows.Media;
 
 namespace FifteenGame.Wpf.ViewModels
 {
@@ -11,12 +8,13 @@ namespace FifteenGame.Wpf.ViewModels
     {
         public int Value { get; set; }
 
-        public string Text => Value.ToString();
+        public string Text => "";
 
+        public Brush CellColor => Value == 1 ? Brushes.Gold : Brushes.DarkSlateGray;
+
+        public string DisplayText { get; set; }
         public int Row { get; set; }
-
         public int Column { get; set; }
-
-        public MoveDirection Direction { get; set; }
+        public object Direction { get; set; }
     }
 }

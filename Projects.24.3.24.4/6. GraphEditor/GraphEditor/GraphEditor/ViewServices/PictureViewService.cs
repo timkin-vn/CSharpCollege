@@ -131,6 +131,23 @@ namespace GraphEditor.ViewServices
             _businessService.MoveForward();
             LoadViewModel();
         }
+        public void MoveBackward()
+        {
+            _businessService.MoveBackward();
+            LoadViewModel();
+        }
+
+        public void MoveToFront()
+        {
+            _businessService.MoveToFront();
+            LoadViewModel();
+        }
+
+        public void MoveToBack()
+        {
+            _businessService.MoveToBack();
+            LoadViewModel();
+        }
 
         public void Open(string fileName)
         {

@@ -48,18 +48,16 @@ namespace FifteenGame.Business.Services
 
         public void Initialize(GameModel model)
         {
-            int value = 1;
             for (int row = 0; row < Constants.RowCount; row++)
             {
                 for (int column = 0; column < Constants.ColumnCount; column++)
                 {
-                    model[row, column] = value++;
+                    model[row, column] = row * Constants.ColumnCount + column + 1;
                 }
             }
 
-            model[Constants.RowCount - 1, Constants.ColumnCount - 1] = Constants.FreeCellValue;
-            model.FreeCellRow = Constants.RowCount - 1;
-            model.FreeCellColumn = Constants.ColumnCount - 1;
+            model.FreeCellRow = -1;
+            model.FreeCellColumn = -1;
         }
 
         public bool IsGameOver(int gameId)
@@ -70,28 +68,11 @@ namespace FifteenGame.Business.Services
 
         public bool IsGameOver(GameModel model)
         {
-            int freeCellRow = model.FreeCellRow;
-            if (freeCellRow != Constants.RowCount - 1)
-            {
-                return false;
-            }
-
-            int freeCellColumn = model.FreeCellColumn;
-            if (freeCellColumn != Constants.ColumnCount - 1)
-            {
-                return false;
-            }
-
-            int value = 1;
             for (int row = 0; row < Constants.RowCount; row++)
             {
                 for (int column = 0; column < Constants.ColumnCount; column++)
                 {
-                    if (row == freeCellRow && column == freeCellColumn)
-                    {
-                        return model[row, column] == Constants.FreeCellValue;
-                    }
-                    else if (model[row, column] != value++)
+                    if (model[row, column] > 100)
                     {
                         return false;
                     }
@@ -114,62 +95,31 @@ namespace FifteenGame.Business.Services
 
         public bool MakeMove(GameModel model, MoveDirection direction)
         {
-            switch (direction)
+            int packed = (int)direction;
+            int row = (packed >> 2) & 3;
+            int column = packed & 3;
+
+            ToggleLamp(model, row, column);
+            model.MoveCount++;
+            return true;
+        }
+
+        public void ToggleLamp(GameModel model, int row, int column)
+        {
+            ToggleSingle(model, row, column);
+            ToggleSingle(model, row - 1, column);
+            ToggleSingle(model, row + 1, column);
+            ToggleSingle(model, row, column - 1);
+            ToggleSingle(model, row, column + 1);
+        }
+
+        private void ToggleSingle(GameModel model, int row, int column)
+        {
+            if (row >= 0 && row < Constants.RowCount && column >= 0 && column < Constants.ColumnCount)
             {
-                case MoveDirection.Left:
-                    if (model.FreeCellColumn == Constants.ColumnCount - 1)
-                    {
-                        return false;
-                    }
-
-                    model[model.FreeCellRow, model.FreeCellColumn] = model[model.FreeCellRow, model.FreeCellColumn + 1];
-                    model[model.FreeCellRow, model.FreeCellColumn + 1] = Constants.FreeCellValue;
-                    model.FreeCellColumn++;
-
-                    model.MoveCount++;
-                    return true;
-
-                case MoveDirection.Right:
-                    if (model.FreeCellColumn == 0)
-                    {
-                        return false;
-                    }
-
-                    model[model.FreeCellRow, model.FreeCellColumn] = model[model.FreeCellRow, model.FreeCellColumn - 1];
-                    model[model.FreeCellRow, model.FreeCellColumn - 1] = Constants.FreeCellValue;
-                    model.FreeCellColumn--;
-
-                    model.MoveCount++;
-                    return true;
-
-                case MoveDirection.Up:
-                    if (model.FreeCellRow == Constants.RowCount - 1)
-                    {
-                        return false;
-                    }
-
-                    model[model.FreeCellRow, model.FreeCellColumn] = model[model.FreeCellRow + 1, model.FreeCellColumn];
-                    model[model.FreeCellRow + 1, model.FreeCellColumn] = Constants.FreeCellValue;
-                    model.FreeCellRow++;
-
-                    model.MoveCount++;
-                    return true;
-
-                case MoveDirection.Down:
-                    if (model.FreeCellRow == 0)
-                    {
-                        return false;
-                    }
-
-                    model[model.FreeCellRow, model.FreeCellColumn] = model[model.FreeCellRow - 1, model.FreeCellColumn];
-                    model[model.FreeCellRow - 1, model.FreeCellColumn] = Constants.FreeCellValue;
-                    model.FreeCellRow--;
-
-                    model.MoveCount++;
-                    return true;
+                int baseVal = row * Constants.ColumnCount + column + 1;
+                model[row, column] = model[row, column] > 100 ? baseVal : baseVal + 100;
             }
-
-            return false;
         }
 
         public void RemoveGame(int gameId)
@@ -182,10 +132,16 @@ namespace FifteenGame.Business.Services
             Initialize(model);
 
             var rnd = new Random();
-            for (int i = 0; i < 1000; i++)
+            for (int i = 0; i < 15; i++)
             {
-                var nextMove = (MoveDirection)(rnd.Next(4) + 1);
-                MakeMove(model, nextMove);
+                int r = rnd.Next(Constants.RowCount);
+                int c = rnd.Next(Constants.ColumnCount);
+                ToggleLamp(model, r, c);
+            }
+
+            if (IsGameOver(model))
+            {
+                ToggleLamp(model, 0, 0);
             }
 
             model.MoveCount = 0;
@@ -203,6 +159,8 @@ namespace FifteenGame.Business.Services
                 Id = dto.Id,
                 UserId = dto.UserId,
                 MoveCount = dto.MoveCount,
+                FreeCellRow = -1,
+                FreeCellColumn = -1
             };
 
             for (int row = 0; row < Constants.RowCount; row++)
@@ -210,11 +168,6 @@ namespace FifteenGame.Business.Services
                 for (int column = 0; column < Constants.ColumnCount; column++)
                 {
                     result[row, column] = dto.Cells[row, column];
-                    if (result[row, column] == Constants.FreeCellValue)
-                    {
-                        result.FreeCellRow = row;
-                        result.FreeCellColumn = column;
-                    }
                 }
             }
 

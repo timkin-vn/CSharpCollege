@@ -48,6 +48,19 @@ namespace FifteenGame.Wpf.ViewModels
             LoadViewModel(_model);
         }
 
+        public void ClickCell(CellViewModel clickedCell, Action gameFinishedAction)
+        {
+            int packedData = ((clickedCell.Row & 3) << 2) | (clickedCell.Column & 3);
+            _model = _service.MakeMove(_model.Id, (MoveDirection)packedData);
+            LoadViewModel(_model);
+
+            if (_service.IsGameOver(_model.Id))
+            {
+                _service.RemoveGame(_model.Id);
+                gameFinishedAction?.Invoke();
+            }
+        }
+
         public void MakeMove(MoveDirection direction, Action gameFinishedAction)
         {
             _model = _service.MakeMove(_model.Id, direction);
@@ -67,42 +80,11 @@ namespace FifteenGame.Wpf.ViewModels
             {
                 for (int column = 0; column < Constants.ColumnCount; column++)
                 {
-                    if (model[row, column] == Constants.FreeCellValue)
-                    {
-                        continue;
-                    }
-
-                    var direction = MoveDirection.None;
-
-                    if (row == model.FreeCellRow)
-                    {
-                        if (column == model.FreeCellColumn - 1)
-                        {
-                            direction = MoveDirection.Right;
-                        }
-                        else if (column == model.FreeCellColumn + 1)
-                        {
-                            direction = MoveDirection.Left;
-                        }
-                    }
-                    else if (column == model.FreeCellColumn)
-                    {
-                        if (row == model.FreeCellRow - 1)
-                        {
-                            direction = MoveDirection.Down;
-                        }
-                        else if (row == model.FreeCellRow + 1)
-                        {
-                            direction = MoveDirection.Up;
-                        }
-                    }
-
                     Cells.Add(new CellViewModel
                     {
                         Row = row,
                         Column = column,
-                        Value = model[row, column],
-                        Direction = direction,
+                        Value = model[row, column]
                     });
                 }
             }

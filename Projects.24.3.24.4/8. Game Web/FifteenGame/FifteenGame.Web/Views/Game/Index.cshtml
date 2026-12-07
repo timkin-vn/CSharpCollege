@@ -1,59 +1,42 @@
 ﻿@model FifteenGame.Web.Models.GameViewModel
 
 @{
-    ViewBag.Title = "Игра 15";
+    ViewBag.Title = "Игра: Выключи свет";
     bool isGameOver = (bool?)ViewBag.IsGameOver ?? false;
 }
 
-<main>
-    <h2>Игра 15</h2>
+<main class="text-center" style="margin-top: 30px; font-family: Arial, sans-serif;">
+    <h2>Игра: Выключи свет</h2>
+    <p>Кликните по плитке, чтобы переключить её и её соседей крестом!</p>
 
     @if (isGameOver)
     {
-        <h2 class="text-danger">Поздравляем! Игра завершена</h2>
-
-        <div>
-            @Html.ActionLink("Повторить", "Index", new {}, new { @class = "btn btn-success" })
+        <div class="alert alert-success" style="max-width: 440px; margin: 20px auto; padding: 15px; background-color: #d4edda; border-color: #c3e6cb; color: #155724; border-radius: 5px;">
+            <h4>ПОБЕДА! Все лампы успешно погашены!</h4>
+            @Html.ActionLink("Играть снова", "Index", "Game", new { }, new { @class = "btn btn-success" })
         </div>
     }
 
-    <div class="container">
-        @for (int row = 0; row < Model.RowCount; row++)
+    <div style="display: inline-block; background: #222; padding: 15px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+        @for (int row = 0; row < 4; row++)
         {
-            <div class="row">
-                <div class="col-2"></div>
-
-                @for (int column = 0; column < Model.ColumnCount; column++)
+            <div style="display: flex;">
+                @for (int column = 0; column < 4; column++)
                 {
-                    if (Model.Cells[row, column].IsEmpty)
+                    var cell = Model.Cells[row, column];
+                    string bgColor = cell.Value == 1 ? "#FFD700" : "#4F4F4F";
+                    string textColor = cell.Value == 1 ? "#000" : "#fff";
+
+                    if (isGameOver)
                     {
-                        <div class="col-2"></div>
-                        continue;
+                        <div style="width: 80px; height: 80px; background-color: @bgColor; margin: 5px; border-radius: 8px;"></div>
                     }
-
-                    if (isGameOver || Model.Cells[row, column].Direction == FifteenGame.Business.Models.MoveDirection.None)
+                    else
                     {
-                        @*<div class="col-2 d-grid p-2 text-center">
-                            <div class="btn btn-success fs-3">@Model.Cells[row, column].Text</div>
-                        </div>*@
-
-                        <div class="col-2 d-grid p-2 text-center">
-                            <img src="@Url.Content($"~/Content/img/{@Model.Cells[row, column].Text}.png")"
-                                 style="width: 150px; height: 150px; display: block; margin: auto;"/>
-                        </div>
-
-                        continue;
-                    }
-
-                    <div class="col-2 d-grid p-2 text-center">
-                        @*@Html.ActionLink(Model.Cells[row, column].Text, "MakeMove",
-                            new { directionText = Model.Cells[row, column].DirectionText }, new { @class = "btn btn-success fs-3" })*@
-
-                        <a href="@Url.Action("MakeMove", "Game", new { directionText = Model.Cells[row, column].DirectionText })">
-                            <img src="@Url.Content($"~/Content/img/{@Model.Cells[row, column].Text}.png")"
-                                 style="width: 150px; height: 150px; display: block; margin: auto;" />
+                        <a href="@Url.Action("ClickLamp", "Game", new { row = row, column = column })"
+                           style="display: block; width: 80px; height: 80px; background-color: @bgColor; margin: 5px; border-radius: 8px; text-decoration: none; transition: background 0.2s;">
                         </a>
-                    </div>
+                    }
                 }
             </div>
         }

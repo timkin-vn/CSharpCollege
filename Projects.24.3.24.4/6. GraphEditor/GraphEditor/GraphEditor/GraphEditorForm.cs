@@ -1,4 +1,5 @@
 ﻿using GraphEditor.ViewServices;
+using GraphEditor.Business.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -21,6 +22,42 @@ namespace GraphEditor
         public GraphEditorForm()
         {
             InitializeComponent();
+            InitializeLayerMenu();
+        }
+
+        private void InitializeLayerMenu()
+        {
+            var toolStrip = this.Controls.OfType<ToolStrip>().FirstOrDefault();
+            if (toolStrip != null)
+            {
+                var orderButton = toolStrip.Items.OfType<ToolStripDropDownButton>().FirstOrDefault(b => b.Text.Contains("Порядок"));
+                if (orderButton != null)
+                {
+                    orderButton.DropDownItems.Add(new ToolStripButton("Дальше", null, MoveBackwardMenuItem_Click));
+
+                    orderButton.DropDownItems.Add(new ToolStripButton("На передний план", null, MoveToFrontMenuItem_Click));
+
+                    orderButton.DropDownItems.Add(new ToolStripButton("На задний план", null, MoveToBackMenuItem_Click));
+                }
+            }
+        }
+
+        private void MoveBackwardMenuItem_Click(object sender, EventArgs e)
+        {
+            _viewService.MoveBackward();
+            Refresh();
+        }
+
+        private void MoveToFrontMenuItem_Click(object sender, EventArgs e)
+        {
+            _viewService.MoveToFront();
+            Refresh();
+        }
+
+        private void MoveToBackMenuItem_Click(object sender, EventArgs e)
+        {
+            _viewService.MoveToBack();
+            Refresh();
         }
 
         private void GraphEditorForm_Paint(object sender, PaintEventArgs e)
@@ -68,7 +105,15 @@ namespace GraphEditor
 
         private void CreateRectangleToolStripButton_Click(object sender, EventArgs e)
         {
-            _viewService.CreateButtonClicked();
+            if (_viewService.CreateMode)
+            {
+                PictureService.IsNextShapeEllipse = !PictureService.IsNextShapeEllipse;
+            }
+            else
+            {
+                _viewService.CreateButtonClicked();
+            }
+
             UpdateViewControls();
         }
 
@@ -76,6 +121,18 @@ namespace GraphEditor
         {
             CreateRectangleToolStripButton.Checked = _viewService.CreateMode;
             DeleteRectangleToolStripButton.Enabled = _viewService.CanDelete;
+
+            if (_viewService.CreateMode)
+            {
+                CreateRectangleToolStripButton.Text = PictureService.IsNextShapeEllipse ?
+                    "Создать: Овал" :
+                    "Создать: Прямоугольник";
+            }
+            else
+            {
+                CreateRectangleToolStripButton.Text = "Создать";
+            }
+
             Text = string.IsNullOrEmpty(_viewService.FileName) ?
                "Графический редактор" :
                $"Графический редактор | {Path.GetFileName(_viewService.FileName)}";

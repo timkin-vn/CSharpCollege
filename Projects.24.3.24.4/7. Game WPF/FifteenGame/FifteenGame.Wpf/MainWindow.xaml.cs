@@ -31,9 +31,26 @@ namespace FifteenGame.Wpf
 
         private void Grid_MouseDown(object sender, MouseButtonEventArgs e)
         {
-            var direction = (MoveDirection)((FrameworkElement)sender).Tag;
-            ViewModel.MakeMove(direction, OnGameFinished);
+            if (e.ChangedButton != MouseButton.Left) return;
+
+            var grid = sender as Grid;
+            if (grid == null) return;
+
+            var cellViewModel = grid.DataContext as CellViewModel;
+            if (cellViewModel == null) return;
+
+            var mainViewModel = this.DataContext as MainWindowViewModel;
+            if (mainViewModel != null)
+            {
+                mainViewModel.ClickCell(cellViewModel, () =>
+                {
+                    MessageBox.Show("ПОБЕДА! Все лампы успешно погашены!", "Выключи свет");
+                });
+
+                this.InvalidateVisual();
+            }
         }
+
 
         private void OnGameFinished()
         {
