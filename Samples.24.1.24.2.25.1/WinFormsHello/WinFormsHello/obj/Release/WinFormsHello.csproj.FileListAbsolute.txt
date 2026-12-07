@@ -1,0 +1,10 @@
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\WinFormsHello\WinFormsHello.exe.config
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\WinFormsHello\WinFormsHello.exe
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\WinFormsHello\WinFormsHello.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WinFormsHello\WinFormsHello\obj\Release\WinFormsHello.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WinFormsHello\WinFormsHello\obj\Release\WinFormsHello.HelloForm.resources
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WinFormsHello\WinFormsHello\obj\Release\WinFormsHello.Properties.Resources.resources
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WinFormsHello\WinFormsHello\obj\Release\WinFormsHello.csproj.GenerateResource.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WinFormsHello\WinFormsHello\obj\Release\WinFormsHello.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WinFormsHello\WinFormsHello\obj\Release\WinFormsHello.exe
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WinFormsHello\WinFormsHello\obj\Release\WinFormsHello.pdb

@@ -1,0 +1,11 @@
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\9. Game DB\Tic-Tac-ToeBD\TicTacToe.Wpf\TicTacToe.DataAccess.dll.config
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\9. Game DB\Tic-Tac-ToeBD\TicTacToe.Wpf\TicTacToe.DataAccess.dll
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\9. Game DB\Tic-Tac-ToeBD\TicTacToe.Wpf\TicTacToe.DataAccess.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\9. Game DB\Tic-Tac-ToeBD\TicTacToe.DataAccess\obj\Release\TicTacToe.DataAccess.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\9. Game DB\Tic-Tac-ToeBD\TicTacToe.DataAccess\obj\Release\TicTacToe.DataAccess.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\9. Game DB\Tic-Tac-ToeBD\TicTacToe.DataAccess\obj\Release\TicTacTo.C7CC11F4.Up2Date
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\9. Game DB\Tic-Tac-ToeBD\TicTacToe.DataAccess\obj\Release\TicTacToe.DataAccess.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\9. Game DB\Tic-Tac-ToeBD\TicTacToe.DataAccess\obj\Release\TicTacToe.DataAccess.pdb
+C:\Users\Disci\projectdima\out\9. Game DB\Tic-Tac-ToeBD\TicTacToe.Wpf\TicTacToe.DataAccess.dll.config
+C:\Users\Disci\projectdima\out\9. Game DB\Tic-Tac-ToeBD\TicTacToe.Wpf\TicTacToe.DataAccess.dll
+C:\Users\Disci\projectdima\out\9. Game DB\Tic-Tac-ToeBD\TicTacToe.Wpf\TicTacToe.DataAccess.pdb

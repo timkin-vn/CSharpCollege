@@ -1,0 +1,7 @@
+C:\Users\Disci\projectdima\out\Samples.24.3.24.4\HelloApp\ConsoleApp1\ConsoleApp1.exe.config
+C:\Users\Disci\projectdima\out\Samples.24.3.24.4\HelloApp\ConsoleApp1\ConsoleApp1.exe
+C:\Users\Disci\projectdima\out\Samples.24.3.24.4\HelloApp\ConsoleApp1\ConsoleApp1.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.3.24.4\HelloApp\ConsoleApp1\obj\Release\HelloApp.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.3.24.4\HelloApp\ConsoleApp1\obj\Release\HelloApp.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.3.24.4\HelloApp\ConsoleApp1\obj\Release\ConsoleApp1.exe
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.3.24.4\HelloApp\ConsoleApp1\obj\Release\ConsoleApp1.pdb

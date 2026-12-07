@@ -1,0 +1,12 @@
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\2. Drawing\DrawingApp\DrawingApp.exe.config
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\2. Drawing\DrawingApp\DrawingApp.exe
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\2. Drawing\DrawingApp\DrawingApp.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\2. Drawing\DrawingApp\DrawingApp\obj\Release\DrawingApp.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\2. Drawing\DrawingApp\DrawingApp\obj\Release\DrawingApp.Properties.Resources.resources
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\2. Drawing\DrawingApp\DrawingApp\obj\Release\DrawingApp.csproj.GenerateResource.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\2. Drawing\DrawingApp\DrawingApp\obj\Release\DrawingApp.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\2. Drawing\DrawingApp\DrawingApp\obj\Release\DrawingApp.exe
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\2. Drawing\DrawingApp\DrawingApp\obj\Release\DrawingApp.pdb
+C:\Users\Disci\projectdima\out\2. Drawing\DrawingApp\DrawingApp.exe.config
+C:\Users\Disci\projectdima\out\2. Drawing\DrawingApp\DrawingApp.exe
+C:\Users\Disci\projectdima\out\2. Drawing\DrawingApp\DrawingApp.pdb

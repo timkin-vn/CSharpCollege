@@ -1,0 +1,8 @@
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Wpf\CardFile.DataStore.dll.config
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Wpf\CardFile.DataStore.dll
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Wpf\CardFile.DataStore.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.DataStore\obj\Release\CardFile.DataStore.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.DataStore\obj\Release\CardFile.DataStore.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.DataStore\obj\Release\CardFile.FCD0E49E.Up2Date
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.DataStore\obj\Release\CardFile.DataStore.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.DataStore\obj\Release\CardFile.DataStore.pdb

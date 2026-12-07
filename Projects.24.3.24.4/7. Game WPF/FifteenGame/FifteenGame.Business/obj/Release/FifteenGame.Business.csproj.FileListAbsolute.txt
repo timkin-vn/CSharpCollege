@@ -1,0 +1,8 @@
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\7. Game WPF\FifteenGame\FifteenGame.Wpf\FifteenGame.Business.dll
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\7. Game WPF\FifteenGame\FifteenGame.Wpf\FifteenGame.Business.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\7. Game WPF\FifteenGame\FifteenGame.Business\obj\Release\FifteenGame.Business.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\7. Game WPF\FifteenGame\FifteenGame.Business\obj\Release\FifteenGame.Business.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\7. Game WPF\FifteenGame\FifteenGame.Business\obj\Release\FifteenGame.Business.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\7. Game WPF\FifteenGame\FifteenGame.Business\obj\Release\FifteenGame.Business.pdb
+C:\Users\Disci\projectdima\out\7. Game WPF\FifteenGame\FifteenGame.Wpf\FifteenGame.Business.dll
+C:\Users\Disci\projectdima\out\7. Game WPF\FifteenGame\FifteenGame.Wpf\FifteenGame.Business.pdb

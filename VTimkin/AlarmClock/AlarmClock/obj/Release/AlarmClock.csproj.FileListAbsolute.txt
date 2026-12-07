@@ -1,0 +1,12 @@
+C:\Users\Disci\projectdima\out\VTimkin\AlarmClock\AlarmClock.exe.config
+C:\Users\Disci\projectdima\out\VTimkin\AlarmClock\AlarmClock.exe
+C:\Users\Disci\projectdima\out\VTimkin\AlarmClock\AlarmClock.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\VTimkin\AlarmClock\AlarmClock\obj\Release\AlarmClock.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\VTimkin\AlarmClock\AlarmClock\obj\Release\AlarmClock.ClockForm.resources
+C:\Users\Disci\projectdima\CSharpCollege-Master\VTimkin\AlarmClock\AlarmClock\obj\Release\AlarmClock.Forms.AboutForm.resources
+C:\Users\Disci\projectdima\CSharpCollege-Master\VTimkin\AlarmClock\AlarmClock\obj\Release\AlarmClock.Forms.SettingsForm.resources
+C:\Users\Disci\projectdima\CSharpCollege-Master\VTimkin\AlarmClock\AlarmClock\obj\Release\AlarmClock.Properties.Resources.resources
+C:\Users\Disci\projectdima\CSharpCollege-Master\VTimkin\AlarmClock\AlarmClock\obj\Release\AlarmClock.csproj.GenerateResource.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\VTimkin\AlarmClock\AlarmClock\obj\Release\AlarmClock.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\VTimkin\AlarmClock\AlarmClock\obj\Release\AlarmClock.exe
+C:\Users\Disci\projectdima\CSharpCollege-Master\VTimkin\AlarmClock\AlarmClock\obj\Release\AlarmClock.pdb

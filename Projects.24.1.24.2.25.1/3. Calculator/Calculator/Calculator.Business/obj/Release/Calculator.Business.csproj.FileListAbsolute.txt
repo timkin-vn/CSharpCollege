@@ -1,0 +1,8 @@
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator.Business.dll
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator.Business.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator.Business\obj\Release\Calculator.Business.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator.Business\obj\Release\Calculator.Business.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator.Business\obj\Release\Calculator.Business.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator.Business\obj\Release\Calculator.Business.pdb
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\4. Calculator WPF\Calculator\Calculator.Wpf\Calculator.Business.dll
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\4. Calculator WPF\Calculator\Calculator.Wpf\Calculator.Business.pdb

@@ -1,0 +1,8 @@
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\10. Game Client-Server\FifteenGame\FifteenGame.Wpf\FifteenGame.BusinessProxy.dll.config
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\10. Game Client-Server\FifteenGame\FifteenGame.Wpf\FifteenGame.BusinessProxy.dll
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\10. Game Client-Server\FifteenGame\FifteenGame.Wpf\FifteenGame.BusinessProxy.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\10. Game Client-Server\FifteenGame\FifteenGame.BusinessProxy\obj\Release\FifteenGame.BusinessProxy.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\10. Game Client-Server\FifteenGame\FifteenGame.BusinessProxy\obj\Release\FifteenGame.BusinessProxy.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\10. Game Client-Server\FifteenGame\FifteenGame.BusinessProxy\obj\Release\FifteenG.A59E2647.Up2Date
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\10. Game Client-Server\FifteenGame\FifteenGame.BusinessProxy\obj\Release\FifteenGame.BusinessProxy.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\10. Game Client-Server\FifteenGame\FifteenGame.BusinessProxy\obj\Release\FifteenGame.BusinessProxy.pdb

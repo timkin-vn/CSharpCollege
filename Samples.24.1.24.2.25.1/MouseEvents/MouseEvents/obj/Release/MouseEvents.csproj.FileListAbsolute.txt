@@ -1,0 +1,10 @@
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\MouseEvents\MouseEvents.exe.config
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\MouseEvents\MouseEvents.exe
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\MouseEvents\MouseEvents.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\MouseEvents\MouseEvents\obj\Release\MouseEvents.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\MouseEvents\MouseEvents\obj\Release\MouseEvents.MouseEventsForm.resources
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\MouseEvents\MouseEvents\obj\Release\MouseEvents.Properties.Resources.resources
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\MouseEvents\MouseEvents\obj\Release\MouseEvents.csproj.GenerateResource.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\MouseEvents\MouseEvents\obj\Release\MouseEvents.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\MouseEvents\MouseEvents\obj\Release\MouseEvents.exe
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\MouseEvents\MouseEvents\obj\Release\MouseEvents.pdb

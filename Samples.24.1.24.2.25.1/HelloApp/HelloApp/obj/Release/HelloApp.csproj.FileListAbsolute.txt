@@ -1,0 +1,7 @@
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\HelloApp\HelloApp.exe.config
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\HelloApp\HelloApp.exe
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\HelloApp\HelloApp.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\HelloApp\HelloApp\obj\Release\HelloApp.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\HelloApp\HelloApp\obj\Release\HelloApp.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\HelloApp\HelloApp\obj\Release\HelloApp.exe
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\HelloApp\HelloApp\obj\Release\HelloApp.pdb

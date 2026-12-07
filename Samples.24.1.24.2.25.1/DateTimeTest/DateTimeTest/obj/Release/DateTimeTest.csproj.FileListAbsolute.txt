@@ -1,0 +1,7 @@
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\DateTimeTest\DateTimeTest.exe.config
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\DateTimeTest\DateTimeTest.exe
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\DateTimeTest\DateTimeTest.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\DateTimeTest\DateTimeTest\obj\Release\DateTimeTest.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\DateTimeTest\DateTimeTest\obj\Release\DateTimeTest.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\DateTimeTest\DateTimeTest\obj\Release\DateTimeTest.exe
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\DateTimeTest\DateTimeTest\obj\Release\DateTimeTest.pdb

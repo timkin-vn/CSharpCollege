@@ -1,0 +1,10 @@
+C:\Users\Disci\projectdima\out\Samples.24.3.24.4\Picture\Picture.exe.config
+C:\Users\Disci\projectdima\out\Samples.24.3.24.4\Picture\Picture.exe
+C:\Users\Disci\projectdima\out\Samples.24.3.24.4\Picture\Picture.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.3.24.4\Picture\Picture\obj\Release\Picture.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.3.24.4\Picture\Picture\obj\Release\Picture.PictureForm.resources
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.3.24.4\Picture\Picture\obj\Release\Picture.Properties.Resources.resources
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.3.24.4\Picture\Picture\obj\Release\Picture.csproj.GenerateResource.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.3.24.4\Picture\Picture\obj\Release\Picture.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.3.24.4\Picture\Picture\obj\Release\Picture.exe
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.3.24.4\Picture\Picture\obj\Release\Picture.pdb

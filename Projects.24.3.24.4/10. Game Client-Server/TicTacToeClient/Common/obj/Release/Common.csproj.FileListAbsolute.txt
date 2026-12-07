@@ -1,0 +1,8 @@
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\10. Game Client-Server\TicTacToeClient\Client\Common.dll
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\10. Game Client-Server\TicTacToeClient\Client\Common.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\10. Game Client-Server\TicTacToeClient\Common\obj\Release\Common.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\10. Game Client-Server\TicTacToeClient\Common\obj\Release\Common.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\10. Game Client-Server\TicTacToeClient\Common\obj\Release\Common.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\10. Game Client-Server\TicTacToeClient\Common\obj\Release\Common.pdb
+C:\Users\Disci\projectdima\out\10. Game Client-Server\TicTacToeClient\Client\Common.dll
+C:\Users\Disci\projectdima\out\10. Game Client-Server\TicTacToeClient\Client\Common.pdb

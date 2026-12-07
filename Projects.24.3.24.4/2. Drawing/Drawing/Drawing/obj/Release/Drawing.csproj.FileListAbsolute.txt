@@ -1,0 +1,13 @@
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\2. Drawing\Drawing\Drawing.exe.config
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\2. Drawing\Drawing\Drawing.exe
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\2. Drawing\Drawing\Drawing.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\2. Drawing\Drawing\Drawing\obj\Release\Drawing.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\2. Drawing\Drawing\Drawing\obj\Release\Drawing.DrawingForm.resources
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\2. Drawing\Drawing\Drawing\obj\Release\Drawing.Properties.Resources.resources
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\2. Drawing\Drawing\Drawing\obj\Release\Drawing.csproj.GenerateResource.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\2. Drawing\Drawing\Drawing\obj\Release\Drawing.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\2. Drawing\Drawing\Drawing\obj\Release\Drawing.exe
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\2. Drawing\Drawing\Drawing\obj\Release\Drawing.pdb
+C:\Users\Disci\projectdima\out\2. Drawing\Drawing\Drawing.exe.config
+C:\Users\Disci\projectdima\out\2. Drawing\Drawing\Drawing.exe
+C:\Users\Disci\projectdima\out\2. Drawing\Drawing\Drawing.pdb

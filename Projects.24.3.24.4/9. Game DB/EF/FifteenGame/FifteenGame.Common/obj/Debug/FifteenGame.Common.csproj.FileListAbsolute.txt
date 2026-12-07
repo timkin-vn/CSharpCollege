@@ -1,0 +1,9 @@
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\9. Game DB\EF\FifteenGame\FifteenGame.Common\bin\Debug\FifteenGame.Common.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\9. Game DB\EF\FifteenGame\FifteenGame.Common\bin\Debug\FifteenGame.Common.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\9. Game DB\EF\FifteenGame\FifteenGame.Common\bin\Debug\Ninject.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\9. Game DB\EF\FifteenGame\FifteenGame.Common\bin\Debug\Ninject.xml
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\9. Game DB\EF\FifteenGame\FifteenGame.Common\obj\Debug\FifteenGame.Common.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\9. Game DB\EF\FifteenGame\FifteenGame.Common\obj\Debug\FifteenGame.Common.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\9. Game DB\EF\FifteenGame\FifteenGame.Common\obj\Debug\FifteenG.8F38DF4D.Up2Date
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\9. Game DB\EF\FifteenGame\FifteenGame.Common\obj\Debug\FifteenGame.Common.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\9. Game DB\EF\FifteenGame\FifteenGame.Common\obj\Debug\FifteenGame.Common.pdb

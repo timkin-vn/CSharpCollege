@@ -1,0 +1,7 @@
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\DelegatesAndEvents\DelegatesAndEvents.exe.config
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\DelegatesAndEvents\DelegatesAndEvents.exe
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\DelegatesAndEvents\DelegatesAndEvents.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\DelegatesAndEvents\DelegatesAndEvents\obj\Release\DelegatesAndEvents.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\DelegatesAndEvents\DelegatesAndEvents\obj\Release\DelegatesAndEvents.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\DelegatesAndEvents\DelegatesAndEvents\obj\Release\DelegatesAndEvents.exe
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\DelegatesAndEvents\DelegatesAndEvents\obj\Release\DelegatesAndEvents.pdb

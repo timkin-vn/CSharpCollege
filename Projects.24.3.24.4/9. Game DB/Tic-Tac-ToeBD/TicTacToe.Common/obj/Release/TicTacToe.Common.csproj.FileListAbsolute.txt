@@ -1,0 +1,8 @@
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\9. Game DB\Tic-Tac-ToeBD\TicTacToe.Wpf\TicTacToe.Common.dll
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\9. Game DB\Tic-Tac-ToeBD\TicTacToe.Wpf\TicTacToe.Common.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\9. Game DB\Tic-Tac-ToeBD\TicTacToe.Common\obj\Release\TicTacToe.Common.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\9. Game DB\Tic-Tac-ToeBD\TicTacToe.Common\obj\Release\TicTacToe.Common.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\9. Game DB\Tic-Tac-ToeBD\TicTacToe.Common\obj\Release\TicTacToe.Common.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\9. Game DB\Tic-Tac-ToeBD\TicTacToe.Common\obj\Release\TicTacToe.Common.pdb
+C:\Users\Disci\projectdima\out\9. Game DB\Tic-Tac-ToeBD\TicTacToe.Wpf\TicTacToe.Common.dll
+C:\Users\Disci\projectdima\out\9. Game DB\Tic-Tac-ToeBD\TicTacToe.Wpf\TicTacToe.Common.pdb

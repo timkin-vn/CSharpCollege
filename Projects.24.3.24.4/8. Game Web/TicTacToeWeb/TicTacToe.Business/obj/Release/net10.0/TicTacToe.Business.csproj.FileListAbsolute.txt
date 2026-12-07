@@ -1,0 +1,9 @@
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\8. Game Web\TicTacToeWeb\TicTacToe.Business\bin\Release\net10.0\TicTacToe.Business.deps.json
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\8. Game Web\TicTacToeWeb\TicTacToe.Business\bin\Release\net10.0\TicTacToe.Business.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\8. Game Web\TicTacToeWeb\TicTacToe.Business\obj\Release\net10.0\TicTacToe.Business.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\8. Game Web\TicTacToeWeb\TicTacToe.Business\obj\Release\net10.0\TicTacToe.Business.AssemblyInfoInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\8. Game Web\TicTacToeWeb\TicTacToe.Business\obj\Release\net10.0\TicTacToe.Business.AssemblyInfo.cs
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\8. Game Web\TicTacToeWeb\TicTacToe.Business\obj\Release\net10.0\TicTacToe.Business.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\8. Game Web\TicTacToeWeb\TicTacToe.Business\obj\Release\net10.0\TicTacToe.Business.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\8. Game Web\TicTacToeWeb\TicTacToe.Business\obj\Release\net10.0\refint\TicTacToe.Business.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\8. Game Web\TicTacToeWeb\TicTacToe.Business\obj\Release\net10.0\ref\TicTacToe.Business.dll

@@ -1,0 +1,11 @@
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\5. CardFile\CardFile\CardFile.Wpf\CardFile.Business.dll.config
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\5. CardFile\CardFile\CardFile.Wpf\CardFile.Business.dll
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\5. CardFile\CardFile\CardFile.Wpf\CardFile.Business.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\5. CardFile\CardFile\CardFile.Business\obj\Release\CardFile.Business.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\5. CardFile\CardFile\CardFile.Business\obj\Release\CardFile.Business.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\5. CardFile\CardFile\CardFile.Business\obj\Release\CardFile.C5365084.Up2Date
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\5. CardFile\CardFile\CardFile.Business\obj\Release\CardFile.Business.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\5. CardFile\CardFile\CardFile.Business\obj\Release\CardFile.Business.pdb
+C:\Users\Disci\projectdima\out\5. CardFile\CardFile\CardFile.Wpf\CardFile.Business.dll.config
+C:\Users\Disci\projectdima\out\5. CardFile\CardFile\CardFile.Wpf\CardFile.Business.dll
+C:\Users\Disci\projectdima\out\5. CardFile\CardFile\CardFile.Wpf\CardFile.Business.pdb

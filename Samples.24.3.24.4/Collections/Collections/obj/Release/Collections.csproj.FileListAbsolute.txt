@@ -1,0 +1,7 @@
+C:\Users\Disci\projectdima\out\Samples.24.3.24.4\Collections\Collections.exe.config
+C:\Users\Disci\projectdima\out\Samples.24.3.24.4\Collections\Collections.exe
+C:\Users\Disci\projectdima\out\Samples.24.3.24.4\Collections\Collections.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.3.24.4\Collections\Collections\obj\Release\Collections.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.3.24.4\Collections\Collections\obj\Release\Collections.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.3.24.4\Collections\Collections\obj\Release\Collections.exe
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.3.24.4\Collections\Collections\obj\Release\Collections.pdb

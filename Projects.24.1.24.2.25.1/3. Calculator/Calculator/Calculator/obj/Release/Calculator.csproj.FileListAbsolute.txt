@@ -1,0 +1,11 @@
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator.exe.config
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator.exe
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Release\Calculator.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Release\Calculator.CalculatorForm.resources
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Release\Calculator.Properties.Resources.resources
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Release\Calculator.csproj.GenerateResource.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Release\Calculator.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Release\Calculator.csproj.Up2Date
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Release\Calculator.exe
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\3. Calculator\Calculator\Calculator\obj\Release\Calculator.pdb

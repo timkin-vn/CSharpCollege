@@ -1,0 +1,10 @@
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\RectangleEditor\RectangleEditor.exe.config
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\RectangleEditor\RectangleEditor.exe
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\RectangleEditor\RectangleEditor.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\RectangleEditor\RectangleEditor\obj\Release\RectangleEditor.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\RectangleEditor\RectangleEditor\obj\Release\RectangleEditor.Properties.Resources.resources
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\RectangleEditor\RectangleEditor\obj\Release\RectangleEditor.RectangleEditorForm.resources
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\RectangleEditor\RectangleEditor\obj\Release\RectangleEditor.csproj.GenerateResource.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\RectangleEditor\RectangleEditor\obj\Release\RectangleEditor.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\RectangleEditor\RectangleEditor\obj\Release\RectangleEditor.exe
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\RectangleEditor\RectangleEditor\obj\Release\RectangleEditor.pdb

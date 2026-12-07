@@ -1,0 +1,16 @@
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\WpfHello\WpfHello.exe.config
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\WpfHello\WpfHello.exe
+C:\Users\Disci\projectdima\out\Samples.24.1.24.2.25.1\WpfHello\WpfHello.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WpfHello\WpfHello\obj\Release\WpfHello.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WpfHello\WpfHello\obj\Release\MainWindow.g.cs
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WpfHello\WpfHello\obj\Release\App.g.cs
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WpfHello\WpfHello\obj\Release\GeneratedInternalTypeHelper.g.cs
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WpfHello\WpfHello\obj\Release\WpfHello_MarkupCompile.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WpfHello\WpfHello\obj\Release\WpfHello_MarkupCompile.lref
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WpfHello\WpfHello\obj\Release\MainWindow.baml
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WpfHello\WpfHello\obj\Release\WpfHello.g.resources
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WpfHello\WpfHello\obj\Release\WpfHello.Properties.Resources.resources
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WpfHello\WpfHello\obj\Release\WpfHello.csproj.GenerateResource.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WpfHello\WpfHello\obj\Release\WpfHello.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WpfHello\WpfHello\obj\Release\WpfHello.exe
+C:\Users\Disci\projectdima\CSharpCollege-Master\Samples.24.1.24.2.25.1\WpfHello\WpfHello\obj\Release\WpfHello.pdb

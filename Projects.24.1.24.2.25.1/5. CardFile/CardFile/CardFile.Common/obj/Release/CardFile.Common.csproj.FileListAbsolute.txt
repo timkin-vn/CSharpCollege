@@ -1,0 +1,8 @@
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Wpf\CardFile.Common.dll.config
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Wpf\CardFile.Common.dll
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Wpf\CardFile.Common.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\obj\Release\CardFile.Common.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\obj\Release\CardFile.Common.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\obj\Release\CardFile.C61ACAD1.Up2Date
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\obj\Release\CardFile.Common.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\5. CardFile\CardFile\CardFile.Common\obj\Release\CardFile.Common.pdb

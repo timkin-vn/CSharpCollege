@@ -1,0 +1,8 @@
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\9. Game DB\ADO.NET\FifteenGame\FifteenGame.Wpf\FifteenGame.DataAccess.dll.config
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\9. Game DB\ADO.NET\FifteenGame\FifteenGame.Wpf\FifteenGame.DataAccess.dll
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\9. Game DB\ADO.NET\FifteenGame\FifteenGame.Wpf\FifteenGame.DataAccess.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\9. Game DB\ADO.NET\FifteenGame\FifteenGame.DataAccess\obj\Release\FifteenGame.DataAccess.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\9. Game DB\ADO.NET\FifteenGame\FifteenGame.DataAccess\obj\Release\FifteenGame.DataAccess.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\9. Game DB\ADO.NET\FifteenGame\FifteenGame.DataAccess\obj\Release\FifteenG.7C82ADBB.Up2Date
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\9. Game DB\ADO.NET\FifteenGame\FifteenGame.DataAccess\obj\Release\FifteenGame.DataAccess.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\9. Game DB\ADO.NET\FifteenGame\FifteenGame.DataAccess\obj\Release\FifteenGame.DataAccess.pdb

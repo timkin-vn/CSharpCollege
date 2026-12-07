@@ -1,0 +1,4 @@
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\8. Game Web\TicTacToeWeb\TicTacToe.Web\appsettings.Development.json
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\8. Game Web\TicTacToeWeb\TicTacToe.Web\appsettings.json
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\8. Game Web\TicTacToeWeb\TicTacToe.Web\aspnetcorev2_inprocess.dll
+C:\Users\Disci\projectdima\out\Projects.24.3.24.4\8. Game Web\TicTacToeWeb\TicTacToe.Web\TicTacToe.Web.exe

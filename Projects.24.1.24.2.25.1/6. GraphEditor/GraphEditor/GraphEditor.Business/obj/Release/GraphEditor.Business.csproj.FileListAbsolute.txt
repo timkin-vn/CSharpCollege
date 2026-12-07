@@ -1,0 +1,7 @@
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\6. GraphEditor\GraphEditor\GraphEditor.Business.dll
+C:\Users\Disci\projectdima\out\Projects.24.1.24.2.25.1\6. GraphEditor\GraphEditor\GraphEditor.Business.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\6. GraphEditor\GraphEditor\GraphEditor.Business\obj\Release\GraphEditor.Business.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\6. GraphEditor\GraphEditor\GraphEditor.Business\obj\Release\GraphEditor.Business.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\6. GraphEditor\GraphEditor\GraphEditor.Business\obj\Release\GraphEdi.986468CC.Up2Date
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\6. GraphEditor\GraphEditor\GraphEditor.Business\obj\Release\GraphEditor.Business.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.1.24.2.25.1\6. GraphEditor\GraphEditor\GraphEditor.Business\obj\Release\GraphEditor.Business.pdb

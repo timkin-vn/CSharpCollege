@@ -1,0 +1,9 @@
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\10. Game Client-Server\TicTacToeClient\Business\bin\Debug\Business.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\10. Game Client-Server\TicTacToeClient\Business\bin\Debug\Business.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\10. Game Client-Server\TicTacToeClient\Business\bin\Debug\Common.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\10. Game Client-Server\TicTacToeClient\Business\bin\Debug\Common.pdb
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\10. Game Client-Server\TicTacToeClient\Business\obj\Debug\Business.csproj.AssemblyReference.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\10. Game Client-Server\TicTacToeClient\Business\obj\Debug\Business.csproj.CoreCompileInputs.cache
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\10. Game Client-Server\TicTacToeClient\Business\obj\Debug\Business.csproj.Up2Date
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\10. Game Client-Server\TicTacToeClient\Business\obj\Debug\Business.dll
+C:\Users\Disci\projectdima\CSharpCollege-Master\Projects.24.3.24.4\10. Game Client-Server\TicTacToeClient\Business\obj\Debug\Business.pdb
