@@ -31,6 +31,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GraphEditorForm));
             this.GraphEditorToolStrip = new System.Windows.Forms.ToolStrip();
             this.CreateRectangleToolStripButton = new System.Windows.Forms.ToolStripButton();
+            this.ShapeKindToolStripComboBox = new System.Windows.Forms.ToolStripComboBox();
             this.DeleteRectangleToolStripButton = new System.Windows.Forms.ToolStripButton();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.toolStripSplitButton1 = new System.Windows.Forms.ToolStripSplitButton();
@@ -59,6 +60,7 @@
             // 
             this.GraphEditorToolStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.CreateRectangleToolStripButton,
+            this.ShapeKindToolStripComboBox,
             this.DeleteRectangleToolStripButton,
             this.toolStripSeparator1,
             this.toolStripSplitButton1,
@@ -78,6 +80,14 @@
             this.CreateRectangleToolStripButton.Size = new System.Drawing.Size(54, 22);
             this.CreateRectangleToolStripButton.Text = "Создать";
             this.CreateRectangleToolStripButton.Click += new System.EventHandler(this.CreateRectangleToolStripButton_Click);
+            // 
+            // ShapeKindToolStripComboBox
+            // 
+            this.ShapeKindToolStripComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.ShapeKindToolStripComboBox.Name = "ShapeKindToolStripComboBox";
+            this.ShapeKindToolStripComboBox.Size = new System.Drawing.Size(130, 25);
+            this.ShapeKindToolStripComboBox.ToolTipText = "Вид новой фигуры (меняет и выделенные фигуры)";
+            this.ShapeKindToolStripComboBox.SelectedIndexChanged += new System.EventHandler(this.ShapeKindToolStripComboBox_SelectedIndexChanged);
             // 
             // DeleteRectangleToolStripButton
             // 
@@ -247,6 +257,7 @@
 
         private System.Windows.Forms.ToolStrip GraphEditorToolStrip;
         private System.Windows.Forms.ToolStripButton CreateRectangleToolStripButton;
+        private System.Windows.Forms.ToolStripComboBox ShapeKindToolStripComboBox;
         private System.Windows.Forms.ToolStripButton DeleteRectangleToolStripButton;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.ToolStripSplitButton toolStripSplitButton1;

@@ -19,5 +19,6 @@ namespace GraphEditor.Business.Models
         ResizeTR,
         ResizeBL,
         ResizeBR,
+        Selecting,
     }
 }
