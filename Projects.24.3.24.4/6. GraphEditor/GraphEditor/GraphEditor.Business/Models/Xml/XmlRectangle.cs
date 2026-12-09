@@ -22,6 +22,10 @@ namespace GraphEditor.Business.Models.Xml
         [XmlAttribute("Height")]
         public int Height { get; set; }
 
+        // В старых файлах атрибута нет, тогда фигура считается прямоугольником
+        [XmlAttribute("Shape")]
+        public ShapeType ShapeType { get; set; } = ShapeType.Rectangle;
+
         [XmlElement("FillColor")]
         public XmlColor FillColor { get; set; }
 

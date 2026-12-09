@@ -126,6 +126,20 @@ namespace GraphEditor.ViewServices
             LoadViewModel();
         }
 
+        /// <summary>
+        /// Вид выделенной фигуры, а если ничего не выделено — вид, который получат новые фигуры.
+        /// </summary>
+        public ShapeType GetCurrentShapeType()
+        {
+            return _viewModel?.SelectedRectangle?.ShapeType ?? PictureService.DefaultShapeType;
+        }
+
+        public void SetShapeType(ShapeType shapeType)
+        {
+            _businessService.SetShapeType(shapeType);
+            LoadViewModel();
+        }
+
         public void MoveForward()
         {
             _businessService.MoveForward();

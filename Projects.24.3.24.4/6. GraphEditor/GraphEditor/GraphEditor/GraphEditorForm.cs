@@ -1,4 +1,5 @@
-﻿using GraphEditor.ViewServices;
+﻿using GraphEditor.Business.Models;
+using GraphEditor.ViewServices;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -18,9 +19,29 @@ namespace GraphEditor
 
         private bool _isMouseDown;
 
+        private bool _isUpdatingControls;
+
         public GraphEditorForm()
         {
             InitializeComponent();
+
+            foreach (ShapeType shapeType in Enum.GetValues(typeof(ShapeType)))
+            {
+                ShapeTypeToolStripComboBox.Items.Add(ShapeGeometry.GetName(shapeType));
+            }
+
+            UpdateViewControls();
+        }
+
+        private void ShapeTypeToolStripComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_isUpdatingControls || ShapeTypeToolStripComboBox.SelectedIndex < 0)
+            {
+                return;
+            }
+
+            _viewService.SetShapeType((ShapeType)ShapeTypeToolStripComboBox.SelectedIndex);
+            Refresh();
         }
 
         private void GraphEditorForm_Paint(object sender, PaintEventArgs e)
@@ -76,6 +97,11 @@ namespace GraphEditor
         {
             CreateRectangleToolStripButton.Checked = _viewService.CreateMode;
             DeleteRectangleToolStripButton.Enabled = _viewService.CanDelete;
+
+            _isUpdatingControls = true;
+            ShapeTypeToolStripComboBox.SelectedIndex = (int)_viewService.GetCurrentShapeType();
+            _isUpdatingControls = false;
+
             Text = string.IsNullOrEmpty(_viewService.FileName) ?
                "Графический редактор" :
                $"Графический редактор | {Path.GetFileName(_viewService.FileName)}";
