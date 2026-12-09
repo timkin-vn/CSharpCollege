@@ -1,5 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace GraphEditor.ViewModels
 {
@@ -9,22 +12,6 @@ namespace GraphEditor.ViewModels
 
         public RectangleViewModel SelectedRectangle { get; set; }
 
-        public IList<RectangleViewModel> SelectedRectangles { get; set; } = new List<RectangleViewModel>();
-
-        /// <summary>Рамка выделения (null, если пользователь сейчас не выделяет рамкой).</summary>
-        public System.Drawing.Rectangle? SelectionFrame { get; set; }
-
-        public IEnumerable<MarkerViewModel> Markers
-        {
-            get
-            {
-                if (SelectedRectangle == null)
-                {
-                    return Enumerable.Empty<MarkerViewModel>();
-                }
-
-                return SelectedRectangle.Markers;
-            }
-        }
+        public IEnumerable<MarkerViewModel> Markers => SelectedRectangle?.Markers ?? Enumerable.Empty<MarkerViewModel>();
     }
 }

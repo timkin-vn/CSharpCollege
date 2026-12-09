@@ -26,31 +26,29 @@ namespace CardFile.DataStore.FileDataAccess.FileManagers
                             var newCard = new CardDto();
 
                             newCard.Id = reader.ReadInt32();
-                            newCard.FirstName = reader.ReadString();
-                            newCard.MiddleName = reader.ReadString();
-                            newCard.LastName = reader.ReadString();
+                            newCard.Title = reader.ReadString();
+                            newCard.Author = reader.ReadString();
+                            newCard.Genre = reader.ReadString();
+                            newCard.PublishYear = reader.ReadInt32();
+                            newCard.Publisher = reader.ReadString();
+                            newCard.PageCount = reader.ReadInt32();
 
                             var ticks = reader.ReadInt64();
-                            newCard.BirthDate = new DateTime(ticks);
+                            newCard.ReceiptDate = new DateTime(ticks);
 
-                            newCard.Department = reader.ReadString();
-                            newCard.Position = reader.ReadString();
-
-                            ticks = reader.ReadInt64();
-                            newCard.EmploymentDate = new DateTime(ticks);
-
-                            var isDismissalDatePresent = reader.ReadBoolean();
-                            if (isDismissalDatePresent)
+                            var isIssueDatePresent = reader.ReadBoolean();
+                            if (isIssueDatePresent)
                             {
                                 ticks = reader.ReadInt64();
-                                newCard.DismissalDate = new DateTime(ticks);
+                                newCard.IssueDate = new DateTime(ticks);
                             }
                             else
                             {
-                                newCard.DismissalDate = null;
+                                newCard.IssueDate = null;
                             }
 
-                            newCard.Salary = reader.ReadDecimal();
+                            newCard.ReaderName = reader.ReadString();
+                            newCard.Price = reader.ReadDecimal();
 
                             records.Add(newCard);
                         }
@@ -73,22 +71,24 @@ namespace CardFile.DataStore.FileDataAccess.FileManagers
                 {
                     foreach (var item in collection.GetAll())
                     {
+                        // BinaryWriter.Write(string) не принимает null, поэтому пустые поля пишем как ""
                         writer.Write(item.Id);
-                        writer.Write(item.FirstName);
-                        writer.Write(item.MiddleName);
-                        writer.Write(item.LastName);
-                        writer.Write(item.BirthDate.Ticks);
-                        writer.Write(item.Department);
-                        writer.Write(item.Position);
-                        writer.Write(item.EmploymentDate.Ticks);
+                        writer.Write(item.Title ?? string.Empty);
+                        writer.Write(item.Author ?? string.Empty);
+                        writer.Write(item.Genre ?? string.Empty);
+                        writer.Write(item.PublishYear);
+                        writer.Write(item.Publisher ?? string.Empty);
+                        writer.Write(item.PageCount);
+                        writer.Write(item.ReceiptDate.Ticks);
 
-                        writer.Write(item.DismissalDate.HasValue);
-                        if (item.DismissalDate.HasValue)
+                        writer.Write(item.IssueDate.HasValue);
+                        if (item.IssueDate.HasValue)
                         {
-                            writer.Write(item.DismissalDate.Value.Ticks);
+                            writer.Write(item.IssueDate.Value.Ticks);
                         }
 
-                        writer.Write(item.Salary);
+                        writer.Write(item.ReaderName ?? string.Empty);
+                        writer.Write(item.Price);
                     }
                 }
             }

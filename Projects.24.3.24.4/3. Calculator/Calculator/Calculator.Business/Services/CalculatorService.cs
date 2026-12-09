@@ -10,174 +10,352 @@ namespace Calculator.Business.Services
 {
     public class CalculatorService
     {
+        /// <summary>
+        /// Максимальное количество символов в набираемом числе
+        /// </summary>
+        public const int MaxInputLength = 16;
+
         public void PressDigit(CalculatorModel calculatorModel, string digitString)
         {
-            if (!int.TryParse(digitString, out var digit))
+            if (!int.TryParse(digitString, out var digit) || digit < 0 || digit > 9)
             {
                 return;
             }
 
-            var inputText = calculatorModel.IsLastDigitPressed ? calculatorModel.InputText : "0";
-
-            if (inputText == "0")
+            if (calculatorModel.IsError)
             {
-                inputText = digit.ToString();
+                PressClear(calculatorModel);
             }
-            else if (inputText == "-0")
+
+            if (!calculatorModel.IsLastDigitPressed)
             {
-                inputText = "-" + digit;
+                calculatorModel.InputText = "0";
+                calculatorModel.IsLastDigitPressed = true;
+            }
+
+            if (calculatorModel.InputText.Length >= MaxInputLength)
+            {
+                return;
+            }
+
+            if (calculatorModel.InputText == "0")
+            {
+                calculatorModel.InputText = digitString;
+            }
+            else if (calculatorModel.InputText == "-0")
+            {
+                calculatorModel.InputText = "-" + digitString;
             }
             else
             {
-                inputText += digit;
+                calculatorModel.InputText += digitString;
             }
 
-            SetInputText(calculatorModel, inputText);
+            UpdateRegisterXFromInput(calculatorModel);
         }
 
         public void PressDecimalPoint(CalculatorModel calculatorModel)
         {
+            if (calculatorModel.IsError)
+            {
+                PressClear(calculatorModel);
+            }
+
             if (!calculatorModel.IsLastDigitPressed)
             {
-                SetInputText(calculatorModel, "0.");
-                return;
+                calculatorModel.InputText = "0";
+                calculatorModel.IsLastDigitPressed = true;
             }
 
-            if (calculatorModel.InputText.Contains("."))
+            if (calculatorModel.InputText.Contains(".") || calculatorModel.InputText.Length >= MaxInputLength)
             {
                 return;
             }
 
-            SetInputText(calculatorModel, calculatorModel.InputText + ".");
+            calculatorModel.InputText += ".";
+            UpdateRegisterXFromInput(calculatorModel);
         }
 
         public void PressBackspace(CalculatorModel calculatorModel)
         {
-            if (!calculatorModel.IsLastDigitPressed)
+            if (calculatorModel.IsError || !calculatorModel.IsLastDigitPressed)
             {
                 return;
             }
 
-            var inputText = calculatorModel.InputText.Substring(0, calculatorModel.InputText.Length - 1);
-            if (inputText == "" || inputText == "-")
+            var text = calculatorModel.InputText.Substring(0, calculatorModel.InputText.Length - 1);
+            if (text == string.Empty || text == "-")
             {
-                inputText = "0";
+                text = "0";
             }
 
-            SetInputText(calculatorModel, inputText);
+            calculatorModel.InputText = text;
+            UpdateRegisterXFromInput(calculatorModel);
         }
 
-        public void PressChangeSign(CalculatorModel calculatorModel)
+        /// <summary>
+        /// C - полный сброс калькулятора (память не очищается)
+        /// </summary>
+        public void PressClear(CalculatorModel calculatorModel)
         {
-            if (!calculatorModel.IsLastDigitPressed)
+            calculatorModel.RegisterX = 0;
+            calculatorModel.RegisterY = 0;
+            calculatorModel.OperationCode = null;
+            calculatorModel.InputText = "0";
+            calculatorModel.IsLastDigitPressed = false;
+            calculatorModel.HasOperand = false;
+            calculatorModel.IsError = false;
+        }
+
+        /// <summary>
+        /// CE - сброс только набираемого числа
+        /// </summary>
+        public void PressClearEntry(CalculatorModel calculatorModel)
+        {
+            if (calculatorModel.IsError)
             {
-                calculatorModel.RegisterX = -calculatorModel.RegisterX;
+                PressClear(calculatorModel);
                 return;
             }
 
-            var inputText = calculatorModel.InputText;
-            SetInputText(calculatorModel, inputText.StartsWith("-") ? inputText.Substring(1) : "-" + inputText);
+            calculatorModel.RegisterX = 0;
+            calculatorModel.InputText = "0";
+            calculatorModel.IsLastDigitPressed = false;
+            calculatorModel.HasOperand = true;
         }
 
-        public void PressFunction(CalculatorModel calculatorModel, string functionCode)
+        public void PressMoveXToY(CalculatorModel calculatorModel)
         {
-            switch (functionCode)
+            if (calculatorModel.IsError)
             {
-                case "π":
-                    calculatorModel.RegisterX = Math.PI;
+                return;
+            }
+
+            calculatorModel.RegisterY = calculatorModel.RegisterX;
+            calculatorModel.IsLastDigitPressed = false;
+        }
+
+        /// <summary>
+        /// Двуместная операция: +, -, *, /, ^ (возведение в степень)
+        /// </summary>
+        public void PressOperation(CalculatorModel calculatorModel, string operationCode)
+        {
+            if (calculatorModel.IsError)
+            {
+                return;
+            }
+
+            if (operationCode == "=")
+            {
+                PressEqual(calculatorModel);
+                return;
+            }
+
+            // Повторное нажатие операции без ввода второго операнда только меняет операцию
+            if (calculatorModel.OperationCode != null && !calculatorModel.HasOperand)
+            {
+                calculatorModel.OperationCode = operationCode;
+                return;
+            }
+
+            CompleteOperation(calculatorModel);
+            if (calculatorModel.IsError)
+            {
+                return;
+            }
+
+            PressMoveXToY(calculatorModel);
+            calculatorModel.OperationCode = operationCode;
+            calculatorModel.IsLastDigitPressed = false;
+            calculatorModel.HasOperand = false;
+        }
+
+        public void PressEqual(CalculatorModel calculatorModel)
+        {
+            if (calculatorModel.IsError)
+            {
+                return;
+            }
+
+            CompleteOperation(calculatorModel);
+            calculatorModel.OperationCode = null;
+            calculatorModel.IsLastDigitPressed = false;
+            calculatorModel.HasOperand = true;
+        }
+
+        /// <summary>
+        /// Одноместная операция над регистром X: √, x², 1/x, ±, %
+        /// </summary>
+        public void PressUnaryOperation(CalculatorModel calculatorModel, string operationCode)
+        {
+            if (calculatorModel.IsError)
+            {
+                return;
+            }
+
+            // Смена знака во время набора меняет набираемую строку
+            if (operationCode == "±" && calculatorModel.IsLastDigitPressed)
+            {
+                calculatorModel.InputText = calculatorModel.InputText.StartsWith("-") ?
+                    calculatorModel.InputText.Substring(1) :
+                    "-" + calculatorModel.InputText;
+                UpdateRegisterXFromInput(calculatorModel);
+                return;
+            }
+
+            var x = calculatorModel.RegisterX;
+            double result;
+
+            switch (operationCode)
+            {
+                case "√":
+                    if (x < 0)
+                    {
+                        SetError(calculatorModel);
+                        return;
+                    }
+
+                    result = Math.Sqrt(x);
                     break;
 
                 case "x²":
-                    calculatorModel.RegisterX = calculatorModel.RegisterX * calculatorModel.RegisterX;
+                    result = x * x;
                     break;
 
-                case "n!":
-                    calculatorModel.RegisterX = Factorial(calculatorModel.RegisterX);
+                case "1/x":
+                    if (x == 0)
+                    {
+                        SetError(calculatorModel);
+                        return;
+                    }
+
+                    result = 1 / x;
+                    break;
+
+                case "±":
+                    result = -x;
+                    break;
+
+                case "%":
+                    // a + b% = a + a*b/100; для * и / процент - это просто b/100
+                    result = calculatorModel.OperationCode == "+" || calculatorModel.OperationCode == "-" ?
+                        calculatorModel.RegisterY * x / 100 :
+                        x / 100;
                     break;
 
                 default:
                     return;
             }
 
+            SetResult(calculatorModel, result);
             calculatorModel.IsLastDigitPressed = false;
+            calculatorModel.HasOperand = true;
         }
 
-        public void PressClear(CalculatorModel calculatorModel)
+        public void PressMemoryClear(CalculatorModel calculatorModel)
         {
-            calculatorModel.RegisterX = 0;
-            calculatorModel.IsLastDigitPressed = false;
+            calculatorModel.Memory = 0;
+            calculatorModel.HasMemory = false;
         }
 
-        public void PressMoveXToY(CalculatorModel calculatorModel)
+        public void PressMemoryRecall(CalculatorModel calculatorModel)
         {
-            calculatorModel.RegisterY = calculatorModel.RegisterX;
+            if (!calculatorModel.HasMemory)
+            {
+                return;
+            }
+
+            if (calculatorModel.IsError)
+            {
+                PressClear(calculatorModel);
+            }
+
+            calculatorModel.RegisterX = calculatorModel.Memory;
             calculatorModel.IsLastDigitPressed = false;
+            calculatorModel.HasOperand = true;
         }
 
-        public void PressOperation(CalculatorModel calculatorModel, string operationCode)
+        public void PressMemoryAdd(CalculatorModel calculatorModel)
         {
-            CompleteOperation(calculatorModel);
-
-            PressMoveXToY(calculatorModel);
-            calculatorModel.OperationCode = operationCode;
-            calculatorModel.IsLastDigitPressed = false;
+            ChangeMemory(calculatorModel, calculatorModel.RegisterX);
         }
 
-        public void PressEqual(CalculatorModel calculatorModel)
+        public void PressMemorySubtract(CalculatorModel calculatorModel)
         {
-            CompleteOperation(calculatorModel);
-            calculatorModel.OperationCode = null;
+            ChangeMemory(calculatorModel, -calculatorModel.RegisterX);
+        }
+
+        private void ChangeMemory(CalculatorModel calculatorModel, double delta)
+        {
+            if (calculatorModel.IsError)
+            {
+                return;
+            }
+
+            calculatorModel.Memory += delta;
+            calculatorModel.HasMemory = true;
             calculatorModel.IsLastDigitPressed = false;
         }
 
         private void CompleteOperation(CalculatorModel calculatorModel)
         {
+            var x = calculatorModel.RegisterX;
+            var y = calculatorModel.RegisterY;
+
             switch (calculatorModel.OperationCode)
             {
                 case "+":
-                    calculatorModel.RegisterX = calculatorModel.RegisterX + calculatorModel.RegisterY;
+                    SetResult(calculatorModel, y + x);
                     break;
 
                 case "-":
-                    calculatorModel.RegisterX = calculatorModel.RegisterY - calculatorModel.RegisterX;
+                    SetResult(calculatorModel, y - x);
                     break;
 
                 case "*":
-                    calculatorModel.RegisterX = calculatorModel.RegisterX * calculatorModel.RegisterY;
+                    SetResult(calculatorModel, y * x);
                     break;
 
                 case "/":
-                    calculatorModel.RegisterX = calculatorModel.RegisterX == 0
-                        ? double.NaN // деление на ноль
-                        : calculatorModel.RegisterY / calculatorModel.RegisterX;
+                    if (x == 0)
+                    {
+                        SetError(calculatorModel);
+                        return;
+                    }
+
+                    SetResult(calculatorModel, y / x);
+                    break;
+
+                case "^":
+                    SetResult(calculatorModel, Math.Pow(y, x));
                     break;
             }
         }
 
-        private static void SetInputText(CalculatorModel calculatorModel, string inputText)
+        private void SetResult(CalculatorModel calculatorModel, double value)
         {
-            calculatorModel.InputText = inputText;
-            calculatorModel.RegisterX = double.Parse(inputText, CultureInfo.InvariantCulture);
-            calculatorModel.IsLastDigitPressed = true;
+            if (double.IsNaN(value) || double.IsInfinity(value))
+            {
+                SetError(calculatorModel);
+                return;
+            }
+
+            calculatorModel.RegisterX = value;
         }
 
-        /// <summary>
-        /// Факториал определен только для целых чисел от 0 до 170 (171! не помещается в double)
-        /// </summary>
-        private static double Factorial(double value)
+        private void SetError(CalculatorModel calculatorModel)
         {
-            if (value < 0 || value > 170 || Math.Truncate(value) != value)
-            {
-                return double.NaN;
-            }
+            calculatorModel.IsError = true;
+            calculatorModel.OperationCode = null;
+            calculatorModel.IsLastDigitPressed = false;
+            calculatorModel.HasOperand = false;
+        }
 
-            double result = 1;
-            for (var i = 2; i <= value; i++)
-            {
-                result *= i;
-            }
-
-            return result;
+        private void UpdateRegisterXFromInput(CalculatorModel calculatorModel)
+        {
+            calculatorModel.RegisterX = double.Parse(calculatorModel.InputText.TrimEnd('.') == "-" ? "0" : calculatorModel.InputText.TrimEnd('.'),
+                NumberStyles.Float, CultureInfo.InvariantCulture);
+            calculatorModel.HasOperand = true;
         }
     }
 }

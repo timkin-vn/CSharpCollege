@@ -23,6 +23,9 @@ namespace CardFile.Wpf
     /// </summary>
     public partial class MainWindow : Window
     {
+        private const string FileFilter = "Текстовые файлы картотеки|*.txt|Файлы CSV|*.csv|Двоичные файлы картотеки|*.cardbin" +
+            "|XML-файлы картотеки|*.cardxml|JSON-файлы картотеки|*.cardjson|ZIP-файлы картотеки|*.cardzip";
+
         public MainWindowViewModel ViewModel => (MainWindowViewModel)DataContext;
 
         public MainWindow()
@@ -32,11 +35,7 @@ namespace CardFile.Wpf
 
         private void FileOpenMenuItem_Click(object sender, RoutedEventArgs e)
         {
-            var dialog = new OpenFileDialog
-            {
-                Filter = "Текстовые файлы картотеки|*.txt|Файлы CSV|*.csv|Двочиные файлы картотеки|*.cardbin" +
-                    "|XML-файлы картотеки|*.cardxml|JSON-файлы картотеки|*.cardjson|ZIP-файлы картотеки|*.cardzip",
-            };
+            var dialog = new OpenFileDialog { Filter = FileFilter, };
 
             if (dialog.ShowDialog() != true)
             {
@@ -65,7 +64,7 @@ namespace CardFile.Wpf
                 {
                     ViewModel.SaveToFile();
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     MessageBox.Show(ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
@@ -79,11 +78,7 @@ namespace CardFile.Wpf
 
         private void DoSaveAs()
         {
-            var dialog = new SaveFileDialog
-            {
-                Filter = "Текстовые файлы картотеки|*.txt|Файлы CSV|*.csv|Двочиные файлы картотеки|*.cardbin" +
-                    "|XML-файлы картотеки|*.cardxml|JSON-файлы картотеки|*.cardjson|ZIP-файлы картотеки|*.cardzip",
-            };
+            var dialog = new SaveFileDialog { Filter = FileFilter, };
 
             if (dialog.ShowDialog() != true)
             {
@@ -108,7 +103,7 @@ namespace CardFile.Wpf
         private void CreateCardButton_Click(object sender, RoutedEventArgs e)
         {
             var card = ViewModel.GetNewCard();
-            var window = new CardEditWindow();
+            var window = new CardEditWindow { Owner = this, Title = "Новая книга", };
             window.ViewModel.LoadViewModel(card);
             if (window.ShowDialog() != true)
             {
@@ -120,13 +115,23 @@ namespace CardFile.Wpf
 
         private void EditCardButton_Click(object sender, RoutedEventArgs e)
         {
+            EditSelectedCard();
+        }
+
+        private void DataGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            EditSelectedCard();
+        }
+
+        private void EditSelectedCard()
+        {
             var card = ViewModel.GetSelectedCard();
             if (card == null)
             {
                 return;
             }
 
-            var window = new CardEditWindow();
+            var window = new CardEditWindow { Owner = this, };
             window.ViewModel.LoadViewModel(card);
             if (window.ShowDialog() != true)
             {
@@ -138,7 +143,23 @@ namespace CardFile.Wpf
 
         private void DeleteCardButton_Click(object sender, RoutedEventArgs e)
         {
+            var card = ViewModel.GetSelectedCard();
+            if (card == null)
+            {
+                return;
+            }
+
+            if (MessageBox.Show($"Удалить карточку книги \"{card.Title}\"?", "Удаление", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+            {
+                return;
+            }
+
             ViewModel.DeleteSelectedCard();
+        }
+
+        private void ReturnCardButton_Click(object sender, RoutedEventArgs e)
+        {
+            ViewModel.ReturnSelectedCard();
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)

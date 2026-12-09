@@ -1,37 +1,20 @@
-﻿using GraphEditor.ViewModels;
+﻿using GraphEditor.Business.Models;
+using GraphEditor.ViewModels;
+using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace GraphEditor.ViewServices
 {
     internal class Painter
     {
-        private static void DrawShape(Graphics g, RectangleViewModel shape, Pen pen, Brush brush)
-        {
-            var polygon = shape.Polygon;
-            if (polygon == null)
-            {
-                if (brush != null)
-                {
-                    g.FillEllipse(brush, shape.Rectangle);
-                }
-
-                g.DrawEllipse(pen, shape.Rectangle);
-                return;
-            }
-
-            if (brush != null)
-            {
-                g.FillPolygon(brush, polygon);
-            }
-
-            g.DrawPolygon(pen, polygon);
-        }
-
         public void Paint(Graphics g, PictureViewModel viewModel, bool isInteractive)
         {
-            if (viewModel == null || viewModel.Rectangles == null)
+            if (viewModel == null || viewModel.Rectangles == null || !viewModel.Rectangles.Any())
             {
                 return;
             }
@@ -40,54 +23,71 @@ namespace GraphEditor.ViewServices
 
             foreach (var rectangle in viewModel.Rectangles)
             {
-                using (var pen = new Pen(rectangle.BorderColor, 3))
-                using (var brush = new SolidBrush(rectangle.FillColor))
+                using (var pen = new Pen(rectangle.BorderColor, rectangle.BorderWidth))
                 {
-                    DrawShape(g, rectangle, pen, brush);
-                }
-            }
-
-            if (viewModel.SelectedRectangles != null)
-            {
-                foreach (var rectangle in viewModel.SelectedRectangles)
-                {
-                    using (var selectPen = new Pen(Color.Red, 2))
-                    using (var framePen = new Pen(Color.Red, 1) { DashStyle = DashStyle.Dot })
+                    using (var brush = new SolidBrush(rectangle.FillColor))
                     {
-                        DrawShape(g, rectangle, selectPen, null);
-
-                        // у непрямоугольных фигур показываем и рамку, по которой меняется размер
-                        if (rectangle.Kind != Business.Models.ShapeKind.Rectangle)
-                        {
-                            g.DrawRectangle(framePen, rectangle.Rectangle);
-                        }
+                        DrawShape(g, pen, brush, rectangle.ShapeType, rectangle.Rectangle);
                     }
                 }
             }
 
-            if (isInteractive && viewModel.SelectionFrame.HasValue)
+            if (isInteractive && viewModel.SelectedRectangle != null)
             {
-                using (var framePen = new Pen(Color.DimGray, 1) { DashStyle = DashStyle.Dash })
-                using (var frameBrush = new SolidBrush(Color.FromArgb(40, Color.DodgerBlue)))
-                {
-                    g.FillRectangle(frameBrush, viewModel.SelectionFrame.Value);
-                    g.DrawRectangle(framePen, viewModel.SelectionFrame.Value);
-                }
-            }
+                g.SmoothingMode = SmoothingMode.None;
 
-            if (isInteractive)
-            {
-                var pen = Pens.Black;
-                var activeBrush = Brushes.Black;
-                var inactiveBrush = Brushes.White;
+                // Пунктирная рамка вокруг выделенной фигуры
+                using (var framePen = new Pen(Color.Gray, 1) { DashStyle = DashStyle.Dash, })
+                {
+                    g.DrawRectangle(framePen, viewModel.SelectedRectangle.Rectangle);
+                }
 
                 foreach (var marker in viewModel.Markers)
                 {
-                    var brush = marker.IsActive ? activeBrush : inactiveBrush;
+                    var brush = marker.IsActive ? Brushes.Black : Brushes.White;
 
                     g.FillRectangle(brush, marker.Rectangle);
-                    g.DrawRectangle(pen, marker.Rectangle);
+                    g.DrawRectangle(Pens.Black, marker.Rectangle);
                 }
+            }
+        }
+
+        private void DrawShape(Graphics g, Pen pen, Brush brush, ShapeType shapeType, Rectangle rect)
+        {
+            switch (shapeType)
+            {
+                case ShapeType.Ellipse:
+                    g.FillEllipse(brush, rect);
+                    g.DrawEllipse(pen, rect);
+                    break;
+
+                case ShapeType.Triangle:
+                    var triangle = new[]
+                    {
+                        new Point(rect.Left + rect.Width / 2, rect.Top),
+                        new Point(rect.Right, rect.Bottom),
+                        new Point(rect.Left, rect.Bottom),
+                    };
+                    g.FillPolygon(brush, triangle);
+                    g.DrawPolygon(pen, triangle);
+                    break;
+
+                case ShapeType.Rhombus:
+                    var rhombus = new[]
+                    {
+                        new Point(rect.Left + rect.Width / 2, rect.Top),
+                        new Point(rect.Right, rect.Top + rect.Height / 2),
+                        new Point(rect.Left + rect.Width / 2, rect.Bottom),
+                        new Point(rect.Left, rect.Top + rect.Height / 2),
+                    };
+                    g.FillPolygon(brush, rhombus);
+                    g.DrawPolygon(pen, rhombus);
+                    break;
+
+                default:
+                    g.FillRectangle(brush, rect);
+                    g.DrawRectangle(pen, rect);
+                    break;
             }
         }
     }

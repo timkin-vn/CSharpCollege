@@ -34,6 +34,8 @@
             this.AboutButton = new System.Windows.Forms.Button();
             this.ExitButton = new System.Windows.Forms.Button();
             this.ClockTimer = new System.Windows.Forms.Timer(this.components);
+            this.DateLabel = new System.Windows.Forms.Label();
+            this.RemainingLabel = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // DisplayLabel
@@ -84,11 +86,34 @@
             this.ClockTimer.Interval = 1000;
             this.ClockTimer.Tick += new System.EventHandler(this.ClockTimer_Tick);
             // 
+            // DateLabel
+            // 
+            this.DateLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.DateLabel.Location = new System.Drawing.Point(12, 97);
+            this.DateLabel.Name = "DateLabel";
+            this.DateLabel.Size = new System.Drawing.Size(328, 22);
+            this.DateLabel.TabIndex = 4;
+            this.DateLabel.Text = "Дата";
+            this.DateLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // RemainingLabel
+            // 
+            this.RemainingLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.RemainingLabel.ForeColor = System.Drawing.Color.DarkGreen;
+            this.RemainingLabel.Location = new System.Drawing.Point(12, 121);
+            this.RemainingLabel.Name = "RemainingLabel";
+            this.RemainingLabel.Size = new System.Drawing.Size(442, 20);
+            this.RemainingLabel.TabIndex = 5;
+            this.RemainingLabel.Text = "Будильник выключен";
+            this.RemainingLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // ClockForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(466, 106);
+            this.ClientSize = new System.Drawing.Size(466, 150);
+            this.Controls.Add(this.RemainingLabel);
+            this.Controls.Add(this.DateLabel);
             this.Controls.Add(this.ExitButton);
             this.Controls.Add(this.AboutButton);
             this.Controls.Add(this.SettingsButton);
@@ -108,6 +133,8 @@
         private System.Windows.Forms.Button AboutButton;
         private System.Windows.Forms.Button ExitButton;
         private System.Windows.Forms.Timer ClockTimer;
+        private System.Windows.Forms.Label DateLabel;
+        private System.Windows.Forms.Label RemainingLabel;
     }
 }
 

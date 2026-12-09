@@ -50,12 +50,22 @@
             // AwakeButton
             // 
             this.AwakeButton.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.AwakeButton.Location = new System.Drawing.Point(180, 415);
+            this.AwakeButton.Location = new System.Drawing.Point(172, 415);
             this.AwakeButton.Name = "AwakeButton";
             this.AwakeButton.Size = new System.Drawing.Size(118, 23);
             this.AwakeButton.TabIndex = 1;
             this.AwakeButton.Text = "Я проснулся";
             this.AwakeButton.UseVisualStyleBackColor = true;
+            // 
+            // SnoozeButton
+            // 
+            this.SnoozeButton.DialogResult = System.Windows.Forms.DialogResult.Retry;
+            this.SnoozeButton.Location = new System.Drawing.Point(300, 415);
+            this.SnoozeButton.Name = "SnoozeButton";
+            this.SnoozeButton.Size = new System.Drawing.Size(136, 23);
+            this.SnoozeButton.TabIndex = 3;
+            this.SnoozeButton.Text = "Отложить";
+            this.SnoozeButton.UseVisualStyleBackColor = true;
             // 
             // AwakePictureBox
             // 
@@ -63,6 +73,7 @@
             this.AwakePictureBox.Location = new System.Drawing.Point(13, 51);
             this.AwakePictureBox.Name = "AwakePictureBox";
             this.AwakePictureBox.Size = new System.Drawing.Size(583, 358);
+            this.AwakePictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.AwakePictureBox.TabIndex = 2;
             this.AwakePictureBox.TabStop = false;
             // 
@@ -71,16 +82,6 @@
             this.AwakeTimer.Enabled = true;
             this.AwakeTimer.Interval = 5000;
             this.AwakeTimer.Tick += new System.EventHandler(this.AwakeTimer_Tick);
-            // 
-            // SnoozeButton
-            // 
-            this.SnoozeButton.Location = new System.Drawing.Point(310, 415);
-            this.SnoozeButton.Name = "SnoozeButton";
-            this.SnoozeButton.Size = new System.Drawing.Size(118, 23);
-            this.SnoozeButton.TabIndex = 3;
-            this.SnoozeButton.Text = "Отложить (5 мин)";
-            this.SnoozeButton.UseVisualStyleBackColor = true;
-            this.SnoozeButton.Click += new System.EventHandler(this.SnoozeButton_Click);
             // 
             // AwakeForm
             // 

@@ -17,66 +17,58 @@ namespace CardFile.DataStore.Dtos
         public int Id { get; set; }
 
         /// <summary>
-        /// Имя
+        /// Название
         /// </summary>
-        public string FirstName { get; set; }
+        public string Title { get; set; }
 
         /// <summary>
-        /// Отчество
+        /// Автор
         /// </summary>
-        public string MiddleName { get; set; }
+        public string Author { get; set; }
 
         /// <summary>
-        /// Фамилия
+        /// Жанр
         /// </summary>
-        public string LastName { get; set; }
+        public string Genre { get; set; }
 
         /// <summary>
-        /// Дата рождения
+        /// Год издания
         /// </summary>
-        public DateTime BirthDate { get; set; }
+        public int PublishYear { get; set; }
 
         /// <summary>
-        /// Подразделение
+        /// Издательство
         /// </summary>
-        public string Department { get; set; }
+        public string Publisher { get; set; }
 
         /// <summary>
-        /// Должность
+        /// Количество страниц
         /// </summary>
-        public string Position { get; set; }
+        public int PageCount { get; set; }
 
         /// <summary>
-        /// Дата трудоустройства
+        /// Дата поступления в библиотеку
         /// </summary>
-        public DateTime EmploymentDate { get; set; }
+        public DateTime ReceiptDate { get; set; }
 
         /// <summary>
-        /// Дата увольнения
+        /// Дата выдачи читателю (null - книга в наличии)
         /// </summary>
-        public DateTime? DismissalDate { get; set; }
+        public DateTime? IssueDate { get; set; }
 
         /// <summary>
-        /// Оклад
+        /// Читатель, которому выдана книга
         /// </summary>
-        public decimal Salary { get; set; }
+        public string ReaderName { get; set; }
+
+        /// <summary>
+        /// Стоимость
+        /// </summary>
+        public decimal Price { get; set; }
 
         internal CardDto Clone()
         {
             return Mapping.Mapper.Map<CardDto>(this);
-            //return new CardDto
-            //{
-            //    Id = Id,
-            //    FirstName = FirstName,
-            //    MiddleName = MiddleName,
-            //    LastName = LastName,
-            //    BirthDate = BirthDate,
-            //    Department = Department,
-            //    Position = Position,
-            //    EmploymentDate = EmploymentDate,
-            //    DismissalDate = DismissalDate,
-            //    Salary = Salary,
-            //};
         }
     }
 }

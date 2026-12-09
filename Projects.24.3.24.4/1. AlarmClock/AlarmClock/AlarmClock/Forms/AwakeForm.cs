@@ -16,16 +16,11 @@ namespace AlarmClock.Forms
     {
         private const string ImageFolderName = "Images";
 
-        private string[] _imageFileNames;
+        private string[] _imageFileNames = new string[0];
 
         private int _imageIndex;
 
         internal AlarmClockState ClockState { get; set; }
-
-        /// <summary>
-        /// Пользователь отложил будильник
-        /// </summary>
-        public bool IsSnoozed { get; private set; }
 
         public AwakeForm()
         {
@@ -34,15 +29,23 @@ namespace AlarmClock.Forms
 
         private void AwakeForm_Load(object sender, EventArgs e)
         {
-            AlarmMessageLabel.Text = ClockState.AlarmMessage;
+            AlarmMessageLabel.Text = string.IsNullOrWhiteSpace(ClockState.AlarmMessage) ?
+                $"{DateTime.Now:HH:mm} - пора вставать!" :
+                ClockState.AlarmMessage;
+
+            SnoozeButton.Text = $"Отложить на {ClockState.SnoozeMinutes} мин.";
             InitializeImages();
         }
 
         private void InitializeImages()
         {
-            _imageFileNames = Directory.EnumerateFiles(ImageFolderName).ToArray();
+            if (Directory.Exists(ImageFolderName))
+            {
+                _imageFileNames = Directory.EnumerateFiles(ImageFolderName, "*.jpg").ToArray();
+            }
+
             _imageIndex = 0;
-            AwakePictureBox.Load(_imageFileNames[_imageIndex]);
+            ShowCurrentImage();
         }
 
         private void AwakeTimer_Tick(object sender, EventArgs e)
@@ -53,13 +56,17 @@ namespace AlarmClock.Forms
                 _imageIndex = 0;
             }
 
-            AwakePictureBox.Load(_imageFileNames[_imageIndex]);
+            ShowCurrentImage();
         }
 
-        private void SnoozeButton_Click(object sender, EventArgs e)
+        private void ShowCurrentImage()
         {
-            IsSnoozed = true;
-            Close();
+            if (_imageFileNames.Length == 0)
+            {
+                return;
+            }
+
+            AwakePictureBox.Load(_imageFileNames[_imageIndex]);
         }
     }
 }

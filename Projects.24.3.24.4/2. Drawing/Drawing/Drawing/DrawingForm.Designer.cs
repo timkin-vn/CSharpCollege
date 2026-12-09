@@ -28,22 +28,34 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
+            this.BeamTimer = new System.Windows.Forms.Timer(this.components);
             this.SuspendLayout();
+            // 
+            // BeamTimer
+            // 
+            this.BeamTimer.Enabled = true;
+            this.BeamTimer.Interval = 50;
+            this.BeamTimer.Tick += new System.EventHandler(this.BeamTimer_Tick);
             // 
             // DrawingForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(800, 533);
+            this.DoubleBuffered = true;
             this.Name = "DrawingForm";
-            this.Text = "Рисунок";
+            this.Text = "Маяк (щелчок мышью - остановить/запустить луч)";
             this.Paint += new System.Windows.Forms.PaintEventHandler(this.DrawingForm_Paint);
             this.Resize += new System.EventHandler(this.DrawingForm_Resize);
+            this.MouseClick += new System.Windows.Forms.MouseEventHandler(this.DrawingForm_MouseClick);
             this.ResumeLayout(false);
 
         }
 
         #endregion
+
+        private System.Windows.Forms.Timer BeamTimer;
     }
 }
 

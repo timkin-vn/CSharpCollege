@@ -19,47 +19,10 @@ namespace GraphEditor
 
         private bool _isMouseDown;
 
-        private static readonly (ShapeKind Kind, string Title)[] ShapeKinds =
-        {
-            (ShapeKind.Rectangle, "Прямоугольник"),
-            (ShapeKind.Ellipse, "Эллипс"),
-            (ShapeKind.Triangle, "Треугольник"),
-            (ShapeKind.Rhombus, "Ромб"),
-            (ShapeKind.Hexagon, "Шестиугольник"),
-        };
-
         public GraphEditorForm()
         {
             InitializeComponent();
-            KeyPreview = true;
-
-            foreach (var kind in ShapeKinds)
-            {
-                ShapeKindToolStripComboBox.Items.Add(kind.Title);
-            }
-
-            ShapeKindToolStripComboBox.SelectedIndex = 0;
-            KeyDown += GraphEditorForm_KeyDown;
-        }
-
-        private void GraphEditorForm_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.Control && e.KeyCode == Keys.A)
-            {
-                _viewService.SelectAll();
-            }
-            else if (e.KeyCode == Keys.Delete && _viewService.CanDelete)
-            {
-                _viewService.DeleteButtonClicked();
-            }
-            else
-            {
-                return;
-            }
-
-            e.Handled = true;
             UpdateViewControls();
-            Refresh();
         }
 
         private void GraphEditorForm_Paint(object sender, PaintEventArgs e)
@@ -75,8 +38,8 @@ namespace GraphEditor
             }
 
             _isMouseDown = true;
-            // Ctrl или Shift — добавить фигуру к выделению (или убрать из него)
-            _viewService.MouseDown(e.Location, (ModifierKeys & (Keys.Control | Keys.Shift)) != 0);
+            _viewService.MouseDown(e.Location);
+            UpdateViewControls();
             Refresh();
         }
 
@@ -106,27 +69,69 @@ namespace GraphEditor
             Refresh();
         }
 
-        private void CreateRectangleToolStripButton_Click(object sender, EventArgs e)
+        private void GraphEditorForm_KeyDown(object sender, KeyEventArgs e)
         {
-            _viewService.CreateButtonClicked();
-            UpdateViewControls();
-        }
-
-        private void ShapeKindToolStripComboBox_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (ShapeKindToolStripComboBox.SelectedIndex < 0)
+            switch (e.KeyCode)
             {
-                return;
+                case Keys.Delete:
+                    DeleteSelected();
+                    break;
+
+                case Keys.D when e.Control:
+                    DuplicateSelected();
+                    break;
+
+                case Keys.Escape:
+                    _viewService.CreateMode = false;
+                    UpdateViewControls();
+                    break;
+
+                default:
+                    return;
             }
 
-            _viewService.SetShapeKind(ShapeKinds[ShapeKindToolStripComboBox.SelectedIndex].Kind);
-            Refresh();
+            e.Handled = true;
+        }
+
+        private void CreateRectangleToolStripButton_Click(object sender, EventArgs e)
+        {
+            CreateShape(ShapeType.Rectangle);
+        }
+
+        private void CreateEllipseToolStripButton_Click(object sender, EventArgs e)
+        {
+            CreateShape(ShapeType.Ellipse);
+        }
+
+        private void CreateTriangleToolStripButton_Click(object sender, EventArgs e)
+        {
+            CreateShape(ShapeType.Triangle);
+        }
+
+        private void CreateRhombusToolStripButton_Click(object sender, EventArgs e)
+        {
+            CreateShape(ShapeType.Rhombus);
+        }
+
+        private void CreateShape(ShapeType shapeType)
+        {
+            _viewService.CreateButtonClicked(shapeType);
+            UpdateViewControls();
         }
 
         private void UpdateViewControls()
         {
-            CreateRectangleToolStripButton.Checked = _viewService.CreateMode;
+            CreateRectangleToolStripButton.Checked = _viewService.IsCreating(ShapeType.Rectangle);
+            CreateEllipseToolStripButton.Checked = _viewService.IsCreating(ShapeType.Ellipse);
+            CreateTriangleToolStripButton.Checked = _viewService.IsCreating(ShapeType.Triangle);
+            CreateRhombusToolStripButton.Checked = _viewService.IsCreating(ShapeType.Rhombus);
+
             DeleteRectangleToolStripButton.Enabled = _viewService.CanDelete;
+            DuplicateToolStripButton.Enabled = _viewService.CanDelete;
+            toolStripSplitButton1.Enabled = _viewService.CanEdit;
+            BorderWidthDropDownButton.Enabled = _viewService.CanEdit;
+            toolStripDropDownButton1.Enabled = _viewService.CanEdit;
+
             Text = string.IsNullOrEmpty(_viewService.FileName) ?
                "Графический редактор" :
                $"Графический редактор | {Path.GetFileName(_viewService.FileName)}";
@@ -134,7 +139,34 @@ namespace GraphEditor
 
         private void DeleteRectangleToolStripButton_Click(object sender, EventArgs e)
         {
+            DeleteSelected();
+        }
+
+        private void DuplicateToolStripButton_Click(object sender, EventArgs e)
+        {
+            DuplicateSelected();
+        }
+
+        private void DeleteSelected()
+        {
+            if (!_viewService.CanDelete)
+            {
+                return;
+            }
+
             _viewService.DeleteButtonClicked();
+            Refresh();
+            UpdateViewControls();
+        }
+
+        private void DuplicateSelected()
+        {
+            if (!_viewService.CanDelete)
+            {
+                return;
+            }
+
+            _viewService.DuplicateButtonClicked();
             Refresh();
             UpdateViewControls();
         }
@@ -151,15 +183,62 @@ namespace GraphEditor
             Refresh();
         }
 
+        private void BorderColorMenuItem_Click(object sender, EventArgs e)
+        {
+            FillColorDialog.Color = _viewService.GetCurrentBorderColor();
+            if (FillColorDialog.ShowDialog() != DialogResult.OK)
+            {
+                return;
+            }
+
+            _viewService.SetBorderColor(FillColorDialog.Color);
+            Refresh();
+        }
+
+        private void BorderWidthDropDownButton_DropDownOpening(object sender, EventArgs e)
+        {
+            var currentWidth = _viewService.GetCurrentBorderWidth().ToString();
+            foreach (ToolStripMenuItem item in BorderWidthDropDownButton.DropDownItems)
+            {
+                item.Checked = (string)item.Tag == currentWidth;
+            }
+        }
+
+        private void BorderWidthMenuItem_Click(object sender, EventArgs e)
+        {
+            var width = int.Parse((string)((ToolStripMenuItem)sender).Tag);
+            _viewService.SetBorderWidth(width);
+            Refresh();
+        }
+
+        private void BringToFrontMenuItem_Click(object sender, EventArgs e)
+        {
+            _viewService.BringToFront();
+            Refresh();
+        }
+
         private void MoveForwardMenuItem_Click(object sender, EventArgs e)
         {
             _viewService.MoveForward();
             Refresh();
         }
 
+        private void MoveBackwardMenuItem_Click(object sender, EventArgs e)
+        {
+            _viewService.MoveBackward();
+            Refresh();
+        }
+
+        private void SendToBackMenuItem_Click(object sender, EventArgs e)
+        {
+            _viewService.SendToBack();
+            Refresh();
+        }
+
         private void FileCreateMenuItem_Click(object sender, EventArgs e)
         {
             _viewService.CreateNewPicture();
+            UpdateViewControls();
             Refresh();
         }
 
@@ -170,7 +249,15 @@ namespace GraphEditor
                 return;
             }
 
-            _viewService.Open(FileOpenDialog.FileName);
+            try
+            {
+                _viewService.Open(FileOpenDialog.FileName);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
             UpdateViewControls();
             Refresh();
         }

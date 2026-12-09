@@ -3,6 +3,7 @@ using Drawing.Services;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -15,19 +16,32 @@ namespace Drawing.ViewServices
 
         private Scaler _scaler;
 
-        private PictureBuilder _builder = new PictureBuilder();
+        private readonly PictureBuilder _builder;
+
+        public Painter(PictureBuilder builder)
+        {
+            _builder = builder;
+        }
 
         public void Paint(Rectangle bounds, Graphics g)
         {
+            if (bounds.Width <= 0 || bounds.Height <= 0)
+            {
+                return;
+            }
+
+            // Scaler меняет SourceBounds под пропорции окна, поэтому передаем копию,
+            // иначе при каждом изменении размера окна границы рисунка "уплывают"
             _scaler = new Scaler
             {
                 TargetBounds = bounds,
-                SourceBounds = _builder.SourceBounds,
+                SourceBounds = _builder.SourceBounds.Clone(),
             };
 
             _scaler.Initialize();
 
             _graphics = g;
+            _graphics.SmoothingMode = SmoothingMode.AntiAlias;
 
             _builder.DrawPicture(this);
 
@@ -67,6 +81,10 @@ namespace Drawing.ViewServices
         public void DrawPie(Pen pen, Brush brush, RectangleModel rectangleModel, double startAngle, double sweepAngle)
         {
             var rectangle = _scaler.Scale(rectangleModel);
+            if (rectangle.Width <= 0 || rectangle.Height <= 0)
+            {
+                return;
+            }
 
             if (brush != null)
             {
@@ -79,13 +97,24 @@ namespace Drawing.ViewServices
             }
         }
 
+        public void DrawArc(Pen pen, RectangleModel rectangleModel, double startAngle, double sweepAngle)
+        {
+            var rectangle = _scaler.Scale(rectangleModel);
+            if (rectangle.Width <= 0 || rectangle.Height <= 0)
+            {
+                return;
+            }
+
+            _graphics.DrawArc(pen, rectangle, (float)startAngle, (float)sweepAngle);
+        }
+
+        public void DrawLine(Pen pen, PointModel from, PointModel to)
+        {
+            _graphics.DrawLine(pen, _scaler.Scale(from), _scaler.Scale(to));
+        }
+
         public void DrawPolygon(Pen pen, Brush brush, PointModel[] pointModels)
         {
-            //var points = new Point[pointModels.Length];
-            //for (int i = 0; i < pointModels.Length; i++)
-            //{
-            //    points[i] = _scaler.Scale(pointModels[i]);
-            //}
             var points = pointModels.Select(pm => _scaler.Scale(pm)).ToArray();
 
             if (brush != null)

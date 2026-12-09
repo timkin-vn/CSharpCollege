@@ -5,17 +5,22 @@ using CardFile.Wpf.Infrastructure;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Data;
 
 namespace CardFile.Wpf.ViewModels
 {
     public class MainWindowViewModel : ViewModelBase
     {
         private CardFileService _service = new CardFileService();
+
+        private string _searchText = string.Empty;
+
+        private bool _isOnlyIssuedShown;
 
         public ObservableCollection<CardViewModel> Cards { get; } = new ObservableCollection<CardViewModel>();
 
@@ -27,7 +32,44 @@ namespace CardFile.Wpf.ViewModels
 
         public string FileName { get; private set; }
 
-        public string WindowTitle => string.IsNullOrEmpty(FileName) ? "Картотека" : $"Картотека: {Path.GetFileName(FileName)}";
+        public string WindowTitle => string.IsNullOrEmpty(FileName) ? "Картотека библиотеки" : $"Картотека библиотеки: {Path.GetFileName(FileName)}";
+
+        /// <summary>
+        /// Строка поиска по названию, автору, жанру и читателю
+        /// </summary>
+        public string SearchText
+        {
+            get => _searchText;
+            set
+            {
+                _searchText = value;
+                RefreshFilter();
+            }
+        }
+
+        /// <summary>
+        /// Показывать только выданные книги
+        /// </summary>
+        public bool IsOnlyIssuedShown
+        {
+            get => _isOnlyIssuedShown;
+            set
+            {
+                _isOnlyIssuedShown = value;
+                RefreshFilter();
+            }
+        }
+
+        public string SummaryText
+        {
+            get
+            {
+                var issued = Cards.Count(c => c.IssueDate.HasValue);
+                var overdue = Cards.Count(c => c.IsOverdue);
+                var shown = CollectionViewSource.GetDefaultView(Cards).Cast<object>().Count();
+                return $"Книг: {Cards.Count}, в наличии: {Cards.Count - issued}, выдано: {issued}, просрочено: {overdue}. Показано: {shown}";
+            }
+        }
 
         public MainWindowViewModel()
         {
@@ -38,6 +80,7 @@ namespace CardFile.Wpf.ViewModels
         {
             Mapping.Initialize();
 
+            CollectionViewSource.GetDefaultView(Cards).Filter = FilterCard;
             LoadAllData();
         }
 
@@ -50,8 +93,11 @@ namespace CardFile.Wpf.ViewModels
         {
             return new CardViewModel
             {
-                BirthDate = new DateTime(2000, 6, 15),
-                EmploymentDate = new DateTime(2020, 6, 15),
+                PublishYear = DateTime.Today.Year,
+                PageCount = 100,
+                ReceiptDate = DateTime.Today,
+                IssueDate = null,
+                ReaderName = string.Empty,
             };
         }
 
@@ -64,7 +110,7 @@ namespace CardFile.Wpf.ViewModels
                 throw new Exception("Карточка с таким Id не существует");
             }
 
-            var id =_service.Save(ToBusiness(card));
+            var id = _service.Save(ToBusiness(card));
 
             if (id < 0)
             {
@@ -74,6 +120,8 @@ namespace CardFile.Wpf.ViewModels
             {
                 Cards[index].LoadViewModel(card);
             }
+
+            RefreshFilter();
         }
 
         public void SaveNewCard(CardViewModel card)
@@ -90,6 +138,7 @@ namespace CardFile.Wpf.ViewModels
 
             newCard.Id = id;
             Cards.Add(newCard);
+            RefreshFilter();
         }
 
         public void DeleteSelectedCard()
@@ -111,12 +160,35 @@ namespace CardFile.Wpf.ViewModels
             SelectedCard = null;
 
             OnPropertyChanged(nameof(SelectedCard));
+            OnPropertyChanged(nameof(SummaryText));
         }
+
+        /// <summary>
+        /// Возврат выбранной книги в библиотеку
+        /// </summary>
+        public void ReturnSelectedCard()
+        {
+            if (SelectedCard == null || !SelectedCard.IssueDate.HasValue)
+            {
+                return;
+            }
+
+            var card = new CardViewModel();
+            card.LoadViewModel(SelectedCard);
+            card.IssueDate = null;
+            card.ReaderName = string.Empty;
+
+            SaveEditedCard(card);
+            SelectionChanged();
+        }
+
+        public bool IsReturnButtonEnabled => SelectedCard != null && SelectedCard.IssueDate.HasValue;
 
         public void SelectionChanged()
         {
             OnPropertyChanged(nameof(IsDeleteButtonEnabled));
             OnPropertyChanged(nameof(IsEditButtonEnabled));
+            OnPropertyChanged(nameof(IsReturnButtonEnabled));
         }
 
         public void SaveToFile(string fileName)
@@ -133,7 +205,7 @@ namespace CardFile.Wpf.ViewModels
             {
                 _service.SaveToFile(FileName);
             }
-            catch(Exception)
+            catch (Exception)
             {
                 FileName = null;
                 OnPropertyChanged(nameof(WindowTitle));
@@ -158,42 +230,36 @@ namespace CardFile.Wpf.ViewModels
             {
                 Cards.Add(ToViewModel(card));
             }
+
+            RefreshFilter();
+        }
+
+        private bool FilterCard(object item)
+        {
+            var card = (CardViewModel)item;
+
+            if (IsOnlyIssuedShown && !card.IssueDate.HasValue)
+            {
+                return false;
+            }
+
+            return card.Matches(SearchText);
+        }
+
+        private void RefreshFilter()
+        {
+            CollectionViewSource.GetDefaultView(Cards).Refresh();
+            OnPropertyChanged(nameof(SummaryText));
         }
 
         private CardViewModel ToViewModel(Card card)
         {
             return Mapping.Mapper.Map<CardViewModel>(card);
-            //return new CardViewModel
-            //{
-            //    Id = card.Id,
-            //    FirstName = card.FirstName,
-            //    LastName = card.LastName,
-            //    MiddleName = card.MiddleName,
-            //    BirthDate = card.BirthDate,
-            //    Department = card.Department,
-            //    Position = card.Position,
-            //    EmploymentDate = card.EmploymentDate,
-            //    DismissalDate = card.DismissalDate,
-            //    Salary = card.Salary,
-            //};
         }
 
         private Card ToBusiness(CardViewModel card)
         {
             return Mapping.Mapper.Map<Card>(card);
-            //return new Card
-            //{
-            //    Id = card.Id,
-            //    FirstName = card.FirstName,
-            //    LastName = card.LastName,
-            //    MiddleName = card.MiddleName,
-            //    BirthDate = card.BirthDate,
-            //    Department = card.Department,
-            //    Position = card.Position,
-            //    EmploymentDate = card.EmploymentDate,
-            //    DismissalDate = card.DismissalDate,
-            //    Salary = card.Salary,
-            //};
         }
     }
 }

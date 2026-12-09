@@ -1,9 +1,14 @@
 ﻿using GraphEditor.Business.Models;
 using GraphEditor.Business.Services;
 using GraphEditor.ViewModels;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics.Tracing;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace GraphEditor.ViewServices
@@ -21,10 +26,14 @@ namespace GraphEditor.ViewServices
 
         public bool CreateMode { get; set; }
 
-        public bool CanDelete =>
-            !CreateMode &&
-            (_businessService.PictureModel.SelectedRectangle != null ||
-             _businessService.PictureModel.SelectedRectangles.Any());
+        /// <summary>
+        /// Тип фигуры, которая будет создана следующим щелчком мыши
+        /// </summary>
+        public ShapeType CreateShapeType { get; private set; } = ShapeType.Rectangle;
+
+        public bool CanDelete => !CreateMode && _businessService.PictureModel.SelectedRectangle != null;
+
+        public bool CanEdit => _businessService.PictureModel.SelectedRectangle != null;
 
         public string FileName { get; set; }
 
@@ -33,11 +42,11 @@ namespace GraphEditor.ViewServices
             new Painter().Paint(g, _viewModel, true);
         }
 
-        public void MouseDown(Point loc, bool ctrlPressed)
+        public void MouseDown(Point loc)
         {
             if (CreateMode)
             {
-                _businessService.CreateRectangleAndSetCreateMode(ToModel(loc));
+                _businessService.CreateRectangleAndSetCreateMode(ToModel(loc), CreateShapeType);
                 LoadViewModel();
                 return;
             }
@@ -45,7 +54,6 @@ namespace GraphEditor.ViewServices
             if (_viewModel != null)
             {
                 var activeMarker = _viewModel.Markers.FirstOrDefault(m => m.IsActive && IsInside(loc, m.Rectangle));
-
                 if (activeMarker != null)
                 {
                     _businessService.SetResizeMode(activeMarker.EditMode);
@@ -54,7 +62,7 @@ namespace GraphEditor.ViewServices
                 }
             }
 
-            _businessService.FindAndSetMoveMode(ToModel(loc), ctrlPressed);
+            _businessService.FindAndSetMoveMode(ToModel(loc));
             LoadViewModel();
         }
 
@@ -89,9 +97,8 @@ namespace GraphEditor.ViewServices
                 return activeMarker.Cursor;
             }
 
-            var activeRect = _viewModel.Rectangles.FirstOrDefault(m =>
-                ShapeGeometry.Contains(m.Kind, m.Left, m.Top, m.Width, m.Height, ToModel(loc)));
-            if (activeRect != null)
+            var model = ToModel(loc);
+            if (_businessService.PictureModel.Rectangles.Any(r => r.IsInside(model)))
             {
                 return Cursors.Hand;
             }
@@ -99,15 +106,23 @@ namespace GraphEditor.ViewServices
             return Cursors.Default;
         }
 
-        public void CreateButtonClicked()
+        public void CreateButtonClicked(ShapeType shapeType)
         {
-            CreateMode = !CreateMode;
+            if (CreateMode && CreateShapeType == shapeType)
+            {
+                CreateMode = false;
+                return;
+            }
+
+            CreateMode = true;
+            CreateShapeType = shapeType;
         }
 
-        public void SelectAll()
+        public bool IsCreating(ShapeType shapeType) => CreateMode && CreateShapeType == shapeType;
+
+        public void DuplicateButtonClicked()
         {
-            CreateMode = false;
-            _businessService.SelectAll();
+            _businessService.DuplicateRectangle();
             LoadViewModel();
         }
 
@@ -124,21 +139,63 @@ namespace GraphEditor.ViewServices
 
         public void SetFillColor(Color color)
         {
+            if (_viewModel?.SelectedRectangle == null)
+            {
+                return;
+            }
+
             _businessService.SetFillColor(color);
             LoadViewModel();
         }
 
-        /// <summary>Вид новых фигур; выделенные фигуры тоже становятся этого вида.</summary>
-        public void SetShapeKind(ShapeKind kind)
+        public Color GetCurrentBorderColor()
         {
-            PictureService.DefaultShapeKind = kind;
-            _businessService.SetShapeKind(kind);
+            return _viewModel?.SelectedRectangle?.BorderColor ?? PictureService.DefaultBorderColor;
+        }
+
+        public void SetBorderColor(Color color)
+        {
+            if (_viewModel?.SelectedRectangle == null)
+            {
+                return;
+            }
+
+            _businessService.SetBorderColor(color);
+            LoadViewModel();
+        }
+
+        public int GetCurrentBorderWidth()
+        {
+            return _viewModel?.SelectedRectangle?.BorderWidth ?? RectangleModel.DefaultBorderWidth;
+        }
+
+        public void SetBorderWidth(int width)
+        {
+            _businessService.SetBorderWidth(width);
             LoadViewModel();
         }
 
         public void MoveForward()
         {
             _businessService.MoveForward();
+            LoadViewModel();
+        }
+
+        public void MoveBackward()
+        {
+            _businessService.MoveBackward();
+            LoadViewModel();
+        }
+
+        public void BringToFront()
+        {
+            _businessService.BringToFront();
+            LoadViewModel();
+        }
+
+        public void SendToBack()
+        {
+            _businessService.SendToBack();
             LoadViewModel();
         }
 
@@ -177,53 +234,29 @@ namespace GraphEditor.ViewServices
         public void CreateNewPicture()
         {
             _businessService.CreateNewPicture();
+            FileName = null;
             LoadViewModel();
         }
 
         private void LoadViewModel()
         {
             var model = _businessService.PictureModel;
-
             _viewModel = new PictureViewModel
             {
                 Rectangles = model.Rectangles.Select(r => RectangleViewModel.FromBusiness(r)).ToList(),
             };
 
-            if (model.SelectionFrame != null)
-            {
-                _viewModel.SelectionFrame = RectangleViewModel.FromBusiness(model.SelectionFrame).Rectangle;
-            }
-
             if (model.SelectedRectangle != null)
             {
                 var index = model.Rectangles.IndexOf(model.SelectedRectangle);
-
-                if (index >= 0)
-                {
-                    _viewModel.SelectedRectangle = _viewModel.Rectangles[index];
-                }
-            }
-
-            foreach (var selected in model.SelectedRectangles)
-            {
-                var index = model.Rectangles.IndexOf(selected);
-
-                if (index >= 0)
-                {
-                    _viewModel.SelectedRectangles.Add(_viewModel.Rectangles[index]);
-                }
+                _viewModel.SelectedRectangle = _viewModel.Rectangles[index];
             }
         }
 
-        private PointModel ToModel(Point point)
-        {
-            return new PointModel { X = point.X, Y = point.Y };
-        }
+        private PointModel ToModel(Point point) => new PointModel { X = point.X, Y = point.Y };
 
-        private bool IsInside(Point loc, Rectangle rect)
-        {
-            return loc.X >= rect.X && loc.X <= rect.Right &&
-                   loc.Y >= rect.Y && loc.Y <= rect.Bottom;
-        }
+        private bool IsInside(Point loc, Rectangle rect) =>
+            loc.X >= rect.X && loc.X <= rect.Right &&
+            loc.Y >= rect.Y && loc.Y <= rect.Bottom;
     }
 }

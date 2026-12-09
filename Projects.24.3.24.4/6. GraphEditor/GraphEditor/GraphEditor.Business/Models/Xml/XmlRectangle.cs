@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using GraphEditor.Business.Models;
 using System.Xml.Serialization;
 
 namespace GraphEditor.Business.Models.Xml
@@ -23,9 +22,17 @@ namespace GraphEditor.Business.Models.Xml
         [XmlAttribute("Height")]
         public int Height { get; set; }
 
-        /// <summary>Вид фигуры; в старых файлах его нет, тогда это прямоугольник.</summary>
-        [XmlAttribute("Kind")]
-        public ShapeKind Kind { get; set; } = ShapeKind.Rectangle;
+        /// <summary>
+        /// Тип фигуры. В файлах старого формата атрибута нет - тогда это прямоугольник
+        /// </summary>
+        [XmlAttribute("Shape")]
+        public ShapeType ShapeType { get; set; }
+
+        /// <summary>
+        /// Толщина контура. 0 - не задана (старый формат файла)
+        /// </summary>
+        [XmlAttribute("BorderWidth")]
+        public int BorderWidth { get; set; }
 
         [XmlElement("FillColor")]
         public XmlColor FillColor { get; set; }

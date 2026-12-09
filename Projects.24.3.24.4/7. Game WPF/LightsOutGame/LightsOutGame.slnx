@@ -1,5 +1,0 @@
-<Solution>
-  <Project Path="LightsOutGame.Business/LightsOutGame.Business.csproj" />
-  <Project Path="LightsOutGame.UnitTests/LightsOutGame.UnitTests.csproj" />
-  <Project Path="LightsOutGame.Wpf/LightsOutGame.Wpf.csproj" />
-</Solution>

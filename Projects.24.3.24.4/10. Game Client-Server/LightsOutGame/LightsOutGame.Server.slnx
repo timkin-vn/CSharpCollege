@@ -1,7 +1,0 @@
-<Solution>
-  <Project Path="LightsOutGame.Business/LightsOutGame.Business.csproj" />
-  <Project Path="LightsOutGame.Common/LightsOutGame.Common.csproj" />
-  <Project Path="LightsOutGame.DataAccess.EF/LightsOutGame.DataAccess.EF.csproj" />
-  <Project Path="LightsOutGame.WebApi/LightsOutGame.WebApi.csproj" />
-  <Project Path="LightsOutGame.UnitTests/LightsOutGame.UnitTests.csproj" />
-</Solution>

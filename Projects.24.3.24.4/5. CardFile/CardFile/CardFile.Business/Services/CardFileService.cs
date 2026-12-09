@@ -14,6 +14,11 @@ namespace CardFile.Business.Services
 {
     public class CardFileService
     {
+        /// <summary>
+        /// Срок, на который выдается книга, дней
+        /// </summary>
+        public const int LoanPeriodDays = 30;
+
         private CardCollection _collection = new CardCollection();
 
         public CardFileService()
@@ -49,40 +54,68 @@ namespace CardFile.Business.Services
             fileService.OpenFromFile(fileName, _collection);
         }
 
+        /// <summary>
+        /// Книга выдана и не возвращена дольше срока выдачи
+        /// </summary>
+        public static bool IsOverdue(DateTime? issueDate, DateTime today)
+        {
+            return issueDate.HasValue && (today - issueDate.Value.Date).TotalDays > LoanPeriodDays;
+        }
+
+        /// <summary>
+        /// Проверка карточки перед сохранением. Возвращает текст ошибки или null
+        /// </summary>
+        public static string Validate(Card card)
+        {
+            if (string.IsNullOrWhiteSpace(card.Title))
+            {
+                return "Не указано название книги";
+            }
+
+            if (string.IsNullOrWhiteSpace(card.Author))
+            {
+                return "Не указан автор";
+            }
+
+            if (card.PublishYear < 1450 || card.PublishYear > DateTime.Today.Year)
+            {
+                return $"Год издания должен быть в диапазоне 1450 - {DateTime.Today.Year}";
+            }
+
+            if (card.PageCount <= 0)
+            {
+                return "Количество страниц должно быть больше нуля";
+            }
+
+            if (card.Price < 0)
+            {
+                return "Стоимость не может быть отрицательной";
+            }
+
+            if (card.IssueDate.HasValue)
+            {
+                if (string.IsNullOrWhiteSpace(card.ReaderName))
+                {
+                    return "Для выданной книги нужно указать читателя";
+                }
+
+                if (card.IssueDate.Value.Date < card.ReceiptDate.Date)
+                {
+                    return "Дата выдачи не может быть раньше даты поступления";
+                }
+            }
+
+            return null;
+        }
+
         private Card FromDto(CardDto card)
         {
             return Mapping.Mapper.Map<Card>(card);
-            //return new Card
-            //{
-            //    Id = card.Id,
-            //    FirstName = card.FirstName,
-            //    LastName = card.LastName,
-            //    MiddleName = card.MiddleName,
-            //    BirthDate = card.BirthDate,
-            //    Department = card.Department,
-            //    Position = card.Position,
-            //    EmploymentDate = card.EmploymentDate,
-            //    DismissalDate = card.DismissalDate,
-            //    Salary = card.Salary,
-            //};
         }
 
         private CardDto ToDto(Card card)
         {
             return Mapping.Mapper.Map<CardDto>(card);
-            //return new CardDto
-            //{
-            //    Id = card.Id,
-            //    FirstName = card.FirstName,
-            //    LastName = card.LastName,
-            //    MiddleName = card.MiddleName,
-            //    BirthDate = card.BirthDate,
-            //    Department = card.Department,
-            //    Position = card.Position,
-            //    EmploymentDate = card.EmploymentDate,
-            //    DismissalDate = card.DismissalDate,
-            //    Salary = card.Salary,
-            //};
         }
     }
 }

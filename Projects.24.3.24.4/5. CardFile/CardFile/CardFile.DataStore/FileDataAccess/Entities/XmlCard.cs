@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,6 +10,8 @@ namespace CardFile.DataStore.FileDataAccess.Entities
 {
     public class XmlCard
     {
+        private const string DateFormat = "dd.MM.yyyy";
+
         /// <summary>
         /// Id
         /// </summary>
@@ -16,78 +19,77 @@ namespace CardFile.DataStore.FileDataAccess.Entities
         public int Id { get; set; }
 
         /// <summary>
-        /// Имя
+        /// Название
         /// </summary>
-        [XmlAttribute("FirstName")]
-        public string FirstName { get; set; }
+        [XmlAttribute("Title")]
+        public string Title { get; set; }
 
         /// <summary>
-        /// Отчество
+        /// Автор
         /// </summary>
-        [XmlAttribute("MiddleName")]
-        public string MiddleName { get; set; }
+        [XmlAttribute("Author")]
+        public string Author { get; set; }
 
         /// <summary>
-        /// Фамилия
+        /// Жанр
         /// </summary>
-        [XmlAttribute("LastName")]
-        public string LastName { get; set; }
+        [XmlAttribute("Genre")]
+        public string Genre { get; set; }
 
         /// <summary>
-        /// Дата рождения
+        /// Год издания
+        /// </summary>
+        [XmlAttribute("PublishYear")]
+        public int PublishYear { get; set; }
+
+        /// <summary>
+        /// Издательство
+        /// </summary>
+        [XmlAttribute("Publisher")]
+        public string Publisher { get; set; }
+
+        /// <summary>
+        /// Количество страниц
+        /// </summary>
+        [XmlAttribute("PageCount")]
+        public int PageCount { get; set; }
+
+        /// <summary>
+        /// Дата поступления
         /// </summary>
         [XmlIgnore]
-        public DateTime BirthDate { get; set; }
+        public DateTime ReceiptDate { get; set; }
 
-        [XmlAttribute("BirthDate")]
-        public string BirthDateText
+        [XmlAttribute("ReceiptDate")]
+        public string ReceiptDateText
         {
-            get => BirthDate.ToShortDateString();
-            set => BirthDate = DateTime.Parse(value);
+            get => ReceiptDate.ToString(DateFormat, CultureInfo.InvariantCulture);
+            set => ReceiptDate = DateTime.ParseExact(value, DateFormat, CultureInfo.InvariantCulture);
         }
 
         /// <summary>
-        /// Подразделение
-        /// </summary>
-        [XmlAttribute("Department")]
-        public string Department { get; set; }
-
-        /// <summary>
-        /// Должность
-        /// </summary>
-        [XmlAttribute("Position")]
-        public string Position { get; set; }
-
-        /// <summary>
-        /// Дата трудоустройства
+        /// Дата выдачи
         /// </summary>
         [XmlIgnore]
-        public DateTime EmploymentDate { get; set; }
+        public DateTime? IssueDate { get; set; }
 
-        [XmlAttribute("EmploymentDate")]
-        public string EmploymentDateText
+        [XmlAttribute("IssueDate")]
+        public string IssueDateText
         {
-            get => EmploymentDate.ToShortDateString();
-            set => EmploymentDate = DateTime.Parse(value);
+            get => IssueDate?.ToString(DateFormat, CultureInfo.InvariantCulture) ?? "-";
+            set => IssueDate = (value == "-") ? (DateTime?)null : DateTime.ParseExact(value, DateFormat, CultureInfo.InvariantCulture);
         }
 
         /// <summary>
-        /// Дата увольнения
+        /// Читатель
         /// </summary>
-        [XmlIgnore]
-        public DateTime? DismissalDate { get; set; }
-
-        [XmlAttribute("DismissalDate")]
-        public string DismissalDateText
-        {
-            get => DismissalDate?.ToShortDateString() ?? "-";
-            set => DismissalDate = (value == "-") ? (DateTime?)null : DateTime.Parse(value);
-        }
+        [XmlAttribute("ReaderName")]
+        public string ReaderName { get; set; }
 
         /// <summary>
-        /// Оклад
+        /// Стоимость
         /// </summary>
-        [XmlAttribute("Salary")]
-        public decimal Salary { get; set; }
+        [XmlAttribute("Price")]
+        public decimal Price { get; set; }
     }
 }

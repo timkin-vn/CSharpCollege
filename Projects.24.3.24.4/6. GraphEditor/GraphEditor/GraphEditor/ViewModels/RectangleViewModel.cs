@@ -33,19 +33,9 @@ namespace GraphEditor.ViewModels
 
         public Color BorderColor { get; set; } = Color.Blue;
 
-        public ShapeKind Kind { get; set; }
+        public ShapeType ShapeType { get; set; }
 
-        /// <summary>Вершины фигуры для рисования (null — эллипс, он рисуется по Rectangle).</summary>
-        public Point[] Polygon
-        {
-            get
-            {
-                var r = Rectangle;
-                return ShapeGeometry.GetPolygon(Kind, r.X, r.Y, r.Width, r.Height)?
-                    .Select(p => new Point(p.X, p.Y))
-                    .ToArray();
-            }
-        }
+        public int BorderWidth { get; set; } = RectangleModel.DefaultBorderWidth;
 
         public IEnumerable<MarkerViewModel> Markers => new[]
         {
@@ -174,7 +164,8 @@ namespace GraphEditor.ViewModels
                 EditMode = model.EditMode,
                 FillColor = model.FillColor,
                 BorderColor = model.BorderColor,
-                Kind = model.Kind,
+                ShapeType = model.ShapeType,
+                BorderWidth = model.BorderWidth,
                 Dx = model.Dx,
                 Dy = model.Dy,
             };
