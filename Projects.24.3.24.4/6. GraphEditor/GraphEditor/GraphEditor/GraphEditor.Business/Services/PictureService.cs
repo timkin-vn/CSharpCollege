@@ -95,6 +95,55 @@ namespace GraphEditor.Business.Services
                     selectedRect.Width = loc.X - selectedRect.Left;
                     break;
 
+                case EditMode.ResizeB:
+                    selectedRect.Height = loc.Y - selectedRect.Top;
+                    break;
+
+                case EditMode.ResizeT:
+                    {
+                        var bottom = selectedRect.Bottom;
+                        selectedRect.Top = loc.Y;
+                        selectedRect.Height = bottom - loc.Y;
+                    }
+                    break;
+
+                case EditMode.ResizeL:
+                    {
+                        var right = selectedRect.Right;
+                        selectedRect.Left = loc.X;
+                        selectedRect.Width = right - loc.X;
+                    }
+                    break;
+
+                case EditMode.ResizeTL:
+                    {
+                        var right = selectedRect.Right;
+                        var bottom = selectedRect.Bottom;
+                        selectedRect.Left = loc.X;
+                        selectedRect.Top = loc.Y;
+                        selectedRect.Width = right - loc.X;
+                        selectedRect.Height = bottom - loc.Y;
+                    }
+                    break;
+
+                case EditMode.ResizeTR:
+                    {
+                        var bottom = selectedRect.Bottom;
+                        selectedRect.Top = loc.Y;
+                        selectedRect.Width = loc.X - selectedRect.Left;
+                        selectedRect.Height = bottom - loc.Y;
+                    }
+                    break;
+
+                case EditMode.ResizeBL:
+                    {
+                        var right = selectedRect.Right;
+                        selectedRect.Left = loc.X;
+                        selectedRect.Width = right - loc.X;
+                        selectedRect.Height = loc.Y - selectedRect.Top;
+                    }
+                    break;
+
                 case EditMode.Moving:
                     selectedRect.Left = loc.X - selectedRect.Dx;
                     selectedRect.Top = loc.Y - selectedRect.Dy;
@@ -121,6 +170,14 @@ namespace GraphEditor.Business.Services
             }
         }
 
+        public void SetBorderColor(Color color)
+        {
+            if (PictureModel.SelectedRectangle != null)
+            {
+                PictureModel.SelectedRectangle.BorderColor = color;
+            }
+        }
+
         public void MoveForward()
         {
             if (PictureModel.SelectedRectangle == null)
@@ -137,6 +194,85 @@ namespace GraphEditor.Business.Services
             var rect = PictureModel.Rectangles[index];
             PictureModel.Rectangles[index] = PictureModel.Rectangles[index + 1];
             PictureModel.Rectangles[index + 1] = rect;
+        }
+
+        public void MoveBackward()
+        {
+            if (PictureModel.SelectedRectangle == null)
+            {
+                return;
+            }
+
+            var index = PictureModel.Rectangles.IndexOf(PictureModel.SelectedRectangle);
+            if (index <= 0)
+            {
+                return;
+            }
+
+            var rect = PictureModel.Rectangles[index];
+            PictureModel.Rectangles[index] = PictureModel.Rectangles[index - 1];
+            PictureModel.Rectangles[index - 1] = rect;
+        }
+
+        public void BringToFront()
+        {
+            if (PictureModel.SelectedRectangle == null)
+            {
+                return;
+            }
+
+            var rect = PictureModel.SelectedRectangle;
+            if (PictureModel.Rectangles.Remove(rect))
+            {
+                PictureModel.Rectangles.Add(rect);
+            }
+        }
+
+        public void SendToBack()
+        {
+            if (PictureModel.SelectedRectangle == null)
+            {
+                return;
+            }
+
+            var rect = PictureModel.SelectedRectangle;
+            if (PictureModel.Rectangles.Remove(rect))
+            {
+                PictureModel.Rectangles.Insert(0, rect);
+            }
+        }
+
+        public void DuplicateSelected()
+        {
+            var selected = PictureModel.SelectedRectangle;
+            if (selected == null)
+            {
+                return;
+            }
+
+            var copy = new RectangleModel
+            {
+                Left = selected.Left + 20,
+                Top = selected.Top + 20,
+                Width = selected.Width,
+                Height = selected.Height,
+                FillColor = selected.FillColor,
+                BorderColor = selected.BorderColor,
+            };
+
+            PictureModel.Rectangles.Add(copy);
+            PictureModel.SelectedRectangle = copy;
+        }
+
+        public void MoveSelectedBy(int dx, int dy)
+        {
+            if (PictureModel.SelectedRectangle == null)
+            {
+                return;
+            }
+
+            PictureModel.SelectedRectangle.Left += dx;
+            PictureModel.SelectedRectangle.Top += dy;
         }
 
         public void Save(string fileName)

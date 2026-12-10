@@ -26,13 +26,24 @@ namespace GraphEditor.ViewServices
 
         public bool CreateMode { get; set; }
 
+        public bool ShowGrid { get; set; }
+
         public bool CanDelete => !CreateMode && _businessService.PictureModel.SelectedRectangle != null;
+
+        public int RectanglesCount => _businessService.PictureModel.Rectangles.Count;
+
+        public RectangleViewModel SelectedRectangle => _viewModel?.SelectedRectangle;
 
         public string FileName { get; set; }
 
         public void Paint(Graphics g)
         {
             new Painter().Paint(g, _viewModel, true);
+        }
+
+        public void Paint(Graphics g, Rectangle bounds)
+        {
+            new Painter().Paint(g, _viewModel, true, ShowGrid, bounds);
         }
 
         public void MouseDown(Point loc)
@@ -110,6 +121,23 @@ namespace GraphEditor.ViewServices
             LoadViewModel();
         }
 
+        public void DuplicateSelected()
+        {
+            _businessService.DuplicateSelected();
+            LoadViewModel();
+        }
+
+        public void MoveSelectedBy(int dx, int dy)
+        {
+            _businessService.MoveSelectedBy(dx, dy);
+            LoadViewModel();
+        }
+
+        public void ToggleGrid()
+        {
+            ShowGrid = !ShowGrid;
+        }
+
         public Color GetCurrentFillColor()
         {
             return _viewModel?.SelectedRectangle?.FillColor ?? PictureService.DefaultFillColor;
@@ -126,9 +154,43 @@ namespace GraphEditor.ViewServices
             LoadViewModel();
         }
 
+        public Color GetCurrentBorderColor()
+        {
+            return _viewModel?.SelectedRectangle?.BorderColor ?? PictureService.DefaultBorderColor;
+        }
+
+        public void SetBorderColor(Color color)
+        {
+            if (_viewModel?.SelectedRectangle == null)
+            {
+                return;
+            }
+
+            _businessService.SetBorderColor(color);
+            LoadViewModel();
+        }
+
         public void MoveForward()
         {
             _businessService.MoveForward();
+            LoadViewModel();
+        }
+
+        public void MoveBackward()
+        {
+            _businessService.MoveBackward();
+            LoadViewModel();
+        }
+
+        public void BringToFront()
+        {
+            _businessService.BringToFront();
+            LoadViewModel();
+        }
+
+        public void SendToBack()
+        {
+            _businessService.SendToBack();
             LoadViewModel();
         }
 

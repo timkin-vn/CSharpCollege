@@ -42,5 +42,26 @@ namespace GraphEditor.ViewServices
                 }
             }
         }
+
+        public void Paint(Graphics g, PictureViewModel viewModel, bool isInteractive, bool showGrid, Rectangle bounds)
+        {
+            if (isInteractive && showGrid)
+            {
+                using (var gridPen = new Pen(Color.FromArgb(220, 220, 220), 1))
+                {
+                    const int step = 20;
+                    for (int x = 0; x < bounds.Width; x += step)
+                    {
+                        g.DrawLine(gridPen, x, 0, x, bounds.Height);
+                    }
+                    for (int y = 0; y < bounds.Height; y += step)
+                    {
+                        g.DrawLine(gridPen, 0, y, bounds.Width, y);
+                    }
+                }
+            }
+
+            Paint(g, viewModel, isInteractive);
+        }
     }
 }
