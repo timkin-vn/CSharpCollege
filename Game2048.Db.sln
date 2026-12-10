@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Game2048.Wpf", "Game2048.Wpf\Game2048.Wpf.csproj", "{1CD3636A-49F7-4BFF-9C48-61773E4A3F3B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Game2048.Db.Console", "Game2048.Db.Console\Game2048.Db.Console.csproj", "{0CE08E1E-968A-46F4-93D1-DDC496202168}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Game2048.Db", "Game2048.Db\Game2048.Db.csproj", "{E931297B-04AD-487E-9E63-E7879C4A02D0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Game2048.Core", "..\Shared\Game2048.Core\Game2048.Core.csproj", "{D212560C-67D5-4C8C-9444-2E658F9A3289}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1CD3636A-49F7-4BFF-9C48-61773E4A3F3B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1CD3636A-49F7-4BFF-9C48-61773E4A3F3B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1CD3636A-49F7-4BFF-9C48-61773E4A3F3B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1CD3636A-49F7-4BFF-9C48-61773E4A3F3B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0CE08E1E-968A-46F4-93D1-DDC496202168}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0CE08E1E-968A-46F4-93D1-DDC496202168}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0CE08E1E-968A-46F4-93D1-DDC496202168}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0CE08E1E-968A-46F4-93D1-DDC496202168}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E931297B-04AD-487E-9E63-E7879C4A02D0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E931297B-04AD-487E-9E63-E7879C4A02D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E931297B-04AD-487E-9E63-E7879C4A02D0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E931297B-04AD-487E-9E63-E7879C4A02D0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D212560C-67D5-4C8C-9444-2E658F9A3289}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D212560C-67D5-4C8C-9444-2E658F9A3289}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D212560C-67D5-4C8C-9444-2E658F9A3289}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D212560C-67D5-4C8C-9444-2E658F9A3289}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
