@@ -35,9 +35,61 @@ namespace FifteenGame.Wpf
             ViewModel.MakeMove(direction, OnGameFinished);
         }
 
+        private void NewGameButton_Click(object sender, RoutedEventArgs e)
+        {
+            ViewModel.Initialize();
+        }
+
+        private void UndoButton_Click(object sender, RoutedEventArgs e)
+        {
+            ViewModel.Undo();
+        }
+
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Z && (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control)
+            {
+                ViewModel.Undo();
+                e.Handled = true;
+                return;
+            }
+
+            if (e.Key == Key.R)
+            {
+                ViewModel.Initialize();
+                e.Handled = true;
+                return;
+            }
+
+            switch (e.Key)
+            {
+                case Key.Left:
+                case Key.A:
+                    ViewModel.MakeMove(MoveDirection.Left, OnGameFinished);
+                    e.Handled = true;
+                    break;
+                case Key.Right:
+                case Key.D:
+                    ViewModel.MakeMove(MoveDirection.Right, OnGameFinished);
+                    e.Handled = true;
+                    break;
+                case Key.Up:
+                case Key.W:
+                    ViewModel.MakeMove(MoveDirection.Up, OnGameFinished);
+                    e.Handled = true;
+                    break;
+                case Key.Down:
+                case Key.S:
+                    ViewModel.MakeMove(MoveDirection.Down, OnGameFinished);
+                    e.Handled = true;
+                    break;
+            }
+        }
+
         private void OnGameFinished()
         {
-            if (MessageBox.Show("Ира окончена. Повторить?", "Поздравляем!", MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
+            var message = $"Игра окончена за {ViewModel.MoveCount} ходов ({ViewModel.ElapsedTimeText}). Повторить?";
+            if (MessageBox.Show(message, "Поздравляем!", MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
             {
                 ViewModel.Initialize();
             }

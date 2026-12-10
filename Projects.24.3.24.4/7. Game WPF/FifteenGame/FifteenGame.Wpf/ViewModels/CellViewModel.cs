@@ -1,9 +1,5 @@
 ﻿using FifteenGame.Business.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Windows.Media;
 
 namespace FifteenGame.Wpf.ViewModels
 {
@@ -18,5 +14,15 @@ namespace FifteenGame.Wpf.ViewModels
         public int Column { get; set; }
 
         public MoveDirection Direction { get; set; }
+
+        public bool IsInCorrectPosition => Value == Row * GameModel.ColumnCount + Column + 1;
+
+        public Brush Background { get; set; }
+
+        public Brush BorderBrush { get; set; }
+
+        public Brush Foreground { get; set; }
+
+        public double CornerRadius { get; set; }
     }
 }
