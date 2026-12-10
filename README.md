@@ -1,14 +1,6 @@
-# Lab04 — Calculator WPF
+# Lab05 — CardFile
 
-**Change:** √ operation + side **history panel** with clear-history.
+**Change:** теги + фильтр; **удаление** выбранной карточки; экспорт **CSV** и **JSON**.
 
 ## Visual Studio
-Откройте `CalculatorWpf.sln`. Запускаемый проект: **Calculator.Wpf** (не Core/Business/Db).  
-ПКМ по **Calculator.Wpf** → **Назначить запускаемым проектом** → **F5**.  
-Нужен .NET 8 (+ Desktop для WinForms/WPF): https://dotnet.microsoft.com/download/dotnet/8.0
-
-## Run (Windows + WPF)
-```bash
-dotnet build
-dotnet run --project Calculator.Wpf
-```
+Откройте `CardFile.sln`. Запускаемый проект: **CardFile.Wpf**.
