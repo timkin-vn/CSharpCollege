@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Windows.Forms;
@@ -16,16 +16,18 @@ namespace EllipseEditor
         private Mode _mode = Mode.None;
         private Point _startPoint;
         private Point _shapeOrigin;
+        private Point _lastMousePosition;
         private EllipseModel _draft;
 
         public EllipseEditorForm()
         {
             InitializeComponent();
+            UpdateStatusBar();
         }
 
         private void canvasPanel_Paint(object sender, PaintEventArgs e)
         {
-            _painter.Paint(e.Graphics, _viewService.Picture, _viewService.Selected);
+            _painter.Paint(e.Graphics, _viewService.Picture, _viewService.Selected, _viewService.ShowGrid, canvasPanel.Width, canvasPanel.Height);
         }
 
         private void canvasPanel_MouseDown(object sender, MouseEventArgs e)
@@ -49,17 +51,23 @@ namespace EllipseEditor
             }
             else
             {
-
                 _mode = Mode.Draw;
                 _draft = _viewService.AddEllipse(e.X, e.Y, 0, 0);
             }
 
+            UpdateStatusBar();
             canvasPanel.Invalidate();
         }
 
         private void canvasPanel_MouseMove(object sender, MouseEventArgs e)
         {
-            if (_mode == Mode.None) return;
+            _lastMousePosition = e.Location;
+
+            if (_mode == Mode.None)
+            {
+                UpdateStatusBar();
+                return;
+            }
 
             int dx = e.X - _startPoint.X;
             int dy = e.Y - _startPoint.Y;
@@ -69,10 +77,21 @@ namespace EllipseEditor
                 case Mode.Draw:
                     if (_draft != null)
                     {
-                        _draft.X = Math.Min(_startPoint.X, e.X);
-                        _draft.Y = Math.Min(_startPoint.Y, e.Y);
-                        _draft.Width = Math.Abs(dx);
-                        _draft.Height = Math.Abs(dy);
+                        if ((ModifierKeys & Keys.Shift) == Keys.Shift)
+                        {
+                            int size = Math.Max(Math.Abs(dx), Math.Abs(dy));
+                            _draft.X = dx >= 0 ? _startPoint.X : _startPoint.X - size;
+                            _draft.Y = dy >= 0 ? _startPoint.Y : _startPoint.Y - size;
+                            _draft.Width = size;
+                            _draft.Height = size;
+                        }
+                        else
+                        {
+                            _draft.X = Math.Min(_startPoint.X, e.X);
+                            _draft.Y = Math.Min(_startPoint.Y, e.Y);
+                            _draft.Width = Math.Abs(dx);
+                            _draft.Height = Math.Abs(dy);
+                        }
                     }
                     break;
 
@@ -91,12 +110,12 @@ namespace EllipseEditor
                     break;
             }
 
+            UpdateStatusBar();
             canvasPanel.Invalidate();
         }
 
         private void canvasPanel_MouseUp(object sender, MouseEventArgs e)
         {
-
             if (_mode == Mode.Draw && _draft != null &&
                 (_draft.Width < 5 || _draft.Height < 5))
             {
@@ -105,12 +124,73 @@ namespace EllipseEditor
 
             _mode = Mode.None;
             _draft = null;
+            UpdateStatusBar();
             canvasPanel.Invalidate();
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.Delete)
+            {
+                _viewService.RemoveSelected();
+                UpdateStatusBar();
+                canvasPanel.Invalidate();
+                return true;
+            }
+
+            if (keyData == (Keys.Control | Keys.D))
+            {
+                _viewService.DuplicateSelected();
+                UpdateStatusBar();
+                canvasPanel.Invalidate();
+                return true;
+            }
+
+            Keys keyCode = keyData & Keys.KeyCode;
+            int step = (keyData & Keys.Shift) == Keys.Shift ? 10 : 1;
+            switch (keyCode)
+            {
+                case Keys.Left:
+                    _viewService.MoveSelectedBy(-step, 0);
+                    UpdateStatusBar();
+                    canvasPanel.Invalidate();
+                    return true;
+                case Keys.Right:
+                    _viewService.MoveSelectedBy(step, 0);
+                    UpdateStatusBar();
+                    canvasPanel.Invalidate();
+                    return true;
+                case Keys.Up:
+                    _viewService.MoveSelectedBy(0, -step);
+                    UpdateStatusBar();
+                    canvasPanel.Invalidate();
+                    return true;
+                case Keys.Down:
+                    _viewService.MoveSelectedBy(0, step);
+                    UpdateStatusBar();
+                    canvasPanel.Invalidate();
+                    return true;
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        private void UpdateStatusBar()
+        {
+            var sel = _viewService.Selected;
+            string selInfo = sel == null
+                ? "Выделение: нет"
+                : string.Format("Выделение: ({0}, {1}) {2}x{3}", sel.X, sel.Y, sel.Width, sel.Height);
+
+            statusLabel.Text = string.Format(
+                "Курсор: ({0}, {1})  |  Фигур: {2}  |  {3}  |  Ctrl+D — дублировать, Delete — удалить, Стрелки — сдвиг",
+                _lastMousePosition.X, _lastMousePosition.Y, _viewService.Picture.Shapes.Count, selInfo);
         }
 
         private void newButton_Click(object sender, EventArgs e)
         {
             _viewService.NewPicture();
+            UpdateStatusBar();
             canvasPanel.Invalidate();
         }
 
@@ -132,6 +212,39 @@ namespace EllipseEditor
         private void deleteButton_Click(object sender, EventArgs e)
         {
             _viewService.RemoveSelected();
+            UpdateStatusBar();
+            canvasPanel.Invalidate();
+        }
+
+        private void duplicateButton_Click(object sender, EventArgs e)
+        {
+            _viewService.DuplicateSelected();
+            UpdateStatusBar();
+            canvasPanel.Invalidate();
+        }
+
+        private void moveUpButton_Click(object sender, EventArgs e)
+        {
+            _viewService.MoveSelectedUp();
+            canvasPanel.Invalidate();
+        }
+
+        private void moveDownButton_Click(object sender, EventArgs e)
+        {
+            _viewService.MoveSelectedDown();
+            canvasPanel.Invalidate();
+        }
+
+        private void randomButton_Click(object sender, EventArgs e)
+        {
+            _viewService.AddRandomEllipse(canvasPanel.Width, canvasPanel.Height);
+            UpdateStatusBar();
+            canvasPanel.Invalidate();
+        }
+
+        private void gridCheckBox_CheckedChanged(object sender, EventArgs e)
+        {
+            _viewService.ShowGrid = gridCheckBox.Checked;
             canvasPanel.Invalidate();
         }
 
@@ -156,6 +269,7 @@ namespace EllipseEditor
                 if (dlg.ShowDialog(this) == DialogResult.OK)
                 {
                     _viewService.Load(dlg.FileName);
+                    UpdateStatusBar();
                     canvasPanel.Invalidate();
                 }
             }

@@ -1,3 +1,4 @@
+﻿using System;
 using System.Drawing;
 using System.Linq;
 using EllipseEditor.Business.Models;
@@ -7,6 +8,7 @@ namespace EllipseEditor.Business.Services
 
     public class PictureService
     {
+        private static readonly Random _random = new Random();
         private int _nextId = 1;
 
         public EllipseModel AddEllipse(PictureModel picture, int x, int y, int width, int height)
@@ -22,6 +24,61 @@ namespace EllipseEditor.Business.Services
             };
             picture.Shapes.Add(ellipse);
             return ellipse;
+        }
+
+        public EllipseModel AddRandomEllipse(PictureModel picture, int canvasWidth, int canvasHeight)
+        {
+            int maxW = Math.Max(60, canvasWidth - 40);
+            int maxH = Math.Max(60, canvasHeight - 40);
+            int w = _random.Next(40, Math.Min(180, maxW));
+            int h = _random.Next(40, Math.Min(180, maxH));
+            int x = _random.Next(20, Math.Max(21, canvasWidth - w - 20));
+            int y = _random.Next(20, Math.Max(21, canvasHeight - h - 20));
+
+            var ellipse = new EllipseModel
+            {
+                Id = _nextId++,
+                X = x,
+                Y = y,
+                Width = w,
+                Height = h,
+                FillColor = Color.FromArgb(_random.Next(50, 240), _random.Next(50, 240), _random.Next(50, 240))
+            };
+            picture.Shapes.Add(ellipse);
+            return ellipse;
+        }
+
+        public ShapeModel Duplicate(PictureModel picture, ShapeModel shape)
+        {
+            if (shape == null) return null;
+            var copy = shape.Clone();
+            copy.Id = _nextId++;
+            copy.X += 20;
+            copy.Y += 20;
+            picture.Shapes.Add(copy);
+            return copy;
+        }
+
+        public void MoveUp(PictureModel picture, ShapeModel shape)
+        {
+            if (shape == null) return;
+            int index = picture.Shapes.IndexOf(shape);
+            if (index < 0 || index >= picture.Shapes.Count - 1) return;
+
+            var tmp = picture.Shapes[index];
+            picture.Shapes[index] = picture.Shapes[index + 1];
+            picture.Shapes[index + 1] = tmp;
+        }
+
+        public void MoveDown(PictureModel picture, ShapeModel shape)
+        {
+            if (shape == null) return;
+            int index = picture.Shapes.IndexOf(shape);
+            if (index <= 0) return;
+
+            var tmp = picture.Shapes[index];
+            picture.Shapes[index] = picture.Shapes[index - 1];
+            picture.Shapes[index - 1] = tmp;
         }
 
         public ShapeModel HitTest(PictureModel picture, int x, int y)
