@@ -1,12 +1,23 @@
-@model Game2048.Web.Models.GameViewModel
+﻿@model Game2048.Web.Models.GameViewModel
 @{
     ViewBag.Title = "Игра";
 }
 
 <h1>2048</h1>
-<p>Счёт: <b>@Model.Score</b> &nbsp; Ходы: <b>@Model.MoveCount</b></p>
+<p>Счёт: <b>@Model.Score</b> &nbsp; Ходы: <b>@Model.MoveCount</b> &nbsp; Макс: <b>@Model.MaxTile</b></p>
 
-<table class="board">
+<div class="toolbar">
+    <button type="button" id="hintBtn" class="hint-btn">ИИ-подсказка</button>
+    <button type="button" id="botBtn">Авто-игра (Бот): ВЫКЛ</button>
+    <button type="button" id="soundBtn">Звук: ВКЛ</button>
+    <a class="btn" href="@Url.Action("New", "Game")" onclick="sessionStorage.removeItem('g2048_bot')">Новая игра</a>
+    @if (Model.CanContinue)
+    {
+        <a class="btn" href="@Url.Action("Continue", "Game")">Продолжить</a>
+    }
+</div>
+
+<table class="board" id="boardTable">
     @for (int r = 0; r < Model.Size; r++)
     {
         <tr>
@@ -26,31 +37,207 @@
     @using (Html.BeginForm("MakeMove", "Game", FormMethod.Post, new { id = "moveForm" }))
     {
         <input type="hidden" name="directionText" id="directionText" />
-        <button type="button" onclick="move('Up')">↑</button><br />
+        <button type="button" onclick="move('Up')">↑</button>
         <button type="button" onclick="move('Left')">←</button>
         <button type="button" onclick="move('Down')">↓</button>
         <button type="button" onclick="move('Right')">→</button>
     }
-    <a class="btn" href="@Url.Action("New", "Game")">Новая игра</a>
+    <span style="font-size:12px;">Стрелки, WASD или свайп мышкой по полю</span>
 </div>
 
 <div class="status">@Model.Status</div>
+<div class="hint-box" id="hintBox"></div>
+
+<div class="leaderboard">
+    <h4>Топ-5 рекордов (в браузере)</h4>
+    <ol id="leaderboardList"></ol>
+</div>
 
 <script>
+    var suggestedMove = '@(Model.SuggestedMove ?? "")';
+    var isGameOver = @(Model.IsGameOver ? "true" : "false");
+    var isWon = @(Model.IsWon ? "true" : "false");
+    var canContinue = @(Model.CanContinue ? "true" : "false");
+    var currentScore = @Model.Score;
+    var currentMaxTile = @Model.MaxTile;
+
+    var dirNames = { Left: '← Влево', Right: '→ Вправо', Up: '↑ Вверх', Down: '↓ Вниз' };
+
+    // --- Звук (Web Audio API) ---
+    var soundEnabled = localStorage.getItem('g2048_sound') !== 'off';
+    var soundBtn = document.getElementById('soundBtn');
+    function updateSoundBtn() { soundBtn.textContent = soundEnabled ? 'Звук: ВКЛ' : 'Звук: ВЫКЛ'; }
+    updateSoundBtn();
+    soundBtn.addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        localStorage.setItem('g2048_sound', soundEnabled ? 'on' : 'off');
+        updateSoundBtn();
+    });
+
+    function playTone(freq, dur) {
+        if (!soundEnabled) return;
+        try {
+            var ctx = new (window.AudioContext || window.webkitAudioContext)();
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.07, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + dur);
+        } catch (e) { }
+    }
+
     function move(dir) {
+        playTone(260 + Math.min(currentMaxTile, 2048) * 0.25, 0.08);
         document.getElementById('directionText').value = dir;
         document.getElementById('moveForm').submit();
     }
+
+    // --- ИИ-подсказка ---
+    document.getElementById('hintBtn').addEventListener('click', function () {
+        var box = document.getElementById('hintBox');
+        if (suggestedMove) {
+            box.textContent = 'ИИ советует ход: ' + (dirNames[suggestedMove] || suggestedMove);
+            playTone(620, 0.1);
+        } else {
+            box.textContent = 'Доступных ходов нет';
+        }
+    });
+
+    // --- Авто-игра (Бот) ---
+    var botBtn = document.getElementById('botBtn');
+    var botActive = sessionStorage.getItem('g2048_bot') === 'on';
+    if (isGameOver || canContinue) {
+        botActive = false;
+        sessionStorage.removeItem('g2048_bot');
+    }
+
+    function updateBotBtn() {
+        botBtn.textContent = botActive ? 'Авто-игра (Бот): ВКЛ' : 'Авто-игра (Бот): ВЫКЛ';
+        botBtn.className = botActive ? 'bot-active' : '';
+    }
+    updateBotBtn();
+
+    botBtn.addEventListener('click', function () {
+        botActive = !botActive;
+        if (botActive) {
+            sessionStorage.setItem('g2048_bot', 'on');
+            if (suggestedMove) move(suggestedMove);
+        } else {
+            sessionStorage.removeItem('g2048_bot');
+        }
+        updateBotBtn();
+    });
+
+    if (botActive && suggestedMove) {
+        setTimeout(function () {
+            if (sessionStorage.getItem('g2048_bot') === 'on') {
+                move(suggestedMove);
+            }
+        }, 260);
+    }
+
+    // --- Свайп мышкой / тачскрином ---
+    var board = document.getElementById('boardTable');
+    var startX = 0, startY = 0, dragging = false;
+
+    board.addEventListener('mousedown', function (e) {
+        startX = e.clientX; startY = e.clientY; dragging = true;
+    });
+    document.addEventListener('mouseup', function (e) {
+        if (!dragging) return;
+        dragging = false;
+        var dx = e.clientX - startX;
+        var dy = e.clientY - startY;
+        if (Math.abs(dx) < 30 && Math.abs(dy) < 30) return;
+        if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? 'Right' : 'Left');
+        else move(dy > 0 ? 'Down' : 'Up');
+    });
+
+    board.addEventListener('touchstart', function (e) {
+        startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+    }, { passive: true });
+    board.addEventListener('touchend', function (e) {
+        var dx = e.changedTouches[0].clientX - startX;
+        var dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) < 30 && Math.abs(dy) < 30) return;
+        if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? 'Right' : 'Left');
+        else move(dy > 0 ? 'Down' : 'Up');
+    }, { passive: true });
+
+    // --- Клавиатура ---
     document.addEventListener('keydown', function (e) {
         switch (e.key) {
-            case 'ArrowLeft': move('Left'); break;
-            case 'ArrowRight': move('Right'); break;
-            case 'ArrowUp': move('Up'); break;
-            case 'ArrowDown': move('Down'); break;
+            case 'ArrowLeft': case 'a': case 'A': move('Left'); break;
+            case 'ArrowRight': case 'd': case 'D': move('Right'); break;
+            case 'ArrowUp': case 'w': case 'W': move('Up'); break;
+            case 'ArrowDown': case 's': case 'S': move('Down'); break;
             default: return;
         }
         e.preventDefault();
     });
+
+    // --- Таблица рекордов ---
+    function renderLeaderboard() {
+        var lb = JSON.parse(localStorage.getItem('g2048_lb') || '[]');
+        var ol = document.getElementById('leaderboardList');
+        ol.innerHTML = '';
+        if (lb.length === 0) {
+            ol.innerHTML = '<li>Пока нет завершённых партий</li>';
+            return;
+        }
+        for (var i = 0; i < lb.length; i++) {
+            var li = document.createElement('li');
+            li.textContent = lb[i].score + ' очков (макс. плитка ' + lb[i].maxTile + ')';
+            ol.appendChild(li);
+        }
+    }
+
+    if (isGameOver && currentScore > 0) {
+        var lb = JSON.parse(localStorage.getItem('g2048_lb') || '[]');
+        lb.push({ score: currentScore, maxTile: currentMaxTile });
+        lb.sort(function (a, b) { return b.score - a.score; });
+        lb = lb.slice(0, 5);
+        localStorage.setItem('g2048_lb', JSON.stringify(lb));
+    }
+    renderLeaderboard();
+
+    // --- Конфетти при победе ---
+    if (isWon && canContinue) {
+        var canvas = document.getElementById('confettiCanvas');
+        var ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        var pieces = [];
+        var colors = ['#ff5252', '#ffca28', '#00e676', '#40c4ff', '#e040fb'];
+        for (var i = 0; i < 120; i++) {
+            pieces.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * -canvas.height,
+                w: 8 + Math.random() * 6,
+                h: 6 + Math.random() * 6,
+                vy: 3 + Math.random() * 4,
+                vx: (Math.random() - 0.5) * 3,
+                color: colors[i % colors.length]
+            });
+        }
+        var frames = 0;
+        (function step() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (var i = 0; i < pieces.length; i++) {
+                var p = pieces[i];
+                p.x += p.vx; p.y += p.vy;
+                ctx.fillStyle = p.color;
+                ctx.fillRect(p.x, p.y, p.w, p.h);
+            }
+            if (++frames < 180) requestAnimationFrame(step);
+            else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        })();
+    }
 </script>
 
 @functions {

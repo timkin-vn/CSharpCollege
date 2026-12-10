@@ -1,0 +1,6 @@
+C:\Users\maxim\Downloads\8. Game Web_v2\8. Game Web\Game2048\Game2048.Business\bin\Debug\Game2048.Business.dll
+C:\Users\maxim\Downloads\8. Game Web_v2\8. Game Web\Game2048\Game2048.Business\bin\Debug\Game2048.Business.pdb
+C:\Users\maxim\Downloads\8. Game Web_v2\8. Game Web\Game2048\Game2048.Business\obj\Debug\Game2048.Business.csproj.AssemblyReference.cache
+C:\Users\maxim\Downloads\8. Game Web_v2\8. Game Web\Game2048\Game2048.Business\obj\Debug\Game2048.Business.csproj.CoreCompileInputs.cache
+C:\Users\maxim\Downloads\8. Game Web_v2\8. Game Web\Game2048\Game2048.Business\obj\Debug\Game2048.Business.dll
+C:\Users\maxim\Downloads\8. Game Web_v2\8. Game Web\Game2048\Game2048.Business\obj\Debug\Game2048.Business.pdb
