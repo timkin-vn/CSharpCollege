@@ -16,13 +16,15 @@ namespace GraphEditor.Business.Services
 
         public static Color DefaultBorderColor { get; set; } = Color.Blue;
 
+        public static ShapeType DefaultShapeType { get; set; } = ShapeType.Rectangle;
+
         public PictureService()
         {
             PictureModel.Rectangles.Add(new RectangleModel { Left = 150, Top = 50, Width = 200, Height = 100, FillColor = Color.LightSkyBlue, });
-            var newRectangle = new RectangleModel { Left = 200, Top = 100, Width = 200, Height = 150, };
+            var newRectangle = new RectangleModel { Left = 200, Top = 100, Width = 200, Height = 150, ShapeType = ShapeType.Ellipse, };
             PictureModel.Rectangles.Add(newRectangle);
             PictureModel.SelectedRectangle = newRectangle;
-            PictureModel.Rectangles.Add(new RectangleModel { Left = 250, Top = 150, Width = 200, Height = 200, FillColor = Color.DarkMagenta, });
+            PictureModel.Rectangles.Add(new RectangleModel { Left = 250, Top = 150, Width = 200, Height = 200, FillColor = Color.DarkMagenta, ShapeType = ShapeType.Star, });
         }
 
         public void CreateRectangleAndSetCreateMode(PointModel loc)
@@ -35,6 +37,7 @@ namespace GraphEditor.Business.Services
                 Height = 0,
                 FillColor = DefaultFillColor,
                 BorderColor = DefaultBorderColor,
+                ShapeType = DefaultShapeType,
             };
 
             PictureModel.Rectangles.Add(newRectangle);
@@ -87,18 +90,80 @@ namespace GraphEditor.Business.Services
             {
                 case EditMode.Creating:
                 case EditMode.ResizeBR:
-                    selectedRect.Width = loc.X - selectedRect.Left;
-                    selectedRect.Height = loc.Y - selectedRect.Top;
+                    MoveRightSide(selectedRect, loc.X);
+                    MoveBottomSide(selectedRect, loc.Y);
                     break;
 
                 case EditMode.ResizeR:
-                    selectedRect.Width = loc.X - selectedRect.Left;
+                    MoveRightSide(selectedRect, loc.X);
+                    break;
+
+                case EditMode.ResizeL:
+                    MoveLeftSide(selectedRect, loc.X);
+                    break;
+
+                case EditMode.ResizeT:
+                    MoveTopSide(selectedRect, loc.Y);
+                    break;
+
+                case EditMode.ResizeB:
+                    MoveBottomSide(selectedRect, loc.Y);
+                    break;
+
+                case EditMode.ResizeTL:
+                    MoveLeftSide(selectedRect, loc.X);
+                    MoveTopSide(selectedRect, loc.Y);
+                    break;
+
+                case EditMode.ResizeTR:
+                    MoveRightSide(selectedRect, loc.X);
+                    MoveTopSide(selectedRect, loc.Y);
+                    break;
+
+                case EditMode.ResizeBL:
+                    MoveLeftSide(selectedRect, loc.X);
+                    MoveBottomSide(selectedRect, loc.Y);
                     break;
 
                 case EditMode.Moving:
                     selectedRect.Left = loc.X - selectedRect.Dx;
                     selectedRect.Top = loc.Y - selectedRect.Dy;
                     break;
+            }
+        }
+
+        // При перетаскивании стороны противоположная сторона остаётся на месте.
+        // Ширина и высота могут стать отрицательными (фигуру "вывернули"), в ResetMode это исправляет Normalize.
+        private static void MoveLeftSide(RectangleModel rect, int x)
+        {
+            var right = rect.Right;
+            rect.Left = x;
+            rect.Width = right - x;
+        }
+
+        private static void MoveRightSide(RectangleModel rect, int x)
+        {
+            rect.Width = x - rect.Left;
+        }
+
+        private static void MoveTopSide(RectangleModel rect, int y)
+        {
+            var bottom = rect.Bottom;
+            rect.Top = y;
+            rect.Height = bottom - y;
+        }
+
+        private static void MoveBottomSide(RectangleModel rect, int y)
+        {
+            rect.Height = y - rect.Top;
+        }
+
+        public void SetShapeType(ShapeType shapeType)
+        {
+            DefaultShapeType = shapeType;
+            if (PictureModel.SelectedRectangle != null)
+            {
+                PictureModel.SelectedRectangle.ShapeType = shapeType;
             }
         }
 

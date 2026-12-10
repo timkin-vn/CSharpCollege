@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="TicTacToe.Business/TicTacToe.Business.csproj" />
+  <Project Path="TicTacToe.UnitTests/TicTacToe.UnitTests.csproj" />
+  <Project Path="TicTacToe.Wpf/TicTacToe.Wpf.csproj" />
+</Solution>

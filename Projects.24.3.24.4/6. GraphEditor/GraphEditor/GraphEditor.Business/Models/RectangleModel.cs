@@ -27,6 +27,8 @@ namespace GraphEditor.Business.Models
 
         public EditMode EditMode { get; set; }
 
+        public ShapeType ShapeType { get; set; } = ShapeType.Rectangle;
+
         public Color FillColor { get; set; } = Color.Yellow;
 
         public Color BorderColor { get; set; } = Color.Blue;

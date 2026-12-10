@@ -1,4 +1,5 @@
-﻿using GraphEditor.ViewModels;
+﻿using GraphEditor.Business.Models;
+using GraphEditor.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -23,8 +24,33 @@ namespace GraphEditor.ViewServices
                 pen = new Pen(rectangle.BorderColor, 3);
                 var brush = new SolidBrush(rectangle.FillColor);
 
-                g.FillRectangle(brush, rectangle.Rectangle);
-                g.DrawRectangle(pen, rectangle.Rectangle);
+                switch (rectangle.ShapeType)
+                {
+                    case ShapeType.Rectangle:
+                        g.FillRectangle(brush, rectangle.Rectangle);
+                        g.DrawRectangle(pen, rectangle.Rectangle);
+                        break;
+
+                    case ShapeType.Ellipse:
+                        g.FillEllipse(brush, rectangle.Rectangle);
+                        g.DrawEllipse(pen, rectangle.Rectangle);
+                        break;
+
+                    default:
+                        var points = ShapeGeometry.GetPolygon(rectangle.ShapeType, rectangle.Rectangle);
+                        g.FillPolygon(brush, points);
+                        g.DrawPolygon(pen, points);
+                        break;
+                }
+            }
+
+            if (isInteractive && viewModel.SelectedRectangle != null)
+            {
+                // Рамка выделения показывает прямоугольник, в который вписана фигура
+                using (var framePen = new Pen(Color.Gray) { DashStyle = System.Drawing.Drawing2D.DashStyle.Dash })
+                {
+                    g.DrawRectangle(framePen, viewModel.SelectedRectangle.Rectangle);
+                }
             }
 
             if (isInteractive)

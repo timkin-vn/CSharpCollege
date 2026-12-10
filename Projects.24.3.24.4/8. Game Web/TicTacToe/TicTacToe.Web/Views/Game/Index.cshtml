@@ -1,0 +1,46 @@
+@model GameViewModel
+@{
+    ViewData["Title"] = "Игра";
+}
+
+<h1>Крестики-нолики</h1>
+
+<div class="game">
+    <div class="board">
+        @foreach (var cell in Model.Cells)
+        {
+            <form method="post" asp-action="Move">
+                <input type="hidden" name="row" value="@cell.Row" />
+                <input type="hidden" name="column" value="@cell.Column" />
+                <button type="submit" class="cell @cell.CssClass" disabled="@(!cell.CanMove)"
+                        aria-label="Клетка @(cell.Row + 1), @(cell.Column + 1)">@cell.Text</button>
+            </form>
+        }
+    </div>
+
+    <aside class="panel">
+        <p class="status @(Model.IsOver ? "over" : "")">@Model.Status</p>
+
+        <form method="post" asp-action="New" class="new-game">
+            <label for="mode">Режим</label>
+            <select id="mode" name="mode">
+                @foreach (var mode in GameViewModel.Modes)
+                {
+                    <option value="@mode.Mode" selected="@(mode.Mode == Model.Mode)">@mode.Name</option>
+                }
+            </select>
+            <button type="submit">Новая игра</button>
+        </form>
+
+        <h2>Счёт</h2>
+        <table class="score">
+            <tr><td>Крестики (X)</td><td>@Model.XWins</td></tr>
+            <tr><td>@Model.OPlayerName</td><td>@Model.OWins</td></tr>
+            <tr><td>Ничьи</td><td>@Model.Draws</td></tr>
+        </table>
+
+        <form method="post" asp-action="ResetScore">
+            <button type="submit" class="secondary">Сбросить счёт</button>
+        </form>
+    </aside>
+</div>

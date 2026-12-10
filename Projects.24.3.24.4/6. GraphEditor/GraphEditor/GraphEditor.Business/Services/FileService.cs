@@ -72,6 +72,7 @@ namespace GraphEditor.Business.Services
                         Top = r.Top,
                         Width = r.Width,
                         Height = r.Height,
+                        ShapeType = r.ShapeType,
                         BorderColor = new XmlColor
                         {
                             Red = r.BorderColor.R,
@@ -100,6 +101,7 @@ namespace GraphEditor.Business.Services
                         Top = r.Top,
                         Width = r.Width,
                         Height = r.Height,
+                        ShapeType = r.ShapeType,
                         BorderColor = Color.FromArgb(r.BorderColor.Red, r.BorderColor.Green, r.BorderColor.Blue),
                         FillColor = Color.FromArgb(r.FillColor.Red, r.FillColor.Green, r.FillColor.Blue),
                     })

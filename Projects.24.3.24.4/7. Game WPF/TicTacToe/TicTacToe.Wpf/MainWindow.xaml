@@ -1,0 +1,96 @@
+<Window x:Class="TicTacToe.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:viewmodels="clr-namespace:TicTacToe.Wpf.ViewModels"
+        Title="Крестики-нолики" Height="480" Width="720" MinHeight="420" MinWidth="620"
+        WindowStartupLocation="CenterScreen" Background="#EAF2F8">
+    <Window.DataContext>
+        <viewmodels:MainWindowViewModel />
+    </Window.DataContext>
+
+    <Window.Resources>
+        <Style x:Key="CellButton" TargetType="Button">
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="FontSize" Value="56" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="CellBorder" CornerRadius="8" BorderBrush="#5D6D7E" BorderThickness="2" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="CellBorder" Property="BorderBrush" Value="#1F618D" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Cursor" Value="Arrow" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="230" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Поле 3 x 3 остаётся квадратным при любом размере окна -->
+        <Viewbox Grid.Column="0" Stretch="Uniform">
+            <ItemsControl ItemsSource="{Binding Cells}" Width="330" Height="330">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="3" Columns="3" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Style="{StaticResource CellButton}"
+                                Content="{Binding Text}"
+                                Foreground="{Binding Foreground}"
+                                Background="{Binding Background}"
+                                Command="{Binding DataContext.CellClickCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                CommandParameter="{Binding}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Viewbox>
+
+        <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+            <TextBlock Text="{Binding Status}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+            <TextBlock Text="Режим" Margin="0,0,0,4" />
+            <ComboBox ItemsSource="{Binding Modes}" SelectedItem="{Binding SelectedMode}" DisplayMemberPath="Name" Margin="0,0,0,12" />
+
+            <Button Content="Новая игра" Command="{Binding NewGameCommand}" Padding="8,6" Margin="0,0,0,20" />
+
+            <TextBlock Text="Счёт" FontWeight="SemiBold" Margin="0,0,0,4" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Крестики (X)" />
+                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding XWins}" FontWeight="Bold" />
+                <TextBlock Grid.Row="1" Text="{Binding OPlayerName}" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding OWins}" FontWeight="Bold" />
+                <TextBlock Grid.Row="2" Text="Ничьи" />
+                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Draws}" FontWeight="Bold" />
+            </Grid>
+
+            <Button Content="Сбросить счёт" Command="{Binding ResetScoreCommand}" Padding="8,4" Margin="0,12,0,0" HorizontalAlignment="Left" />
+        </StackPanel>
+    </Grid>
+</Window>
