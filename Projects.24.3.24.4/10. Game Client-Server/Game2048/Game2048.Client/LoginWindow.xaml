@@ -1,11 +1,11 @@
-<Window x:Class="Game2048.Client.LoginWindow"
+﻿<Window x:Class="Game2048.Client.LoginWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Вход" Height="180" Width="360" Background="#FAF8EF"
-        WindowStartupLocation="CenterScreen">
-    <StackPanel Margin="24" VerticalAlignment="Center">
-        <TextBlock Text="Имя игрока:" FontSize="16" Foreground="#776E65"/>
-        <TextBox x:Name="NameBox" FontSize="16" Margin="0,8" Padding="4"/>
-        <Button Content="Войти" FontSize="16" Padding="8,4" Click="EnterButton_Click"/>
+        Title="Вход на сервер — 2048" Height="195" Width="370" Background="#FAF8EF"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen" Topmost="True">
+    <StackPanel Margin="20" VerticalAlignment="Center">
+        <TextBlock Text="Имя игрока (подключение к Web API):" FontSize="14" Foreground="#776E65"/>
+        <TextBox x:Name="NameBox" FontSize="15" Margin="0,8,0,12" Padding="5"/>
+        <Button Content="Подключиться" FontSize="15" Padding="8,5" IsDefault="True" Click="EnterButton_Click"/>
     </StackPanel>
 </Window>

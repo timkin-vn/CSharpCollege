@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows;
 using Game2048.Common;
 using Game2048.Common.Interfaces;
@@ -10,6 +10,7 @@ namespace Game2048.Client
         public LoginWindow()
         {
             InitializeComponent();
+            Loaded += (s, e) => { Activate(); NameBox.Focus(); };
         }
 
         private void EnterButton_Click(object sender, RoutedEventArgs e)
@@ -32,7 +33,13 @@ namespace Game2048.Client
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Ошибка входа", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(
+                    "Не удалось подключиться к серверу Game2048.WebApi." + Environment.NewLine +
+                    "Сначала запустите решение Game2048.Server.sln!" + Environment.NewLine + Environment.NewLine +
+                    "Детали: " + ex.Message,
+                    "Ошибка подключения к серверу",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
             }
         }
     }

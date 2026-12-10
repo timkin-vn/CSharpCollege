@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <title>Game2048 Web API — Сервер запущен</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #faf8ef; color: #776e65; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .card { background: #fff; border-radius: 12px; padding: 32px 40px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); max-width: 520px; width: 100%; }
+        h1 { margin: 0 0 8px; font-size: 28px; color: #776e65; }
+        .badge { display: inline-block; background: #10b981; color: #fff; font-weight: 600; font-size: 13px; padding: 4px 10px; border-radius: 20px; margin-bottom: 18px; }
+        p { line-height: 1.5; margin: 8px 0; }
+        ul { padding-left: 20px; margin: 12px 0; }
+        li { margin: 6px 0; font-family: Consolas, monospace; font-size: 13px; }
+        .hint { margin-top: 18px; padding: 12px; background: #eee4da; border-radius: 8px; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>2048 Web API</h1>
+        <div class="badge">● Сервер работает</div>
+        <p>Серверная часть игры <strong>2048</strong> успешно запущена и готова принимать запросы от клиента.</p>
+        <p><strong>Доступные маршруты API:</strong></p>
+        <ul>
+            <li>POST /api/users/login</li>
+            <li>GET  /api/users/get-by-id/{id}</li>
+            <li>GET  /api/games/get-by-user-id/{id}</li>
+            <li>POST /api/games/make-move</li>
+            <li>GET  /api/games/is-won/{id}</li>
+            <li>GET  /api/games/is-over/{id}</li>
+            <li>DELETE /api/games/remove/{id}</li>
+        </ul>
+        <div class="hint">
+            Не закрывайте это окно. Теперь откройте <strong>Game2048.Client.sln</strong> во втором окне Visual Studio и нажмите <strong>F5</strong>.
+        </div>
+    </div>
+</body>
+</html>

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Configuration;
 using System.Net.Http;
 using System.Text;
@@ -15,7 +15,7 @@ namespace Game2048.BusinessProxy
         {
             string baseUrl = ConfigurationManager.AppSettings["ServerUrl"];
             if (string.IsNullOrEmpty(baseUrl)) baseUrl = "http://localhost:5000/";
-            Http = new HttpClient { BaseAddress = new Uri(baseUrl) };
+            Http = new HttpClient { BaseAddress = new Uri(baseUrl), Timeout = TimeSpan.FromSeconds(10) };
         }
 
         protected T Get<T>(string path)
