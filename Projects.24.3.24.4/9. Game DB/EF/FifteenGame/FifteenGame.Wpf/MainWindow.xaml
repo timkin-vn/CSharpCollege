@@ -5,72 +5,106 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:FifteenGame.Wpf" xmlns:viewmodels="clr-namespace:FifteenGame.Wpf.ViewModels"
         mc:Ignorable="d"
-        Title="Игра 15" Height="550" Width="800" MinHeight="550" MinWidth="450" Loaded="Window_Loaded">
+        Title="Игра 15 (БД)" Height="600" Width="820" MinHeight="560" MinWidth="720"
+        Background="{Binding WindowBackground}"
+        WindowStartupLocation="CenterScreen" ContentRendered="Window_ContentRendered" KeyDown="Window_KeyDown">
     <Window.DataContext>
         <viewmodels:MainWindowViewModel />
     </Window.DataContext>
-    
-    <Grid>
+
+    <Grid Margin="16">
         <Grid.RowDefinitions>
-            <RowDefinition />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
-            <RowDefinition />
         </Grid.RowDefinitions>
 
         <Grid.ColumnDefinitions>
-            <ColumnDefinition />
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="220" />
         </Grid.ColumnDefinitions>
 
-        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
-            <TextBlock Text="Игрок: " Margin="5" FontSize="18" />
-            <TextBlock Text="{Binding UserName}" Margin="5" FontSize="18" />
+        <DockPanel Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                <TextBlock Text="Игрок: " FontSize="16" Foreground="{Binding TextForeground}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding UserName}" FontSize="16" FontWeight="Bold" Foreground="{Binding TextForeground}" VerticalAlignment="Center" Margin="0,0,16,0" />
+                <TextBlock Text="Ходы: " FontSize="16" Foreground="{Binding TextForeground}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding MoveCount}" FontSize="16" FontWeight="Bold" Foreground="{Binding TextForeground}" VerticalAlignment="Center" Margin="0,0,16,0" />
+                <TextBlock Text="Время: " FontSize="16" Foreground="{Binding TextForeground}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding ElapsedTimeText}" FontSize="16" FontWeight="Bold" Foreground="{Binding TextForeground}" VerticalAlignment="Center" Margin="0,0,16,0" />
+                <TextBlock Text="Темп: " FontSize="14" Foreground="{Binding SubTextForeground}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding SpeedText}" FontSize="14" FontWeight="SemiBold" Foreground="{Binding SubTextForeground}" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <CheckBox Content="Тёмная тема" IsChecked="{Binding IsDarkTheme}" DockPanel.Dock="Right"
+                      Foreground="{Binding TextForeground}" VerticalAlignment="Center" Focusable="False" />
+        </DockPanel>
+
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,12">
+            <Button Content="Сменить игрока" Padding="10,4" Margin="0,0,8,0" Click="SwitchUserButton_Click" Focusable="False" />
+            <Button Content="Новая игра" Padding="10,4" Margin="0,0,8,0" Click="NewGameButton_Click" Focusable="False" />
+            <Button Content="Подсказка" Padding="10,4" Margin="0,0,8,0" Click="HintButton_Click" Focusable="False" />
+            <Button Content="Скриншот PNG" Padding="10,4" Margin="0,0,8,0" Click="ScreenshotButton_Click" Focusable="False" />
+            <Button Content="Копировать статистику" Padding="10,4" Click="CopyStatsButton_Click" Focusable="False" />
         </StackPanel>
 
-        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
-            <TextBlock Text="Количество ходов: " Margin="5" FontSize="18" />
-            <TextBlock Text="{Binding MoveCount}" Margin="5" FontSize="18" />
-        </StackPanel>
+        <Border x:Name="BoardBorder" Grid.Row="2" Grid.Column="0" Background="{Binding PanelBackground}"
+                CornerRadius="12" Padding="10" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <ItemsControl ItemsSource="{Binding Cells}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="100" />
+                                <RowDefinition Height="100" />
+                                <RowDefinition Height="100" />
+                                <RowDefinition Height="100" />
+                            </Grid.RowDefinitions>
 
-        <ItemsControl Grid.Row="3" Grid.Column="1" ItemsSource="{Binding Cells}">
-            <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="100" />
-                            <RowDefinition Height="100" />
-                            <RowDefinition Height="100" />
-                            <RowDefinition Height="100" />
-                        </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100" />
+                                <ColumnDefinition Width="100" />
+                                <ColumnDefinition Width="100" />
+                                <ColumnDefinition Width="100" />
+                            </Grid.ColumnDefinitions>
+                        </Grid>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
 
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="100" />
-                            <ColumnDefinition Width="100" />
-                            <ColumnDefinition Width="100" />
-                            <ColumnDefinition Width="100" />
-                        </Grid.ColumnDefinitions>
-                    </Grid>
-                </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid MouseDown="Grid_MouseDown" Tag="{Binding Direction}" Cursor="Hand">
+                            <Rectangle Margin="5" Stroke="{Binding BorderBrush}" StrokeThickness="{Binding BorderThickness}"
+                                       RadiusX="10" RadiusY="10" Fill="{Binding Background}" />
+                            <TextBlock Text="{Binding Text}" FontSize="36" FontWeight="SemiBold"
+                                       Foreground="{Binding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
 
-            <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                    <Grid MouseDown="Grid_MouseDown" Tag="{Binding Direction}">
-                        <Rectangle Margin="5" Stroke="Brown" StrokeThickness="3" RadiusX="10" RadiusY="10" Fill="LightBlue" />
-                        <TextBlock Text="{Binding Text}" FontSize="36" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Grid>
-                </DataTemplate>
-            </ItemsControl.ItemTemplate>
+                <ItemsControl.ItemContainerStyle>
+                    <Style TargetType="ContentPresenter">
+                        <Setter Property="Grid.Row" Value="{Binding Row}" />
+                        <Setter Property="Grid.Column" Value="{Binding Column}" />
+                    </Style>
+                </ItemsControl.ItemContainerStyle>
+            </ItemsControl>
+        </Border>
 
-            <ItemsControl.ItemContainerStyle>
-                <Style TargetType="ContentPresenter">
-                    <Setter Property="Grid.Row" Value="{Binding Row}" />
-                    <Setter Property="Grid.Column" Value="{Binding Column}" />
-                </Style>
-            </ItemsControl.ItemContainerStyle>
-        </ItemsControl>
+        <Border Grid.Row="2" Grid.Column="1" Background="{Binding PanelBackground}" CornerRadius="10" Padding="10" Margin="12,0,0,0">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Прогресс сборки" FontWeight="Bold" Foreground="{Binding TextForeground}" Margin="0,0,0,4" />
+                <ProgressBar DockPanel.Dock="Top" Minimum="0" Maximum="15" Value="{Binding CorrectCount, Mode=OneWay}" Height="14" Margin="0,0,0,4" />
+                <TextBlock DockPanel.Dock="Top" Text="{Binding ProgressText}" FontSize="12" Foreground="{Binding SubTextForeground}" Margin="0,0,0,10" />
+                <TextBlock DockPanel.Dock="Top" Text="Журнал ходов" FontWeight="Bold" Foreground="{Binding TextForeground}" Margin="0,0,0,4" />
+                <ListBox ItemsSource="{Binding MoveLog}" Background="Transparent" BorderThickness="0"
+                         Foreground="{Binding TextForeground}" FontSize="12" Focusable="False" />
+            </DockPanel>
+        </Border>
+
+        <TextBlock Grid.Row="3" Grid.ColumnSpan="2"
+                   Text="Управление: клик по плитке или Стрелки / WASD  |  H — подсказка"
+                   FontSize="12" Foreground="{Binding SubTextForeground}" HorizontalAlignment="Center" Margin="0,10,0,0" />
     </Grid>
 </Window>

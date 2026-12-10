@@ -1,23 +1,9 @@
 ﻿using FifteenGame.Wpf.ViewModels;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace FifteenGame.Wpf.Views
 {
-    /// <summary>
-    /// Interaction logic for UserLoginWindow.xaml
-    /// </summary>
     public partial class UserLoginWindow : Window
     {
         public UserLoginWindowViewModel ViewModel => (UserLoginWindowViewModel)DataContext;
@@ -27,24 +13,49 @@ namespace FifteenGame.Wpf.Views
             InitializeComponent();
         }
 
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            Activate();
+            UserNameBox.Focus();
+        }
+
         private void OkButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!ViewModel.FindUser())
+            if (string.IsNullOrWhiteSpace(ViewModel.UserName))
             {
-                var dialogResult = MessageBox.Show("Такого пользователя нет в системе. Создать?", "Внимание!",
-                    MessageBoxButton.YesNo, MessageBoxImage.Question);
-                if (dialogResult == MessageBoxResult.Yes)
-                {
-                    ViewModel.CreateUser();
-                }
-                else
-                {
-                    return;
-                }
+                MessageBox.Show("Введите имя пользователя.", "Вход", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
             }
 
-            ViewModel.CommitUser();
-            DialogResult = true;
+            try
+            {
+                if (!ViewModel.FindUser())
+                {
+                    var dialogResult = MessageBox.Show("Такого пользователя нет в системе. Создать?", "Внимание!",
+                        MessageBoxButton.YesNo, MessageBoxImage.Question);
+                    if (dialogResult == MessageBoxResult.Yes)
+                    {
+                        ViewModel.CreateUser();
+                    }
+                    else
+                    {
+                        return;
+                    }
+                }
+
+                ViewModel.CommitUser();
+                DialogResult = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Не удалось подключиться к базе данных." + Environment.NewLine +
+                    "Проверьте строку подключения в App.config и убедитесь, что сервер БД запущен." + Environment.NewLine + Environment.NewLine +
+                    "Детали: " + ex.Message,
+                    "Ошибка базы данных",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
         }
     }
 }
