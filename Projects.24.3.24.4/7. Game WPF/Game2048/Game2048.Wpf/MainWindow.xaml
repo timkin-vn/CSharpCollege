@@ -1,9 +1,9 @@
-<Window x:Class="Game2048.Wpf.MainWindow"
+﻿<Window x:Class="Game2048.Wpf.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:Game2048.Wpf.ViewModels"
-        Title="2048" Height="640" Width="500"
-        Background="#FAF8EF"
+        Title="2048" Height="720" Width="550" MinHeight="620" MinWidth="480"
+        Background="{Binding WindowBackground}"
         KeyDown="Window_KeyDown">
     <Window.DataContext>
         <vm:MainWindowViewModel/>
@@ -12,21 +12,54 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0" Text="2048" FontSize="44" FontWeight="Bold" Foreground="#776E65"/>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
 
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10" VerticalAlignment="Center">
-            <TextBlock Text="Счёт: " FontSize="18" Foreground="#776E65" VerticalAlignment="Center"/>
-            <TextBlock Text="{Binding Score}" FontSize="18" FontWeight="Bold" Foreground="#776E65" VerticalAlignment="Center"/>
-            <TextBlock Text="    Ходы: " FontSize="18" Foreground="#776E65" VerticalAlignment="Center"/>
-            <TextBlock Text="{Binding MoveCount}" FontSize="18" FontWeight="Bold" Foreground="#776E65" VerticalAlignment="Center"/>
-            <Button Content="Новая игра" Command="{Binding NewGameCommand}" Margin="24,0,0,0" Padding="12,4"/>
+            <TextBlock Grid.Column="0" Text="2048" FontSize="44" FontWeight="Bold" Foreground="{Binding TextForeground}" VerticalAlignment="Center"/>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Background="{Binding CardBackground}" CornerRadius="5" Padding="12,6" Margin="0,0,8,0">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock Text="РЕКОРД" FontSize="11" FontWeight="Bold" Foreground="#EEE4DA" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding BestScore}" FontSize="18" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{Binding CardBackground}" CornerRadius="5" Padding="12,6">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock Text="МАКС" FontSize="11" FontWeight="Bold" Foreground="#EEE4DA" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding MaxTile}" FontSize="18" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,4" VerticalAlignment="Center">
+            <TextBlock Text="Счёт: " FontSize="17" Foreground="{Binding TextForeground}" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding Score}" FontSize="17" FontWeight="Bold" Foreground="{Binding TextForeground}" VerticalAlignment="Center"/>
+            <TextBlock Text="   Ходы: " FontSize="17" Foreground="{Binding TextForeground}" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding MoveCount}" FontSize="17" FontWeight="Bold" Foreground="{Binding TextForeground}" VerticalAlignment="Center"/>
+            <Button Content="Отменить" Command="{Binding UndoCommand}" Margin="16,0,0,0" Padding="10,4" Focusable="False"/>
+            <Button Content="Новая игра" Command="{Binding NewGameCommand}" Margin="8,0,0,0" Padding="10,4" Focusable="False"/>
+            <Button Content="Продолжить" Command="{Binding ContinueCommand}" Visibility="{Binding ContinueVisibility}" Margin="8,0,0,0" Padding="10,4" Focusable="False"/>
         </StackPanel>
 
-        <Border Grid.Row="2" Background="#BBADA0" CornerRadius="8" Padding="6" Margin="0,10">
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,4,0,6" VerticalAlignment="Center">
+            <TextBlock Text="Палитра: " FontSize="13" Foreground="{Binding TextForeground}" VerticalAlignment="Center"/>
+            <ComboBox ItemsSource="{Binding Themes}" SelectedItem="{Binding SelectedTheme}" Width="110" Margin="0,0,16,0" VerticalAlignment="Center" Focusable="False"/>
+            <TextBlock Text="Закругление плиток: " FontSize="13" Foreground="{Binding TextForeground}" VerticalAlignment="Center"/>
+            <Slider Minimum="0" Maximum="24" Value="{Binding TileCornerRadius}" Width="100" VerticalAlignment="Center" IsSnapToTickEnabled="True" TickFrequency="1" Focusable="False"/>
+        </StackPanel>
+
+        <Border Grid.Row="3" Background="{Binding BoardBackground}" CornerRadius="8" Padding="6" Margin="0,6">
             <ItemsControl ItemsSource="{Binding Cells}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
@@ -35,10 +68,10 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Margin="5" CornerRadius="5" Background="{Binding Background}">
+                        <Border Margin="5" CornerRadius="{Binding TileCornerRadius}" Background="{Binding Background}">
                             <TextBlock Text="{Binding Text}"
                                        Foreground="{Binding Foreground}"
-                                       FontSize="30" FontWeight="Bold"
+                                       FontSize="{Binding FontSize}" FontWeight="Bold"
                                        HorizontalAlignment="Center"
                                        VerticalAlignment="Center"/>
                         </Border>
@@ -47,7 +80,10 @@
             </ItemsControl>
         </Border>
 
-        <TextBlock Grid.Row="3" Text="{Binding Status}" FontSize="16" Foreground="#776E65"
+        <TextBlock Grid.Row="4" Text="{Binding Status}" FontSize="16" FontWeight="SemiBold" Foreground="{Binding TextForeground}"
                    HorizontalAlignment="Center" Margin="0,8,0,0"/>
+
+        <TextBlock Grid.Row="5" Text="Стрелки или WASD — ход  |  Ctrl+Z — отмена  |  R — новая игра"
+                   FontSize="12" Foreground="{Binding SubTextForeground}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
     </Grid>
 </Window>
