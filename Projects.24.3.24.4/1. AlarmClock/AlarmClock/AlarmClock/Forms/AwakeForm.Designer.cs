@@ -33,6 +33,7 @@
             this.AwakeButton = new System.Windows.Forms.Button();
             this.AwakePictureBox = new System.Windows.Forms.PictureBox();
             this.AwakeTimer = new System.Windows.Forms.Timer(this.components);
+            this.SnoozeButton = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.AwakePictureBox)).BeginInit();
             this.SuspendLayout();
             // 
@@ -49,12 +50,22 @@
             // AwakeButton
             // 
             this.AwakeButton.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.AwakeButton.Location = new System.Drawing.Point(248, 415);
+            this.AwakeButton.Location = new System.Drawing.Point(172, 415);
             this.AwakeButton.Name = "AwakeButton";
             this.AwakeButton.Size = new System.Drawing.Size(118, 23);
             this.AwakeButton.TabIndex = 1;
             this.AwakeButton.Text = "Я проснулся";
             this.AwakeButton.UseVisualStyleBackColor = true;
+            // 
+            // SnoozeButton
+            // 
+            this.SnoozeButton.DialogResult = System.Windows.Forms.DialogResult.Retry;
+            this.SnoozeButton.Location = new System.Drawing.Point(300, 415);
+            this.SnoozeButton.Name = "SnoozeButton";
+            this.SnoozeButton.Size = new System.Drawing.Size(136, 23);
+            this.SnoozeButton.TabIndex = 3;
+            this.SnoozeButton.Text = "Отложить";
+            this.SnoozeButton.UseVisualStyleBackColor = true;
             // 
             // AwakePictureBox
             // 
@@ -62,6 +73,7 @@
             this.AwakePictureBox.Location = new System.Drawing.Point(13, 51);
             this.AwakePictureBox.Name = "AwakePictureBox";
             this.AwakePictureBox.Size = new System.Drawing.Size(583, 358);
+            this.AwakePictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.AwakePictureBox.TabIndex = 2;
             this.AwakePictureBox.TabStop = false;
             // 
@@ -76,6 +88,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(608, 450);
+            this.Controls.Add(this.SnoozeButton);
             this.Controls.Add(this.AwakePictureBox);
             this.Controls.Add(this.AwakeButton);
             this.Controls.Add(this.AlarmMessageLabel);
@@ -96,5 +109,6 @@
         private System.Windows.Forms.Button AwakeButton;
         private System.Windows.Forms.PictureBox AwakePictureBox;
         private System.Windows.Forms.Timer AwakeTimer;
+        private System.Windows.Forms.Button SnoozeButton;
     }
 }

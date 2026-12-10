@@ -11,6 +11,10 @@ namespace CardFile.DataStore.FileDataAccess.FileManagers
 {
     public class TextFileManager : IFileManager
     {
+        private const int FieldCount = 11;
+
+        private const char Separator = ';';
+
         public void OpenFromFile(string fileName, CardCollection collection)
         {
             using (var fs = new FileStream(fileName, FileMode.Open, FileAccess.Read))
@@ -18,77 +22,65 @@ namespace CardFile.DataStore.FileDataAccess.FileManagers
                 using (var reader = new StreamReader(fs))
                 {
                     var records = new List<CardDto>();
+                    var lineNumber = 0;
 
                     while (!reader.EndOfStream)
                     {
                         var line = reader.ReadLine();
+                        lineNumber++;
+
                         if (string.IsNullOrEmpty(line))
                         {
                             continue;
                         }
 
-                        var lineParts = line.Split(';');
-                        if (lineParts.Length != 10)
+                        var lineParts = line.Split(Separator);
+                        if (lineParts.Length != FieldCount)
                         {
-                            throw new Exception($"В строке файла {fileName} неверное количество полей");
+                            throw new Exception($"В строке {lineNumber} файла {fileName} неверное количество полей");
                         }
 
                         var newCard = new CardDto();
 
-                        if (int.TryParse(lineParts[0], out var id))
+                        newCard.Id = ParseInt(lineParts[0], "Id", lineNumber, fileName);
+                        newCard.Title = lineParts[1];
+                        newCard.Author = lineParts[2];
+                        newCard.Genre = lineParts[3];
+                        newCard.PublishYear = ParseInt(lineParts[4], "PublishYear", lineNumber, fileName);
+                        newCard.Publisher = lineParts[5];
+                        newCard.PageCount = ParseInt(lineParts[6], "PageCount", lineNumber, fileName);
+
+                        if (DateTime.TryParse(lineParts[7], out var receiptDate))
                         {
-                            newCard.Id = id;
+                            newCard.ReceiptDate = receiptDate;
                         }
                         else
                         {
-                            throw new Exception($"В строке файла {fileName} неверное значение Id");
-                        }
-
-                        newCard.FirstName = lineParts[1];
-                        newCard.MiddleName = lineParts[2];
-                        newCard.LastName = lineParts[3];
-
-                        if (DateTime.TryParse(lineParts[4], out var birthDate))
-                        {
-                            newCard.BirthDate = birthDate;
-                        }
-                        else
-                        {
-                            throw new Exception($"В строке файла {fileName} неверное значение BirthDate");
-                        }
-
-                        newCard.Department = lineParts[5];
-                        newCard.Position = lineParts[6];
-
-                        if (DateTime.TryParse(lineParts[7], out var employmentDate))
-                        {
-                            newCard.EmploymentDate = employmentDate;
-                        }
-                        else
-                        {
-                            throw new Exception($"В строке файла {fileName} неверное значение EmploymentDate");
+                            throw new Exception($"В строке {lineNumber} файла {fileName} неверное значение ReceiptDate");
                         }
 
                         if (lineParts[8] == "-")
                         {
-                            newCard.DismissalDate = null;
+                            newCard.IssueDate = null;
                         }
-                        else if (DateTime.TryParse(lineParts[8], out var dismissalDate))
+                        else if (DateTime.TryParse(lineParts[8], out var issueDate))
                         {
-                            newCard.DismissalDate = dismissalDate;
+                            newCard.IssueDate = issueDate;
                         }
                         else
                         {
-                            throw new Exception($"В строке файла {fileName} неверное значение DismissalDate");
+                            throw new Exception($"В строке {lineNumber} файла {fileName} неверное значение IssueDate");
                         }
 
-                        if (decimal.TryParse(lineParts[9], out var salary))
+                        newCard.ReaderName = lineParts[9];
+
+                        if (decimal.TryParse(lineParts[10], out var price))
                         {
-                            newCard.Salary = salary;
+                            newCard.Price = price;
                         }
                         else
                         {
-                            throw new Exception($"В строке файла {fileName} неверное значение Salary");
+                            throw new Exception($"В строке {lineNumber} файла {fileName} неверное значение Price");
                         }
 
                         records.Add(newCard);
@@ -107,13 +99,31 @@ namespace CardFile.DataStore.FileDataAccess.FileManagers
                 {
                     foreach (var item in collection.GetAll())
                     {
-                        writer.WriteLine($"{item.Id};{item.FirstName};{item.MiddleName};{item.LastName};" +
-                            $"{item.BirthDate.ToShortDateString()};{item.Department};{item.Position};" +
-                            $"{item.EmploymentDate.ToShortDateString()};{item.DismissalDate?.ToShortDateString() ?? "-"};" +
-                            $"{item.Salary}");
+                        writer.WriteLine($"{item.Id};{Clean(item.Title)};{Clean(item.Author)};{Clean(item.Genre)};" +
+                            $"{item.PublishYear};{Clean(item.Publisher)};{item.PageCount};" +
+                            $"{item.ReceiptDate.ToShortDateString()};{item.IssueDate?.ToShortDateString() ?? "-"};" +
+                            $"{Clean(item.ReaderName)};{item.Price}");
                     }
                 }
             }
+        }
+
+        private static int ParseInt(string text, string fieldName, int lineNumber, string fileName)
+        {
+            if (int.TryParse(text, out var value))
+            {
+                return value;
+            }
+
+            throw new Exception($"В строке {lineNumber} файла {fileName} неверное значение {fieldName}");
+        }
+
+        /// <summary>
+        /// Разделитель внутри текстового поля сломал бы формат файла, поэтому заменяем его
+        /// </summary>
+        private static string Clean(string text)
+        {
+            return (text ?? string.Empty).Replace(Separator, ',');
         }
     }
 }

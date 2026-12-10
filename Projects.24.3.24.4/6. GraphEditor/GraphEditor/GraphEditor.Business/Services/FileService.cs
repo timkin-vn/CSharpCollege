@@ -72,6 +72,8 @@ namespace GraphEditor.Business.Services
                         Top = r.Top,
                         Width = r.Width,
                         Height = r.Height,
+                        ShapeType = r.ShapeType,
+                        BorderWidth = r.BorderWidth,
                         BorderColor = new XmlColor
                         {
                             Red = r.BorderColor.R,
@@ -93,13 +95,15 @@ namespace GraphEditor.Business.Services
         {
             return new PictureModel
             {
-                Rectangles = xml.Rectangles
+                Rectangles = (xml.Rectangles ?? new List<XmlRectangle>())
                     .Select(r => new RectangleModel
                     {
                         Left = r.Left,
                         Top = r.Top,
                         Width = r.Width,
                         Height = r.Height,
+                        ShapeType = r.ShapeType,
+                        BorderWidth = r.BorderWidth > 0 ? r.BorderWidth : RectangleModel.DefaultBorderWidth,
                         BorderColor = Color.FromArgb(r.BorderColor.Red, r.BorderColor.Green, r.BorderColor.Blue),
                         FillColor = Color.FromArgb(r.FillColor.Red, r.FillColor.Green, r.FillColor.Blue),
                     })

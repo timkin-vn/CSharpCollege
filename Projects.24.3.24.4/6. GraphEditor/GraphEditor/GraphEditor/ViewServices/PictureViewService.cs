@@ -26,7 +26,14 @@ namespace GraphEditor.ViewServices
 
         public bool CreateMode { get; set; }
 
+        /// <summary>
+        /// Тип фигуры, которая будет создана следующим щелчком мыши
+        /// </summary>
+        public ShapeType CreateShapeType { get; private set; } = ShapeType.Rectangle;
+
         public bool CanDelete => !CreateMode && _businessService.PictureModel.SelectedRectangle != null;
+
+        public bool CanEdit => _businessService.PictureModel.SelectedRectangle != null;
 
         public string FileName { get; set; }
 
@@ -39,7 +46,7 @@ namespace GraphEditor.ViewServices
         {
             if (CreateMode)
             {
-                _businessService.CreateRectangleAndSetCreateMode(ToModel(loc));
+                _businessService.CreateRectangleAndSetCreateMode(ToModel(loc), CreateShapeType);
                 LoadViewModel();
                 return;
             }
@@ -90,8 +97,8 @@ namespace GraphEditor.ViewServices
                 return activeMarker.Cursor;
             }
 
-            var activeRect = _viewModel.Rectangles.FirstOrDefault(m => IsInside(loc, m.Rectangle));
-            if (activeRect != null)
+            var model = ToModel(loc);
+            if (_businessService.PictureModel.Rectangles.Any(r => r.IsInside(model)))
             {
                 return Cursors.Hand;
             }
@@ -99,9 +106,24 @@ namespace GraphEditor.ViewServices
             return Cursors.Default;
         }
 
-        public void CreateButtonClicked()
+        public void CreateButtonClicked(ShapeType shapeType)
         {
-            CreateMode = !CreateMode;
+            if (CreateMode && CreateShapeType == shapeType)
+            {
+                CreateMode = false;
+                return;
+            }
+
+            CreateMode = true;
+            CreateShapeType = shapeType;
+        }
+
+        public bool IsCreating(ShapeType shapeType) => CreateMode && CreateShapeType == shapeType;
+
+        public void DuplicateButtonClicked()
+        {
+            _businessService.DuplicateRectangle();
+            LoadViewModel();
         }
 
         public void DeleteButtonClicked()
@@ -126,9 +148,54 @@ namespace GraphEditor.ViewServices
             LoadViewModel();
         }
 
+        public Color GetCurrentBorderColor()
+        {
+            return _viewModel?.SelectedRectangle?.BorderColor ?? PictureService.DefaultBorderColor;
+        }
+
+        public void SetBorderColor(Color color)
+        {
+            if (_viewModel?.SelectedRectangle == null)
+            {
+                return;
+            }
+
+            _businessService.SetBorderColor(color);
+            LoadViewModel();
+        }
+
+        public int GetCurrentBorderWidth()
+        {
+            return _viewModel?.SelectedRectangle?.BorderWidth ?? RectangleModel.DefaultBorderWidth;
+        }
+
+        public void SetBorderWidth(int width)
+        {
+            _businessService.SetBorderWidth(width);
+            LoadViewModel();
+        }
+
         public void MoveForward()
         {
             _businessService.MoveForward();
+            LoadViewModel();
+        }
+
+        public void MoveBackward()
+        {
+            _businessService.MoveBackward();
+            LoadViewModel();
+        }
+
+        public void BringToFront()
+        {
+            _businessService.BringToFront();
+            LoadViewModel();
+        }
+
+        public void SendToBack()
+        {
+            _businessService.SendToBack();
             LoadViewModel();
         }
 
@@ -167,6 +234,7 @@ namespace GraphEditor.ViewServices
         public void CreateNewPicture()
         {
             _businessService.CreateNewPicture();
+            FileName = null;
             LoadViewModel();
         }
 

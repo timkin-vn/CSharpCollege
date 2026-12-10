@@ -29,6 +29,13 @@ namespace CardFile.Wpf.Views
 
         private void OkButton_Click(object sender, RoutedEventArgs e)
         {
+            var error = ViewModel.Validate();
+            if (error != null)
+            {
+                MessageBox.Show(error, "Проверка данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
             DialogResult = true;
         }
 
@@ -37,14 +44,14 @@ namespace CardFile.Wpf.Views
             DialogResult = false;
         }
 
-        private void IsWorkingTillNowCheckBox_Checked(object sender, RoutedEventArgs e)
+        private void IsAvailableCheckBox_Checked(object sender, RoutedEventArgs e)
         {
-            ViewModel.IsWorkingTillNowChecked();
+            ViewModel.IsAvailableChecked();
         }
 
-        private void IsWorkingTillNowCheckBox_Unchecked(object sender, RoutedEventArgs e)
+        private void IsAvailableCheckBox_Unchecked(object sender, RoutedEventArgs e)
         {
-            ViewModel.IsWorkingTillNowUnchecked();
+            ViewModel.IsAvailableUnchecked();
         }
     }
 }

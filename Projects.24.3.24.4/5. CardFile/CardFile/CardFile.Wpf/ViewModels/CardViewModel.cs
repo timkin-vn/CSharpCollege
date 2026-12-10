@@ -1,4 +1,6 @@
-﻿using CardFile.Common.Infrastructure;
+﻿using CardFile.Business.Models;
+using CardFile.Business.Services;
+using CardFile.Common.Infrastructure;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,113 +17,152 @@ namespace CardFile.Wpf.ViewModels
         public int Id { get; set; }
 
         /// <summary>
-        /// Имя
+        /// Название
         /// </summary>
-        public string FirstName { get; set; }
+        public string Title { get; set; }
 
         /// <summary>
-        /// Отчество
+        /// Автор
         /// </summary>
-        public string MiddleName { get; set; }
+        public string Author { get; set; }
 
         /// <summary>
-        /// Фамилия
+        /// Жанр
         /// </summary>
-        public string LastName { get; set; }
-
-        public string Fio => $"{LastName} {FirstName} {MiddleName}";
+        public string Genre { get; set; }
 
         /// <summary>
-        /// Дата рождения
+        /// Год издания
         /// </summary>
-        public DateTime BirthDate { get; set; }
-
-        public string BirthDateText => BirthDate.ToShortDateString();
+        public int PublishYear { get; set; }
 
         /// <summary>
-        /// Подразделение
+        /// Издательство
         /// </summary>
-        public string Department { get; set; }
+        public string Publisher { get; set; }
 
         /// <summary>
-        /// Должность
+        /// Количество страниц
         /// </summary>
-        public string Position { get; set; }
+        public int PageCount { get; set; }
 
         /// <summary>
-        /// Дата трудоустройства
+        /// Дата поступления
         /// </summary>
-        public DateTime EmploymentDate { get; set; }
+        public DateTime ReceiptDate { get; set; }
 
-        public string EmploymentDateText => EmploymentDate.ToShortDateString();
+        public string ReceiptDateText => ReceiptDate.ToShortDateString();
 
         /// <summary>
-        /// Дата увольнения
+        /// Дата выдачи
         /// </summary>
-        public DateTime? DismissalDate { get; set; }
+        public DateTime? IssueDate { get; set; }
 
-        public string DismissalDateText => DismissalDate?.ToShortDateString() ?? "-";
+        public string IssueDateText => IssueDate?.ToShortDateString() ?? "-";
 
         /// <summary>
-        /// Оклад
+        /// Читатель
         /// </summary>
-        public decimal Salary { get; set; }
+        public string ReaderName { get; set; }
 
-        public string SalaryText => Salary.ToString("c");
+        /// <summary>
+        /// Стоимость
+        /// </summary>
+        public decimal Price { get; set; }
 
-        public bool IsWorkingTillNow { get; set; }
+        public string PriceText => Price.ToString("c");
 
-        public bool IsDismissalDateEnabled => !IsWorkingTillNow;
+        public bool IsOverdue => CardFileService.IsOverdue(IssueDate, DateTime.Today);
 
-        public void IsWorkingTillNowChecked()
+        public string StatusText
         {
-            DismissalDate = null;
+            get
+            {
+                if (!IssueDate.HasValue)
+                {
+                    return "В наличии";
+                }
 
-            OnPropertyChanged(nameof(DismissalDate));
-            OnPropertyChanged(nameof(IsDismissalDateEnabled));
+                return IsOverdue ? "Просрочена" : "Выдана";
+            }
         }
 
-        public void IsWorkingTillNowUnchecked()
-        {
-            DismissalDate = DateTime.Today;
+        /// <summary>
+        /// Флажок "В наличии" в окне правки
+        /// </summary>
+        public bool IsAvailable { get; set; }
 
-            OnPropertyChanged(nameof(DismissalDate));
-            OnPropertyChanged(nameof(IsDismissalDateEnabled));
+        public bool IsIssueFieldsEnabled => !IsAvailable;
+
+        public void IsAvailableChecked()
+        {
+            IssueDate = null;
+            ReaderName = string.Empty;
+
+            OnPropertyChanged(nameof(IssueDate));
+            OnPropertyChanged(nameof(ReaderName));
+            OnPropertyChanged(nameof(IsIssueFieldsEnabled));
+        }
+
+        public void IsAvailableUnchecked()
+        {
+            IssueDate = DateTime.Today;
+
+            OnPropertyChanged(nameof(IssueDate));
+            OnPropertyChanged(nameof(IsIssueFieldsEnabled));
+        }
+
+        /// <summary>
+        /// Строка для поиска: название, автор, жанр и читатель
+        /// </summary>
+        public bool Matches(string searchText)
+        {
+            if (string.IsNullOrWhiteSpace(searchText))
+            {
+                return true;
+            }
+
+            var text = searchText.Trim();
+            return new[] { Title, Author, Genre, ReaderName }
+                .Any(f => f != null && f.IndexOf(text, StringComparison.CurrentCultureIgnoreCase) >= 0);
+        }
+
+        /// <summary>
+        /// Проверка введенных данных. Возвращает текст ошибки или null
+        /// </summary>
+        public string Validate()
+        {
+            return CardFileService.Validate(Mapping.Mapper.Map<Card>(this));
         }
 
         public void LoadViewModel(CardViewModel card)
         {
             Mapping.Mapper.Map(card, this);
-            //Id = card.Id;
-            //FirstName = card.FirstName;
-            //MiddleName = card.MiddleName;
-            //LastName = card.LastName;
-            //BirthDate = card.BirthDate;
-            //Department = card.Department;
-            //Position = card.Position;
-            //EmploymentDate = card.EmploymentDate;
-            //DismissalDate = card.DismissalDate;
-            //Salary = card.Salary;
 
-            IsWorkingTillNow = !card.DismissalDate.HasValue;
+            IsAvailable = !card.IssueDate.HasValue;
             UpdateAll();
         }
 
         private void UpdateAll()
         {
             OnPropertyChanged(nameof(Id));
-            OnPropertyChanged(nameof(FirstName));
-            OnPropertyChanged(nameof(MiddleName));
-            OnPropertyChanged(nameof(LastName));
-            OnPropertyChanged(nameof(Fio));
-            OnPropertyChanged(nameof(BirthDate));
-            OnPropertyChanged(nameof(Department));
-            OnPropertyChanged(nameof(Position));
-            OnPropertyChanged(nameof(EmploymentDate));
-            OnPropertyChanged(nameof(DismissalDate));
-            OnPropertyChanged(nameof(Salary));
-            OnPropertyChanged(nameof(IsWorkingTillNow));
-            OnPropertyChanged(nameof(IsDismissalDateEnabled));
+            OnPropertyChanged(nameof(Title));
+            OnPropertyChanged(nameof(Author));
+            OnPropertyChanged(nameof(Genre));
+            OnPropertyChanged(nameof(PublishYear));
+            OnPropertyChanged(nameof(Publisher));
+            OnPropertyChanged(nameof(PageCount));
+            OnPropertyChanged(nameof(ReceiptDate));
+            OnPropertyChanged(nameof(ReceiptDateText));
+            OnPropertyChanged(nameof(IssueDate));
+            OnPropertyChanged(nameof(IssueDateText));
+            OnPropertyChanged(nameof(ReaderName));
+            OnPropertyChanged(nameof(Price));
+            OnPropertyChanged(nameof(PriceText));
+            OnPropertyChanged(nameof(IsOverdue));
+            OnPropertyChanged(nameof(StatusText));
+            OnPropertyChanged(nameof(IsAvailable));
+            OnPropertyChanged(nameof(IsIssueFieldsEnabled));
         }
     }
 }

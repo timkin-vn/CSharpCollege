@@ -28,21 +28,39 @@ namespace Calculator.Wpf
             InitializeComponent();
         }
 
-        private void DigitButton_Click(object sender, RoutedEventArgs e)
+        private void Window_PreviewTextInput(object sender, TextCompositionEventArgs e)
         {
-            var digitString = ((Button)sender).Content as string;
-            ViewModel.PressDigit(digitString);
+            if (ViewModel.PressKey(e.Text))
+            {
+                e.Handled = true;
+            }
         }
 
-        private void ClearButton_Click(object sender, RoutedEventArgs e)
+        private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
         {
-            ViewModel.PressClear();
-        }
+            switch (e.Key)
+            {
+                case Key.Enter:
+                    ViewModel.EqualCommand.Execute(null);
+                    break;
 
-        private void OperationButton_Click(object sender, RoutedEventArgs e)
-        {
-            var operationCode = ((Button)sender).Content as string;
-            ViewModel.PressOperatin(operationCode);
+                case Key.Back:
+                    ViewModel.BackspaceCommand.Execute(null);
+                    break;
+
+                case Key.Escape:
+                    ViewModel.ClearCommand.Execute(null);
+                    break;
+
+                case Key.Delete:
+                    ViewModel.ClearEntryCommand.Execute(null);
+                    break;
+
+                default:
+                    return;
+            }
+
+            e.Handled = true;
         }
     }
 }

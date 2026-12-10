@@ -43,5 +43,26 @@ namespace Drawing.Models
         public double Bottom => Y;
 
         public double Top => Y + Height;
+
+        public PointModel Center => new PointModel { X = X + Width / 2, Y = Y + Height / 2, };
+
+        public RectangleModel Clone()
+        {
+            return new RectangleModel { X = X, Y = Y, Width = Width, Height = Height, };
+        }
+
+        /// <summary>
+        /// Квадрат, описанный вокруг окружности с центром в точке center
+        /// </summary>
+        public static RectangleModel FromCenter(PointModel center, double radius)
+        {
+            return new RectangleModel
+            {
+                X = center.X - radius,
+                Y = center.Y - radius,
+                Width = radius * 2,
+                Height = radius * 2,
+            };
+        }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,75 +10,74 @@ namespace CardFile.DataStore.FileDataAccess.Entities
 {
     public class JsonCard
     {
+        private const string DateFormat = "dd.MM.yyyy";
+
         public int Id { get; set; }
 
         /// <summary>
-        /// Имя
+        /// Название
         /// </summary>
-        public string FirstName { get; set; }
+        public string Title { get; set; }
 
         /// <summary>
-        /// Отчество
+        /// Автор
         /// </summary>
-        public string MiddleName { get; set; }
+        public string Author { get; set; }
 
         /// <summary>
-        /// Фамилия
+        /// Жанр
         /// </summary>
-        public string LastName { get; set; }
+        public string Genre { get; set; }
 
         /// <summary>
-        /// Дата рождения
+        /// Год издания
+        /// </summary>
+        public int PublishYear { get; set; }
+
+        /// <summary>
+        /// Издательство
+        /// </summary>
+        public string Publisher { get; set; }
+
+        /// <summary>
+        /// Количество страниц
+        /// </summary>
+        public int PageCount { get; set; }
+
+        /// <summary>
+        /// Дата поступления
         /// </summary>
         [JsonIgnore]
-        public DateTime BirthDate { get; set; }
+        public DateTime ReceiptDate { get; set; }
 
-        [JsonProperty("BirthDate")]
-        public string BirthDateText
+        [JsonProperty("ReceiptDate")]
+        public string ReceiptDateText
         {
-            get => BirthDate.ToShortDateString();
-            set => BirthDate = DateTime.Parse(value);
+            get => ReceiptDate.ToString(DateFormat, CultureInfo.InvariantCulture);
+            set => ReceiptDate = DateTime.ParseExact(value, DateFormat, CultureInfo.InvariantCulture);
         }
 
         /// <summary>
-        /// Подразделение
-        /// </summary>
-        public string Department { get; set; }
-
-        /// <summary>
-        /// Должность
-        /// </summary>
-        public string Position { get; set; }
-
-        /// <summary>
-        /// Дата трудоустройства
+        /// Дата выдачи
         /// </summary>
         [JsonIgnore]
-        public DateTime EmploymentDate { get; set; }
+        public DateTime? IssueDate { get; set; }
 
-        [JsonProperty("EmploymentDate")]
-        public string EmploymentDateText
+        [JsonProperty("IssueDate")]
+        public string IssueDateText
         {
-            get => EmploymentDate.ToShortDateString();
-            set => EmploymentDate = DateTime.Parse(value);
+            get => IssueDate?.ToString(DateFormat, CultureInfo.InvariantCulture) ?? "-";
+            set => IssueDate = (value == "-") ? (DateTime?)null : DateTime.ParseExact(value, DateFormat, CultureInfo.InvariantCulture);
         }
 
         /// <summary>
-        /// Дата увольнения
+        /// Читатель
         /// </summary>
-        [JsonIgnore]
-        public DateTime? DismissalDate { get; set; }
-
-        [JsonProperty("DismissalDate")]
-        public string DismissalDateText
-        {
-            get => DismissalDate?.ToShortDateString() ?? "-";
-            set => DismissalDate = (value == "-") ? (DateTime?)null : DateTime.Parse(value);
-        }
+        public string ReaderName { get; set; }
 
         /// <summary>
-        /// Оклад
+        /// Стоимость
         /// </summary>
-        public decimal Salary { get; set; }
+        public decimal Price { get; set; }
     }
 }

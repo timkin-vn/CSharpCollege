@@ -22,6 +22,18 @@ namespace GraphEditor.Business.Models.Xml
         [XmlAttribute("Height")]
         public int Height { get; set; }
 
+        /// <summary>
+        /// Тип фигуры. В файлах старого формата атрибута нет - тогда это прямоугольник
+        /// </summary>
+        [XmlAttribute("Shape")]
+        public ShapeType ShapeType { get; set; }
+
+        /// <summary>
+        /// Толщина контура. 0 - не задана (старый формат файла)
+        /// </summary>
+        [XmlAttribute("BorderWidth")]
+        public int BorderWidth { get; set; }
+
         [XmlElement("FillColor")]
         public XmlColor FillColor { get; set; }
 
