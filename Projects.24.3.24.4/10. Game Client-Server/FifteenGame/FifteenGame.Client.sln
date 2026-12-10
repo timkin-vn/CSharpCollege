@@ -5,7 +5,7 @@ VisualStudioVersion = 17.14.37314.3
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FifteenGame.Wpf", "FifteenGame.Wpf\FifteenGame.Wpf.csproj", "{66F05877-6CAC-4486-86B5-BB5D486ECF65}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FifteenGame.Common", "..\..\9. Game DB\EF\FifteenGame\FifteenGame.Common\FifteenGame.Common.csproj", "{EB3F32E3-5184-4E11-9D86-92A0A7F3A8D5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FifteenGame.Common", "FifteenGame.Common\FifteenGame.Common.csproj", "{EB3F32E3-5184-4E11-9D86-92A0A7F3A8D5}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FifteenGame.BusinessProxy", "FifteenGame.BusinessProxy\FifteenGame.BusinessProxy.csproj", "{DC6AFA33-5AF3-4C57-B540-DE9C2A908061}"
 EndProject
