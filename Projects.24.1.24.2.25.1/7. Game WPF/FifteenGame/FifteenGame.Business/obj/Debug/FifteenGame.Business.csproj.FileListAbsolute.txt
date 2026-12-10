@@ -1,0 +1,12 @@
+C:\Users\User\OneDrive\Desktop\CSharpCollege-master\Projects.24.1.24.2.25.1\7. Game WPF\FifteenGame\FifteenGame.Business\bin\Debug\FifteenGame.Business.dll
+C:\Users\User\OneDrive\Desktop\CSharpCollege-master\Projects.24.1.24.2.25.1\7. Game WPF\FifteenGame\FifteenGame.Business\bin\Debug\FifteenGame.Business.pdb
+C:\Users\User\OneDrive\Desktop\CSharpCollege-master\Projects.24.1.24.2.25.1\7. Game WPF\FifteenGame\FifteenGame.Business\obj\Debug\FifteenGame.Business.dll
+C:\Users\User\OneDrive\Desktop\CSharpCollege-master\Projects.24.1.24.2.25.1\7. Game WPF\FifteenGame\FifteenGame.Business\obj\Debug\FifteenGame.Business.pdb
+C:\Users\User\OneDrive\Desktop\CSharpCollege-master\Projects.24.1.24.2.25.1\7. Game WPF\FifteenGame\FifteenGame.Business\obj\Debug\FifteenGame.Business.csproj.AssemblyReference.cache
+C:\Users\User\OneDrive\Desktop\CSharpCollege-master\Projects.24.1.24.2.25.1\7. Game WPF\FifteenGame\FifteenGame.Business\obj\Debug\FifteenGame.Business.csproj.CoreCompileInputs.cache
+X:\7. Game WPF\FifteenGame\FifteenGame.Business\bin\Debug\FifteenGame.Business.dll
+X:\7. Game WPF\FifteenGame\FifteenGame.Business\bin\Debug\FifteenGame.Business.pdb
+X:\7. Game WPF\FifteenGame\FifteenGame.Business\obj\Debug\FifteenGame.Business.csproj.AssemblyReference.cache
+X:\7. Game WPF\FifteenGame\FifteenGame.Business\obj\Debug\FifteenGame.Business.csproj.CoreCompileInputs.cache
+X:\7. Game WPF\FifteenGame\FifteenGame.Business\obj\Debug\FifteenGame.Business.dll
+X:\7. Game WPF\FifteenGame\FifteenGame.Business\obj\Debug\FifteenGame.Business.pdb
