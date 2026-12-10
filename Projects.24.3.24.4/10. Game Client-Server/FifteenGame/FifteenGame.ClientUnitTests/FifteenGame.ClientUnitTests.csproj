@@ -57,7 +57,7 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\9. Game DB\EF\FifteenGame\FifteenGame.Common\FifteenGame.Common.csproj">
+    <ProjectReference Include="..\FifteenGame.Common\FifteenGame.Common.csproj">
       <Project>{EB3F32E3-5184-4E11-9D86-92A0A7F3A8D5}</Project>
       <Name>FifteenGame.Common</Name>
     </ProjectReference>
