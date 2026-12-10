@@ -1,0 +1,68 @@
+<Window x:Class="LightsOutGame.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:LightsOutGame.Wpf.ViewModels"
+        Title="Lights Out — погаси все лампочки"
+        Width="640" Height="760" MinWidth="520" MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource WindowBackground}">
+    <Window.DataContext>
+        <vm:MainWindowViewModel />
+    </Window.DataContext>
+    <Window.InputBindings>
+        <KeyBinding Key="N" Modifiers="Control" Command="{Binding NewGameCommand}" />
+        <KeyBinding Key="Z" Modifiers="Control" Command="{Binding UndoCommand}" />
+        <KeyBinding Key="H" Modifiers="Control" Command="{Binding HintCommand}" />
+    </Window.InputBindings>
+
+    <DockPanel Margin="12">
+        <!-- настройки новой партии -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource PanelBackground}" CornerRadius="8" Padding="10">
+            <WrapPanel VerticalAlignment="Center">
+                <TextBlock Text="Сложность:" Margin="0,0,6,0" />
+                <ComboBox Width="110" ItemsSource="{Binding Difficulties}" SelectedValue="{Binding SelectedDifficulty}"
+                          SelectedValuePath="Value" DisplayMemberPath="Title" VerticalContentAlignment="Center" />
+                <Button Style="{StaticResource ToolButton}" Margin="14,0,4,0" Content="Новая игра" Command="{Binding NewGameCommand}" ToolTip="Ctrl+N" />
+            </WrapPanel>
+        </Border>
+
+        <!-- ходы, время, подсказка -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource PanelBackground}" CornerRadius="8" Padding="10" Margin="0,8,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding MoveCount, StringFormat=Ходов: {0}}" Margin="0,0,16,0" />
+                    <TextBlock Text="{Binding ElapsedText, StringFormat=Время: {0}}" Margin="0,0,16,0" />
+                    <TextBlock Text="{Binding LitCount, StringFormat=Горит: {0}}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Style="{StaticResource ToolButton}" Content="↶ Отменить" Command="{Binding UndoCommand}" ToolTip="Ctrl+Z" />
+                    <Button Style="{StaticResource ToolButton}" Content="💡 Подсказка" Command="{Binding HintCommand}" ToolTip="Ctrl+H" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TextBlock DockPanel.Dock="Bottom" Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="18" FontWeight="SemiBold"
+                   Text="{Binding StatusText}" />
+
+        <!-- поле -->
+        <Viewbox Margin="0,12,0,0" Stretch="Uniform">
+            <ItemsControl ItemsSource="{Binding Cells}" Width="500" Height="500">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="{Binding DataContext.Size, RelativeSource={RelativeSource AncestorType=Window}}"
+                                     Columns="{Binding DataContext.Size, RelativeSource={RelativeSource AncestorType=Window}}" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type vm:CellViewModel}">
+                        <Button Style="{StaticResource LightButton}" Command="{Binding PressCommand}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Viewbox>
+    </DockPanel>
+</Window>

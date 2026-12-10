@@ -1,0 +1,25 @@
+<Window x:Class="LightsOutGame.Wpf.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lights Out — вход" Width="380" Height="460"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="{StaticResource WindowBackground}"
+        FocusManager.FocusedElement="{Binding ElementName=NameBox}">
+    <DockPanel Margin="16">
+        <TextBlock DockPanel.Dock="Top" Text="Кто играет?" FontSize="20" FontWeight="SemiBold" />
+        <TextBlock DockPanel.Dock="Top" Margin="0,6,0,10" Opacity="0.75" TextWrapping="Wrap" FontSize="13"
+                   Text="Введите имя. Новый игрок будет создан на сервере, а у знакомого продолжится его последняя партия." />
+        <TextBox x:Name="NameBox" DockPanel.Dock="Top" FontSize="16" Padding="4"
+                 Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" MaxLength="50" />
+        <TextBlock DockPanel.Dock="Top" Foreground="#FF8A80" FontSize="13" Margin="0,4,0,0" Text="{Binding Error}" />
+
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Style="{StaticResource ToolButton}" Content="Удалить игрока" Command="{Binding DeleteCommand}" />
+            <Button Style="{StaticResource ToolButton}" Content="Играть" IsDefault="True" Click="LoginButton_Click" />
+        </StackPanel>
+
+        <TextBlock DockPanel.Dock="Top" Margin="0,10,0,4" Text="Игроки на сервере:" FontSize="13" />
+        <ListBox ItemsSource="{Binding Players}" SelectedItem="{Binding SelectedPlayer}" DisplayMemberPath="Name"
+                 MouseDoubleClick="PlayersList_MouseDoubleClick" FontSize="14" />
+    </DockPanel>
+</Window>

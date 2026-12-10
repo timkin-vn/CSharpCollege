@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 
 namespace GraphEditor.Business.Models
 {
@@ -11,5 +7,10 @@ namespace GraphEditor.Business.Models
         public IList<RectangleModel> Rectangles { get; set; } = new List<RectangleModel>();
 
         public RectangleModel SelectedRectangle { get; set; }
+
+        public IList<RectangleModel> SelectedRectangles { get; set; } = new List<RectangleModel>();
+
+        /// <summary>Рамка выделения, пока пользователь тянет мышью по пустому месту; иначе null.</summary>
+        public RectangleModel SelectionFrame { get; set; }
     }
 }
