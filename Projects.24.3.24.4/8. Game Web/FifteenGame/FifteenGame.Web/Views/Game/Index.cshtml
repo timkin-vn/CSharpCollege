@@ -5,57 +5,364 @@
     bool isGameOver = (bool?)ViewBag.IsGameOver ?? false;
 }
 
-<main>
-    <h2>Игра 15</h2>
+<style>
+    .fg-wrap {
+        max-width: 780px;
+        margin: 0 auto;
+    }
+
+    .fg-board {
+        display: grid;
+        grid-template-columns: repeat(4, 120px);
+        grid-template-rows: repeat(4, 120px);
+        gap: 8px;
+        background: #2c3e50;
+        padding: 12px;
+        border-radius: 14px;
+        width: fit-content;
+        margin: 16px auto;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    }
+
+    .fg-cell {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        display: block;
+        border-radius: 10px;
+        overflow: hidden;
+        text-decoration: none;
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .fg-cell-movable:hover {
+        transform: scale(1.04);
+        box-shadow: 0 0 0 3px #ffc107;
+    }
+
+    .fg-cell.show-hint {
+        box-shadow: 0 0 0 4px #00e676, 0 0 18px #00e676;
+        animation: fgPulse 0.9s infinite alternate;
+    }
+
+    @@keyframes fgPulse {
+        from { transform: scale(1); }
+        to { transform: scale(1.05); }
+    }
+
+    .fg-tile-img {
+        width: 120px;
+        height: 120px;
+        display: block;
+    }
+
+    .fg-tile-photo {
+        display: none;
+        width: 120px;
+        height: 120px;
+        background-size: 480px 480px;
+        background-repeat: no-repeat;
+        position: relative;
+    }
+
+    .fg-tile-photo-badge {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        background: rgba(0, 0, 0, 0.65);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 1px 6px;
+        border-radius: 6px;
+    }
+
+    .fg-board.photo-mode .fg-tile-img { display: none; }
+    .fg-board.photo-mode .fg-tile-photo { display: block; }
+
+    #confettiCanvas {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9999;
+    }
+</style>
+
+<canvas id="confettiCanvas"></canvas>
+
+<main class="fg-wrap">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <h2 class="m-0">Игра 15</h2>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+            <span>Ходы: <b id="movesVal">@Model.MoveCount</b></span>
+            <span>Время: <b id="timerVal">00:00</b></span>
+            <span>На месте: <b>@Model.CorrectCount/15</b></span>
+        </div>
+    </div>
+
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <div class="btn-group btn-group-sm" role="group">
+            <a class="btn @(Model.Difficulty == "easy" ? "btn-primary" : "btn-outline-primary")" href="@Url.Action("Index", "Game", new { difficulty = "easy" })">Лёгкая</a>
+            <a class="btn @(Model.Difficulty == "medium" ? "btn-primary" : "btn-outline-primary")" href="@Url.Action("Index", "Game", new { difficulty = "medium" })">Средняя</a>
+            <a class="btn @(Model.Difficulty == "classic" ? "btn-primary" : "btn-outline-primary")" href="@Url.Action("Index", "Game", new { difficulty = "classic" })">Классика</a>
+        </div>
+
+        <button type="button" id="hintBtn" class="btn btn-sm btn-warning">Подсказка</button>
+        <button type="button" id="soundBtn" class="btn btn-sm btn-outline-secondary">Звук: ВКЛ</button>
+
+        <label class="btn btn-sm btn-outline-success m-0">
+            Своё фото-пазл
+            <input type="file" id="photoUpload" accept="image/*" hidden />
+        </label>
+        <button type="button" id="resetPhotoBtn" class="btn btn-sm btn-outline-danger" style="display:none;">Убрать фото</button>
+    </div>
 
     @if (isGameOver)
     {
-        <h2 class="text-danger">Поздравляем! Игра завершена</h2>
-
-        <div>
-            @Html.ActionLink("Повторить", "Index", new {}, new { @class = "btn btn-success" })
+        <div class="alert alert-success text-center">
+            <h4 class="mb-2">Поздравляем! Пазл собран за @Model.MoveCount ходов!</h4>
+            @Html.ActionLink("Сыграть ещё", "Index", "Game", new { difficulty = Model.Difficulty }, new { @class = "btn btn-success" })
         </div>
     }
 
-    <div class="container">
+    <div class="fg-board" id="fgBoard">
         @for (int row = 0; row < Model.RowCount; row++)
         {
-            <div class="row">
-                <div class="col-2"></div>
-
-                @for (int column = 0; column < Model.ColumnCount; column++)
+            for (int column = 0; column < Model.ColumnCount; column++)
+            {
+                var cell = Model.Cells[row, column];
+                if (cell.IsEmpty)
                 {
-                    if (Model.Cells[row, column].IsEmpty)
-                    {
-                        <div class="col-2"></div>
-                        continue;
-                    }
+                    <div class="fg-cell"></div>
+                    continue;
+                }
 
-                    if (isGameOver || Model.Cells[row, column].Direction == FifteenGame.Business.Models.MoveDirection.None)
-                    {
-                        @*<div class="col-2 d-grid p-2 text-center">
-                            <div class="btn btn-success fs-3">@Model.Cells[row, column].Text</div>
-                        </div>*@
+                var posX = -cell.TargetColumn * 120;
+                var posY = -cell.TargetRow * 120;
+                var hintAttr = cell.IsHint ? "data-hint=true" : "";
 
-                        <div class="col-2 d-grid p-2 text-center">
-                            <img src="@Url.Content($"~/Content/img/{@Model.Cells[row, column].Text}.png")"
-                                 style="width: 150px; height: 150px; display: block; margin: auto;"/>
+                if (isGameOver || cell.Direction == FifteenGame.Business.Models.MoveDirection.None)
+                {
+                    <div class="fg-cell" @hintAttr>
+                        <img class="fg-tile-img" src="@Url.Content($"~/Content/img/{cell.Text}.png")" alt="@cell.Text" />
+                        <div class="fg-tile-photo" style="background-position: @(posX)px @(posY)px;">
+                            <span class="fg-tile-photo-badge">@cell.Text</span>
                         </div>
-
-                        continue;
-                    }
-
-                    <div class="col-2 d-grid p-2 text-center">
-                        @*@Html.ActionLink(Model.Cells[row, column].Text, "MakeMove",
-                            new { directionText = Model.Cells[row, column].DirectionText }, new { @class = "btn btn-success fs-3" })*@
-
-                        <a href="@Url.Action("MakeMove", "Game", new { directionText = Model.Cells[row, column].DirectionText })">
-                            <img src="@Url.Content($"~/Content/img/{@Model.Cells[row, column].Text}.png")"
-                                 style="width: 150px; height: 150px; display: block; margin: auto;" />
-                        </a>
                     </div>
                 }
-            </div>
+                else
+                {
+                    <a class="fg-cell fg-cell-movable" @hintAttr
+                       href="@Url.Action("MakeMove", "Game", new { directionText = cell.DirectionText })"
+                       onclick="playMoveSound()">
+                        <img class="fg-tile-img" src="@Url.Content($"~/Content/img/{cell.Text}.png")" alt="@cell.Text" />
+                        <div class="fg-tile-photo" style="background-position: @(posX)px @(posY)px;">
+                            <span class="fg-tile-photo-badge">@cell.Text</span>
+                        </div>
+                    </a>
+                }
+            }
         }
     </div>
+
+    <div class="card mt-3">
+        <div class="card-body py-2">
+            <h6 class="card-title mb-2">Топ-5 рекордов (в браузере)</h6>
+            <ol id="leaderboardList" class="mb-0 small"></ol>
+        </div>
+    </div>
 </main>
+
+<script>
+    var isNewGame = @(Model.IsNewGame ? "true" : "false");
+    var isGameOver = @(isGameOver ? "true" : "false");
+    var currentMoves = @Model.MoveCount;
+    var currentDifficulty = '@Model.Difficulty';
+
+    // --- Звук через Web Audio API ---
+    var soundEnabled = localStorage.getItem('fg_sound') !== 'off';
+    var soundBtn = document.getElementById('soundBtn');
+    function updateSoundBtn() {
+        soundBtn.textContent = soundEnabled ? 'Звук: ВКЛ' : 'Звук: ВЫКЛ';
+    }
+    updateSoundBtn();
+    soundBtn.addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        localStorage.setItem('fg_sound', soundEnabled ? 'on' : 'off');
+        updateSoundBtn();
+    });
+
+    function playTone(freq, duration) {
+        if (!soundEnabled) return;
+        try {
+            var ctx = new (window.AudioContext || window.webkitAudioContext)();
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.08, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + duration);
+        } catch (e) { }
+    }
+
+    function playMoveSound() {
+        playTone(420, 0.08);
+    }
+
+    // --- Живой таймер ---
+    if (isNewGame) {
+        sessionStorage.setItem('fg_start_ts', Date.now().toString());
+    }
+    var startTs = parseInt(sessionStorage.getItem('fg_start_ts') || Date.now().toString(), 10);
+    var timerEl = document.getElementById('timerVal');
+
+    function formatTime(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function updateTimer() {
+        var sec = Math.max(0, Math.floor((Date.now() - startTs) / 1000));
+        timerEl.textContent = formatTime(sec);
+        return sec;
+    }
+
+    var finalSec = updateTimer();
+    if (!isGameOver) {
+        setInterval(updateTimer, 1000);
+    }
+
+    // --- Подсказка ---
+    document.getElementById('hintBtn').addEventListener('click', function () {
+        var hintCell = document.querySelector('[data-hint="true"]');
+        if (hintCell) {
+            hintCell.classList.add('show-hint');
+            playTone(660, 0.12);
+        }
+    });
+
+    // --- Своё фото-пазл ---
+    var board = document.getElementById('fgBoard');
+    var photoUpload = document.getElementById('photoUpload');
+    var resetPhotoBtn = document.getElementById('resetPhotoBtn');
+
+    function applyPhoto(dataUrl) {
+        var tiles = document.querySelectorAll('.fg-tile-photo');
+        for (var i = 0; i < tiles.length; i++) {
+            tiles[i].style.backgroundImage = 'url("' + dataUrl + '")';
+        }
+        board.classList.add('photo-mode');
+        resetPhotoBtn.style.display = 'inline-block';
+    }
+
+    var savedPhoto = sessionStorage.getItem('fg_custom_photo');
+    if (savedPhoto) {
+        applyPhoto(savedPhoto);
+    }
+
+    photoUpload.addEventListener('change', function (e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+            try {
+                sessionStorage.setItem('fg_custom_photo', ev.target.result);
+            } catch (err) { }
+            applyPhoto(ev.target.result);
+        };
+        reader.readAsDataURL(file);
+    });
+
+    resetPhotoBtn.addEventListener('click', function () {
+        sessionStorage.removeItem('fg_custom_photo');
+        board.classList.remove('photo-mode');
+        resetPhotoBtn.style.display = 'none';
+    });
+
+    // --- Таблица рекордов ---
+    function loadLeaderboard() {
+        var list = JSON.parse(localStorage.getItem('fg_leaderboard') || '[]');
+        var ol = document.getElementById('leaderboardList');
+        ol.innerHTML = '';
+        if (list.length === 0) {
+            ol.innerHTML = '<li class="text-muted">Пока нет завершённых игр</li>';
+            return;
+        }
+        for (var i = 0; i < list.length; i++) {
+            var li = document.createElement('li');
+            li.textContent = list[i].moves + ' ходов — ' + formatTime(list[i].sec) + ' (' + list[i].diff + ')';
+            ol.appendChild(li);
+        }
+    }
+
+    if (isGameOver) {
+        playTone(523, 0.15);
+        setTimeout(function () { playTone(659, 0.15); }, 150);
+        setTimeout(function () { playTone(784, 0.3); }, 300);
+
+        var lb = JSON.parse(localStorage.getItem('fg_leaderboard') || '[]');
+        lb.push({ moves: currentMoves, sec: finalSec, diff: currentDifficulty });
+        lb.sort(function (a, b) { return a.moves - b.moves || a.sec - b.sec; });
+        lb = lb.slice(0, 5);
+        localStorage.setItem('fg_leaderboard', JSON.stringify(lb));
+        launchConfetti();
+    }
+    loadLeaderboard();
+
+    // --- Конфетти ---
+    function launchConfetti() {
+        var canvas = document.getElementById('confettiCanvas');
+        var ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        var pieces = [];
+        var colors = ['#ff5252', '#ffca28', '#00e676', '#40c4ff', '#e040fb'];
+        for (var i = 0; i < 120; i++) {
+            pieces.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * -canvas.height,
+                w: 8 + Math.random() * 6,
+                h: 6 + Math.random() * 6,
+                vy: 3 + Math.random() * 4,
+                vx: (Math.random() - 0.5) * 3,
+                color: colors[i % colors.length]
+            });
+        }
+        var frames = 0;
+        function step() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (var i = 0; i < pieces.length; i++) {
+                var p = pieces[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                ctx.fillStyle = p.color;
+                ctx.fillRect(p.x, p.y, p.w, p.h);
+            }
+            if (++frames < 180) requestAnimationFrame(step);
+            else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        step();
+    }
+
+    // --- Клавиатура ---
+    var moveUrls = {
+        Left: '@Url.Action("MakeMove", "Game", new { directionText = "Left" })',
+        Right: '@Url.Action("MakeMove", "Game", new { directionText = "Right" })',
+        Up: '@Url.Action("MakeMove", "Game", new { directionText = "Up" })',
+        Down: '@Url.Action("MakeMove", "Game", new { directionText = "Down" })'
+    };
+    document.addEventListener('keydown', function (e) {
+        if (isGameOver) return;
+        switch (e.key) {
+            case 'ArrowLeft': case 'a': case 'A': e.preventDefault(); playMoveSound(); window.location.href = moveUrls.Left; break;
+            case 'ArrowRight': case 'd': case 'D': e.preventDefault(); playMoveSound(); window.location.href = moveUrls.Right; break;
+            case 'ArrowUp': case 'w': case 'W': e.preventDefault(); playMoveSound(); window.location.href = moveUrls.Up; break;
+            case 'ArrowDown': case 's': case 'S': e.preventDefault(); playMoveSound(); window.location.href = moveUrls.Down; break;
+        }
+    });
+</script>

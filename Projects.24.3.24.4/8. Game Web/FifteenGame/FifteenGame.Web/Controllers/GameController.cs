@@ -2,9 +2,6 @@
 using FifteenGame.Business.Services;
 using FifteenGame.Web.Models;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 namespace FifteenGame.Web.Controllers
@@ -14,13 +11,18 @@ namespace FifteenGame.Web.Controllers
         private readonly GameService _service = new GameService();
 
         // GET: Game
-        public ActionResult Index()
+        public ActionResult Index(string difficulty = "classic")
         {
             var model = GetGameModel();
-            _service.Shuffle(model);
+            int steps = difficulty == "easy" ? 12 : difficulty == "medium" ? 45 : 1000;
+            _service.Shuffle(model, steps);
             SaveGameModel(model);
+            Session["MoveCount"] = 0;
+            Session["Difficulty"] = difficulty;
 
-            return View(ToViewModel(model));
+            var vm = ToViewModel(model);
+            vm.IsNewGame = true;
+            return View(vm);
         }
 
         public ActionResult MakeMove(string directionText)
@@ -28,12 +30,16 @@ namespace FifteenGame.Web.Controllers
             var model = GetGameModel();
             if (Enum.TryParse<MoveDirection>(directionText, out var direction))
             {
-                _service.MakeMove(model, direction);
-                SaveGameModel(model);
-
-                if (_service.IsGameOver(model))
+                if (_service.MakeMove(model, direction))
                 {
-                    ViewBag.IsGameOver = true;
+                    SaveGameModel(model);
+                    int moves = GetMoveCount() + 1;
+                    Session["MoveCount"] = moves;
+
+                    if (_service.IsGameOver(model))
+                    {
+                        ViewBag.IsGameOver = true;
+                    }
                 }
             }
 
@@ -42,7 +48,7 @@ namespace FifteenGame.Web.Controllers
 
         private GameModel GetGameModel()
         {
-            if (Session.IsNewSession)
+            if (Session["GameModel"] == null)
             {
                 Session["GameModel"] = new GameModel();
             }
@@ -55,41 +61,85 @@ namespace FifteenGame.Web.Controllers
             Session["GameModel"] = model;
         }
 
+        private int GetMoveCount()
+        {
+            return Session["MoveCount"] is int count ? count : 0;
+        }
+
         private GameViewModel ToViewModel(GameModel model)
         {
-            var result = new GameViewModel();
+            var result = new GameViewModel
+            {
+                MoveCount = GetMoveCount(),
+                Difficulty = Session["Difficulty"] as string ?? "classic",
+            };
+
+            int correct = 0;
 
             for (int row = 0; row < GameModel.RowCount; row++)
             {
                 for (int column = 0; column < GameModel.ColumnCount; column++)
                 {
+                    int val = model[row, column];
+                    bool isEmpty = val == GameModel.FreeCellValue;
+                    bool isCorrect = !isEmpty && val == row * GameModel.ColumnCount + column + 1;
+                    if (isCorrect)
+                    {
+                        correct++;
+                    }
+
                     result.Cells[row, column] = new CellViewModel
                     {
-                        Value = model[row, column],
+                        Value = val,
                         Direction = MoveDirection.None,
-                        IsEmpty = model[row, column] == GameModel.FreeCellValue,
+                        IsEmpty = isEmpty,
+                        IsCorrect = isCorrect,
                     };
+                }
+            }
+
+            result.CorrectCount = correct;
+
+            int bestScore = int.MaxValue;
+            CellViewModel bestCell = null;
+
+            void CheckCandidate(int r, int c, MoveDirection dir)
+            {
+                var cell = result.Cells[r, c];
+                cell.Direction = dir;
+                int distBefore = Math.Abs(r - cell.TargetRow) + Math.Abs(c - cell.TargetColumn);
+                int distAfter = Math.Abs(model.FreeCellRow - cell.TargetRow) + Math.Abs(model.FreeCellColumn - cell.TargetColumn);
+                int delta = distAfter - distBefore;
+                if (delta < bestScore)
+                {
+                    bestScore = delta;
+                    bestCell = cell;
                 }
             }
 
             if (model.FreeCellColumn > 0)
             {
-                result.Cells[model.FreeCellRow, model.FreeCellColumn - 1].Direction = MoveDirection.Right;
+                CheckCandidate(model.FreeCellRow, model.FreeCellColumn - 1, MoveDirection.Right);
             }
 
             if (model.FreeCellColumn < GameModel.ColumnCount - 1)
             {
-                result.Cells[model.FreeCellRow, model.FreeCellColumn + 1].Direction = MoveDirection.Left;
+                CheckCandidate(model.FreeCellRow, model.FreeCellColumn + 1, MoveDirection.Left);
             }
 
             if (model.FreeCellRow > 0)
             {
-                result.Cells[model.FreeCellRow - 1, model.FreeCellColumn].Direction = MoveDirection.Down;
+                CheckCandidate(model.FreeCellRow - 1, model.FreeCellColumn, MoveDirection.Down);
             }
 
             if (model.FreeCellRow < GameModel.RowCount - 1)
             {
-                result.Cells[model.FreeCellRow + 1, model.FreeCellColumn].Direction = MoveDirection.Up;
+                CheckCandidate(model.FreeCellRow + 1, model.FreeCellColumn, MoveDirection.Up);
+            }
+
+            if (bestCell != null)
+            {
+                bestCell.IsHint = true;
             }
 
             return result;

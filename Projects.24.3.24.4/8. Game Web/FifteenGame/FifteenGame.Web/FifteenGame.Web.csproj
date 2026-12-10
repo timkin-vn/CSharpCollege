@@ -258,7 +258,7 @@
     <Content Include="Scripts\jquery-3.7.0.min.map" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\7. Game WPF\FifteenGame\FifteenGame.Business\FifteenGame.Business.csproj">
+    <ProjectReference Include="..\FifteenGame.Business\FifteenGame.Business.csproj">
       <Project>{445a0b3c-c111-42be-8c02-031212179002}</Project>
       <Name>FifteenGame.Business</Name>
     </ProjectReference>
