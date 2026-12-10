@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Drawing.App", "Drawing.App\Drawing.App.csproj", "{A5D5A867-D731-41A6-8E5C-F911981470A3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Drawing.Core", "Drawing.Core\Drawing.Core.csproj", "{DAB94A3D-A382-4EB0-9C1C-9C0510E9F30B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A5D5A867-D731-41A6-8E5C-F911981470A3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A5D5A867-D731-41A6-8E5C-F911981470A3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A5D5A867-D731-41A6-8E5C-F911981470A3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A5D5A867-D731-41A6-8E5C-F911981470A3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DAB94A3D-A382-4EB0-9C1C-9C0510E9F30B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DAB94A3D-A382-4EB0-9C1C-9C0510E9F30B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DAB94A3D-A382-4EB0-9C1C-9C0510E9F30B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DAB94A3D-A382-4EB0-9C1C-9C0510E9F30B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
