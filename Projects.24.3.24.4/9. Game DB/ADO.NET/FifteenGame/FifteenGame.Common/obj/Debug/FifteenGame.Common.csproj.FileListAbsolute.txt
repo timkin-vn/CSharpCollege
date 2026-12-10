@@ -1,0 +1,9 @@
+C:\Users\maxim\Downloads\9. Game DB_fixed2\9. Game DB\ADO.NET\FifteenGame\FifteenGame.Common\bin\Debug\FifteenGame.Common.dll
+C:\Users\maxim\Downloads\9. Game DB_fixed2\9. Game DB\ADO.NET\FifteenGame\FifteenGame.Common\bin\Debug\FifteenGame.Common.pdb
+C:\Users\maxim\Downloads\9. Game DB_fixed2\9. Game DB\ADO.NET\FifteenGame\FifteenGame.Common\bin\Debug\Ninject.dll
+C:\Users\maxim\Downloads\9. Game DB_fixed2\9. Game DB\ADO.NET\FifteenGame\FifteenGame.Common\bin\Debug\Ninject.xml
+C:\Users\maxim\Downloads\9. Game DB_fixed2\9. Game DB\ADO.NET\FifteenGame\FifteenGame.Common\obj\Debug\FifteenGame.Common.csproj.AssemblyReference.cache
+C:\Users\maxim\Downloads\9. Game DB_fixed2\9. Game DB\ADO.NET\FifteenGame\FifteenGame.Common\obj\Debug\FifteenGame.Common.csproj.CoreCompileInputs.cache
+C:\Users\maxim\Downloads\9. Game DB_fixed2\9. Game DB\ADO.NET\FifteenGame\FifteenGame.Common\obj\Debug\FifteenG.8F38DF4D.Up2Date
+C:\Users\maxim\Downloads\9. Game DB_fixed2\9. Game DB\ADO.NET\FifteenGame\FifteenGame.Common\obj\Debug\FifteenGame.Common.dll
+C:\Users\maxim\Downloads\9. Game DB_fixed2\9. Game DB\ADO.NET\FifteenGame\FifteenGame.Common\obj\Debug\FifteenGame.Common.pdb
