@@ -1,0 +1,25 @@
+name: fifteen-game
+
+services:
+  postgres:
+    image: postgres:17
+    command: ["postgres", "-c", "hba_file=/etc/postgresql/fifteen-hba.conf"]
+    environment:
+      POSTGRES_USER: fifteen_admin
+      POSTGRES_DB: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/10-initialize.sql:/docker-entrypoint-initdb.d/10-initialize.sql:ro
+      - ./docker/pg_hba.conf:/etc/postgresql/fifteen-hba.conf:ro
+      - ./fifteen-empty.sql:/opt/fifteen/fifteen-empty.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "psql -X -w -h 127.0.0.1 -U fifteen_dev -d fifteen_server -Atq -c 'SELECT 1'"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  postgres-data:

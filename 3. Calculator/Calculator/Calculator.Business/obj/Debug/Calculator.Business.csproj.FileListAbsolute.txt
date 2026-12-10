@@ -1,0 +1,6 @@
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\3. Calculator\Calculator\Calculator.Business\bin\Debug\Calculator.Business.dll
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\3. Calculator\Calculator\Calculator.Business\bin\Debug\Calculator.Business.pdb
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\3. Calculator\Calculator\Calculator.Business\obj\Debug\Calculator.Business.csproj.AssemblyReference.cache
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\3. Calculator\Calculator\Calculator.Business\obj\Debug\Calculator.Business.csproj.CoreCompileInputs.cache
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\3. Calculator\Calculator\Calculator.Business\obj\Debug\Calculator.Business.dll
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\3. Calculator\Calculator\Calculator.Business\obj\Debug\Calculator.Business.pdb

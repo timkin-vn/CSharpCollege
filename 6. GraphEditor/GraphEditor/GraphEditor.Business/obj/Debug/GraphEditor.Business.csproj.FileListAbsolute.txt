@@ -1,0 +1,6 @@
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\6. GraphEditor\GraphEditor\GraphEditor.Business\bin\Debug\GraphEditor.Business.dll
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\6. GraphEditor\GraphEditor\GraphEditor.Business\bin\Debug\GraphEditor.Business.pdb
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\6. GraphEditor\GraphEditor\GraphEditor.Business\obj\Debug\GraphEditor.Business.csproj.AssemblyReference.cache
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\6. GraphEditor\GraphEditor\GraphEditor.Business\obj\Debug\GraphEditor.Business.csproj.CoreCompileInputs.cache
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\6. GraphEditor\GraphEditor\GraphEditor.Business\obj\Debug\GraphEditor.Business.dll
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\6. GraphEditor\GraphEditor\GraphEditor.Business\obj\Debug\GraphEditor.Business.pdb

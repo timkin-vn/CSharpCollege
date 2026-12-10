@@ -1,0 +1,99 @@
+@model FifteenGame.Web.Models.GameViewModel
+@using FifteenGame.Business.Models
+
+@{
+    ViewBag.Title = "15 Puzzle";
+    bool finished = (bool)ViewBag.Finished;
+    string picture = Url.Content("~/Content/PuzzleImages/Image" + (int)ViewBag.PictureNumber + ".jpg");
+}
+
+<style>
+    .puzzle-board {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 2px;
+        width: 100%;
+        max-width: 32rem;
+    }
+
+    .puzzle-piece {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        border: 0;
+        padding: 0;
+        background-color: #e9ecef;
+        background-size: 400% 400%;
+        background-repeat: no-repeat;
+    }
+
+    button.puzzle-piece:hover:enabled, button.puzzle-piece:focus-visible {
+        outline: 2px solid #0d6efd;
+        outline-offset: -2px;
+    }
+</style>
+
+<main class="container">
+    <h2>15 Puzzle</h2>
+    <p role="status"><span id="puzzle-status">@ViewBag.Status</span> Moves: @ViewBag.MoveCount / @ViewBag.MoveLimit</p>
+    <p>Time remaining: <strong id="puzzle-countdown" role="timer" data-seconds="@ViewBag.SecondsRemaining">@ViewBag.Countdown</strong></p>
+    @using (Html.BeginForm("NewGame", "Game", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-primary mb-3">New game</button>
+    }
+
+    <div class="puzzle-board">
+        @for (int row = 0; row < Model.RowCount; row++)
+        {
+            for (int column = 0; column < Model.ColumnCount; column++)
+            {
+                var cell = Model.Cells[row, column];
+                var tile = cell.Value - 1;
+                var x = (tile % 4) * 100 / 3;
+                var y = (tile / 4) * 100 / 3;
+                var tileStyle = "background-image:url('" + picture + "');background-position:" + x + "% " + y + "%";
+                if (cell.IsEmpty)
+                {
+                    <div class="puzzle-piece" aria-label="Empty cell"></div>
+                }
+                else if (finished || cell.Direction == MoveDirection.None)
+                {
+                    <div class="puzzle-piece" style="@tileStyle" role="img" aria-label="Picture tile @cell.Text"></div>
+                }
+                else
+                {
+                    using (Html.BeginForm("MakeMove", "Game", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="directionText" value="@cell.DirectionText" />
+                        <input type="hidden" name="moveCount" value="@ViewBag.MoveCount" />
+                        <input type="hidden" name="round" value="@ViewBag.Round" />
+                        <button class="puzzle-piece" style="@tileStyle" type="submit" aria-label="Move picture tile @cell.Text"></button>
+                    }
+                }
+            }
+        }
+    </div>
+</main>
+
+@if (!finished)
+{
+    <script>
+        (() => {
+            const countdown = document.getElementById('puzzle-countdown');
+            const deadline = performance.now() + Number(countdown.dataset.seconds) * 1000;
+            const timer = setInterval(() => {
+                const seconds = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
+                const minutesText = String(Math.floor(seconds / 60)).padStart(2, '0');
+                const secondsText = String(seconds % 60).padStart(2, '0');
+                countdown.textContent = minutesText + ':' + secondsText;
+                if (seconds === 0) {
+                    clearInterval(timer);
+                    document.getElementById('puzzle-status').textContent = 'You lost. Time is up.';
+                    document.querySelectorAll('.puzzle-board button').forEach(button => button.disabled = true);
+                }
+            }, 200);
+        })();
+    </script>
+}

@@ -1,0 +1,10 @@
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\2. Drawing\Drawing\Drawing\bin\Debug\Drawing.exe.config
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\2. Drawing\Drawing\Drawing\bin\Debug\Drawing.exe
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\2. Drawing\Drawing\Drawing\bin\Debug\Drawing.pdb
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.csproj.AssemblyReference.cache
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.DrawingForm.resources
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.Properties.Resources.resources
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.csproj.GenerateResource.cache
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.csproj.CoreCompileInputs.cache
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.exe
+C:\Users\Даша\Desktop\dz\1\Projects.24.3.24.4\2. Drawing\Drawing\Drawing\obj\Debug\Drawing.pdb
