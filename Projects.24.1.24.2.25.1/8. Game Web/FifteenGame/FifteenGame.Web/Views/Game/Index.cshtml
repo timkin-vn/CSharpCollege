@@ -1,0 +1,76 @@
+﻿@model FifteenGame.Web.Models.GameViewModel
+
+@{
+    ViewBag.Title = "Сигнал";
+}
+
+<style>
+    .signal-page { color: #f4f8ff; max-width: 720px; margin: 20px auto; text-align: center; }
+    .signal-page h2 { font-weight: 700; letter-spacing: 3px; }
+    .signal-help { color: #a3b4cb; margin-bottom: 22px; }
+    .signal-board { border-collapse: collapse; margin: 0 auto; }
+    .signal-board td { padding: 0; }
+    .signal-cell {
+        align-items: center; background: #1b273b; border: 2px solid #4c6581; border-radius: 8px;
+        box-sizing: border-box; color: #145b53; display: flex; font-size: 24px; font-weight: 700;
+        height: 78px; justify-content: center; margin: 5px; position: relative; text-decoration: none; width: 78px;
+    }
+    .signal-cell:hover { filter: brightness(1.16); }
+    .signal-cell.lit { background: #30d3b0; }
+    .signal-cell.relay { border-color: #ffc34f; }
+    .signal-cell.relay::after { color: #ffc34f; content: "◆"; font-size: 12px; position: absolute; right: 5px; top: 2px; }
+    .signal-status { font-weight: 600; margin-top: 20px; }
+    .signal-moves { color: #30d3b0; margin: 8px 0 18px; }
+</style>
+
+<main class="signal-page">
+    <h2>СИГНАЛ</h2>
+    <p class="signal-help">Погасите все клетки. Обычная клетка переключает крест, золотой ретранслятор — квадрат 3×3.</p>
+
+    @if (Model.IsWon)
+    {
+        <p class="signal-status text-success">Сигнал восстановлен — победа!</p>
+    }
+    else if (Model.IsLost)
+    {
+        <p class="signal-status text-danger">Ходы закончились. Попробуйте ещё раз.</p>
+    }
+    else
+    {
+        <p class="signal-status">Погасите все клетки за ограниченное число ходов.</p>
+    }
+
+    <p class="signal-moves">Ходы: @Model.MovesUsed / @Model.MoveLimit</p>
+
+    <table class="signal-board">
+        <tbody>
+            @for (int row = 0; row < Model.RowCount; row++)
+            {
+                <tr>
+                    @for (int column = 0; column < Model.ColumnCount; column++)
+                    {
+                        var cell = Model.Cells[row, column];
+                        var cellClass = "signal-cell";
+                        if (cell.IsLit) { cellClass += " lit"; }
+                        if (cell.IsRelay) { cellClass += " relay"; }
+
+                        <td>
+                            @if (Model.IsFinished)
+                            {
+                                <span class="@cellClass">@cell.Text</span>
+                            }
+                            else
+                            {
+                                @Html.ActionLink(cell.Text, "MakeMove", "Game", new { row = row, column = column }, new { @class = cellClass })
+                            }
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div style="margin-top: 20px;">
+        @Html.ActionLink("Новая игра", "NewGame", "Game", null, new { @class = "btn btn-success" })
+    </div>
+</main>
