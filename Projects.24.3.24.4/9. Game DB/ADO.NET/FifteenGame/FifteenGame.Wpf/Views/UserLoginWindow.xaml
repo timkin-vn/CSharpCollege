@@ -5,23 +5,29 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:FifteenGame.Wpf.Views" xmlns:viewmodels="clr-namespace:FifteenGame.Wpf.ViewModels"
         mc:Ignorable="d"
-        Title="Вход в систему" Height="150" Width="300" MinHeight="150" MinWidth="300" MaxHeight="150" MaxWidth="300" 
-        Topmost="True" ResizeMode="NoResize" WindowStyle="None">
+        Title="Вход в систему" Height="175" Width="340"
+        ResizeMode="NoResize" WindowStyle="SingleBorderWindow"
+        WindowStartupLocation="CenterScreen" Topmost="True" ShowInTaskbar="True"
+        Loaded="Window_Loaded">
     <Window.DataContext>
         <viewmodels:UserLoginWindowViewModel />
     </Window.DataContext>
-    
-    <Grid>
+
+    <Grid Margin="12">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
-            <RowDefinition />
+            <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0" Text="Имя пользователя:" Margin="5" />
+        <TextBlock Grid.Row="0" Text="Имя пользователя:" FontSize="14" Margin="0,0,0,6" />
 
-        <TextBox Grid.Row="1" Margin="5" Text="{Binding UserName}" />
+        <TextBox x:Name="UserNameBox" Grid.Row="1" Margin="0,0,0,12" Padding="4" FontSize="14"
+                 Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}" />
 
-        <Button Grid.Row="2" Content="OK" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="5" Padding="5" Click="OkButton_Click" />
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+            <Button Content="Отмена" Width="80" Margin="0,0,8,0" Padding="6,4" IsCancel="True" />
+            <Button Content="OK" Width="80" Padding="6,4" IsDefault="True" Click="OkButton_Click" />
+        </StackPanel>
     </Grid>
 </Window>
