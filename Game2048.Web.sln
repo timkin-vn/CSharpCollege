@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Game2048.Web", "Game2048.Web\Game2048.Web.csproj", "{BD008B2E-7CE7-4113-B821-169593433810}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Game2048.Core", "..\Shared\Game2048.Core\Game2048.Core.csproj", "{57957992-3D05-4B27-A539-555586B59355}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BD008B2E-7CE7-4113-B821-169593433810}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BD008B2E-7CE7-4113-B821-169593433810}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BD008B2E-7CE7-4113-B821-169593433810}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BD008B2E-7CE7-4113-B821-169593433810}.Release|Any CPU.Build.0 = Release|Any CPU
+		{57957992-3D05-4B27-A539-555586B59355}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{57957992-3D05-4B27-A539-555586B59355}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{57957992-3D05-4B27-A539-555586B59355}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{57957992-3D05-4B27-A539-555586B59355}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
