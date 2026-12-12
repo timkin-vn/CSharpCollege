@@ -159,7 +159,49 @@ namespace Marketplace.DataAccess.Repositories
 
         public IEnumerable<ProductDto> GetAllProducts()
         {
-            throw new NotImplementedException();
+            var query = """
+                select p."Id",
+                p."Name",
+                p."Description",
+                c."Id" "CategoryId",
+                c."Name" "CategoryName"
+                from "Products" p
+                join "Categories" c on c."Id" = p."CategoryId";
+                """;
+            using (var connection = new NpgsqlConnection(ConnectionString))
+            {
+                connection.Open();
+                var result = new List<ProductDto>();
+                using (var command = new NpgsqlCommand(query, connection)
+                {
+                    CommandType = CommandType.Text
+                })
+                {
+                    using(var reader = command.ExecuteReader())
+                    {
+                        while(reader.Read())
+                        {
+                            result.Add(new ProductDto
+                            {
+                                Id = reader.GetInt32(0),
+                                Name = reader.GetString(1),
+                                Description = reader.GetString(2),
+                                Category = new ProductCategoryDto
+                                {
+                                    Id = reader.GetInt32(3),
+                                    CategoryName = reader.GetString(4),
+                                }
+                            });
+                        }
+                    }
+                }
+                foreach (var product in result)
+                {
+                    product.Prices = GetProductPrices(connection, product.Id);
+                    product.Counts = GetProductCounts(connection, product.Id);
+                }
+                return result;
+            }
         }
 
         public ProductDto GetProductById(int productId)
@@ -221,12 +263,78 @@ namespace Marketplace.DataAccess.Repositories
 
         public IEnumerable<ProductDto> GetProductsByCategory(int categoryId)
         {
-            throw new NotImplementedException();
+            var selectQuery = """
+                select
+                    p."Id" "ProductId",
+                    p."Name" "ProductName",
+                    p."Description",
+                    c."Id" "CategoryId",
+                    c."Name" "CategoryName"
+                from
+                    "Products" p
+                    join "Categories" c on p."CategoryId" = c."Id"
+                where
+                    p."CategoryId" = @categoryId
+                """;
+
+            // TODO: Добавить запросы на извлечение списка цен и списка количества товаров
+
+            using (var connection = new NpgsqlConnection(ConnectionString))
+            {
+                connection.Open();
+                var result = new List<ProductDto>();
+
+                using (var command = new NpgsqlCommand(selectQuery, connection) { CommandType = System.Data.CommandType.Text })
+                {
+                    command.Parameters.AddWithValue("categoryId", categoryId);
+
+                    using (var reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            result.Add(new ProductDto
+                            {
+                                Id = reader.GetInt32(0),
+                                Name = reader.GetString(1),
+                                Description = reader.GetString(2),
+                                Category = new ProductCategoryDto
+                                {
+                                    Id = reader.GetInt32(3),
+                                    CategoryName = reader.GetString(4),
+                                }
+                            });
+                        }
+                    }
+                    foreach(var product in result)
+                    {
+                        product.Counts = GetProductCounts(connection, product.Id);
+                        product.Prices = GetProductPrices(connection, product.Id);
+                    }
+                }
+                return result;
+            }
         }
 
         public ProductCategoryDto UpdateCategory(ProductCategoryDto category)
         {
-            throw new NotImplementedException();
+            var updateQuery = """
+                update "Categories"
+                set "Name" = @name;
+                where "Id" = @id;
+                """;
+            using(var connection = new NpgsqlConnection(ConnectionString))
+            {
+                connection.Open();
+                using(var command = new NpgsqlCommand(updateQuery, connection)
+                {
+                    CommandType = CommandType.Text,
+                })
+                {
+                    command.Parameters.AddWithValue("name", category.CategoryName);
+                    command.Parameters.AddWithValue("id", category.Id);
+                    return command.ExecuteNonQuery() == 1 ? category : null;
+                }
+            }
         }
 
         public bool UpdateProduct(ProductDto productDto)
