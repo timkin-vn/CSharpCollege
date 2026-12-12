@@ -11,19 +11,72 @@ namespace Marketplace.DataAccess.Repositories
 {
     public class ProductRepository : IProductRepository
     {
+        private string ConnectionString = ConnectionStringFactory.GetConnectionString();
         public bool AddProductCount(ProductCountDto productCountDto)
         {
-            throw new NotImplementedException();
+            var insertQuery = """
+                insert into  "ProductCounts" ("ProductId", "Count", "Date", "Reason")
+                values (@productId, @count, @date, @changeReason);
+                """;
+            using(var connection = new NpgsqlConnection(ConnectionString))
+            {
+                connection.Open();
+                using(var command = new NpgsqlCommand(insertQuery, connection)
+                {
+                    CommandType = System.Data.CommandType.Text
+                })
+                {
+                    command.Parameters.AddWithValue("productId", productCountDto.ProductId);
+                    command.Parameters.AddWithValue("count", productCountDto.Count);
+                    command.Parameters.AddWithValue("date", productCountDto.Date);
+                    command.Parameters.AddWithValue("changeRrason", productCountDto.ChangeReason);
+                    return command.ExecuteNonQuery() == 1;
+                }
+            }
         }
 
         public bool AddProductPrice(ProductPriceDto productPriceDto)
         {
-            throw new NotImplementedException();
+            var insertQuery = """
+                insert into "ProductPrices" ("ProductId", "Price", "Date") values (@productId, @price, @date);
+                """;
+            using (var connection = new NpgsqlConnection(ConnectionString))
+            {
+                connection.Open();
+                using (var command = new NpgsqlCommand(insertQuery, connection)
+                {
+                    CommandType = System.Data.CommandType.Text
+                })
+                {
+                    command.Parameters.AddWithValue("productId", productPriceDto.ProductId);
+                    command.Parameters.AddWithValue("price", productPriceDto.Price);
+                    command.Parameters.AddWithValue("date", productPriceDto.Date);
+                    return command.ExecuteNonQuery() == 1;
+                }
+            }
         }
 
         public ProductCategoryDto CreateCategory(ProductCategoryDto category)
         {
-            throw new NotImplementedException();
+            var insertQuery = """
+                insert into "Categories" ("Name") values (@name) returning "Id";
+                """;
+            using(var connection = new NpgsqlConnection(ConnectionString))
+            {
+                connection.Open();
+                using(var command = new NpgsqlCommand(insertQuery, connection)
+                {
+                    CommandType = System.Data.CommandType.Text
+                })
+                {
+                    var insertId = (int)command.ExecuteScalar();
+                    return new ProductCategoryDto
+                    {
+                        Id = insertId,
+                        CategoryName = category.CategoryName
+                    };
+                }
+            }
         }
 
         public int CreateProduct(ProductDto productDto)
@@ -34,7 +87,7 @@ namespace Marketplace.DataAccess.Repositories
                 returning "Id"
                 """;
 
-            using (var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString()))
+            using (var connection = new NpgsqlConnection(ConnectionString))
             {
                 connection.Open();
 
@@ -52,7 +105,21 @@ namespace Marketplace.DataAccess.Repositories
 
         public bool DeleteProduct(int productId)
         {
-            throw new NotImplementedException();
+            var deleteQuery = """
+                delete from "Products" where "Id" = @productId;
+                """;
+            using (var connection = new NpgsqlConnection(ConnectionString))
+            {
+                connection.Open();
+                using(var command = new NpgsqlCommand(deleteQuery, connection)
+                {
+                    CommandType = System.Data.CommandType.Text
+                })
+                {
+                    command.Parameters.AddWithValue("productId", productId);
+                    return command.ExecuteNonQuery() == 1;
+                }
+            }
         }
 
         public IEnumerable<ProductCategoryDto> GetAllCategories()
@@ -65,7 +132,7 @@ namespace Marketplace.DataAccess.Repositories
                     "Categories"
                 """;
 
-            using (var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString()))
+            using (var connection = new NpgsqlConnection(ConnectionString))
             {
                 connection.Open();
                 var result = new List<ProductCategoryDto>();
@@ -112,7 +179,7 @@ namespace Marketplace.DataAccess.Repositories
 
             // TODO: Добавить запросы на извлечение списка цен и списка количества товаров
 
-            using (var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString()))
+            using (var connection = new NpgsqlConnection(ConnectionString))
             {
                 connection.Open();
                 ProductDto result = null;
@@ -163,7 +230,24 @@ namespace Marketplace.DataAccess.Repositories
 
         public bool UpdateProduct(ProductDto productDto)
         {
-            throw new NotImplementedException();
+            var updateQuery = """
+                update "Products" set "Name" = @name, "Description" = @description, "CategoryId" = @categoryId where "Id" = @productId;
+                """;
+            using (var connection = new NpgsqlConnection(ConnectionString))
+            {
+                connection.Open();
+                using (var command = new NpgsqlCommand(updateQuery, connection)
+                {
+                    CommandType = System.Data.CommandType.Text
+                })
+                {
+                    command.Parameters.AddWithValue("name", productDto.Name);
+                    command.Parameters.AddWithValue("description", productDto.Description);
+                    command.Parameters.AddWithValue("categoryId", productDto.Category.Id);
+                    command.Parameters.AddWithValue("productId", productDto.Id);
+                    return command.ExecuteNonQuery() == 1;
+                }
+            }
         }
     }
 }
