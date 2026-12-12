@@ -5,6 +5,7 @@ using Marketplace.DataAccess.Infrastructure;
 using Npgsql;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Text;
 
 namespace Marketplace.DataAccess.Repositories
@@ -211,8 +212,8 @@ namespace Marketplace.DataAccess.Repositories
 
                 // TODO: Добавить выборку списков цен и количества
 
-                result.Counts = new List<ProductCountDto>();
-                result.Prices = new List<ProductPriceDto>();
+                result.Counts = GetProductCounts(connection, productId);
+                result.Prices = GetProductPrices(connection, productId);
 
                 return result;
             }
@@ -248,6 +249,60 @@ namespace Marketplace.DataAccess.Repositories
                     return command.ExecuteNonQuery() == 1;
                 }
             }
+        }
+        private static IEnumerable<ProductCountDto> GetProductCounts(NpgsqlConnection connection, int productId)
+        {
+            var query = """
+                select "Id", "ProductId", "Count", "Date", "Reason" from "ProductCounts" where "ProductId" = @productId;
+                """;
+            var result = new List<ProductCountDto>();
+            using (var command = new NpgsqlCommand(query, connection)
+            {
+                CommandType = System.Data.CommandType.Text
+            })
+            {
+                command.Parameters.AddWithValue("productId", productId);
+                using (var reader = command.ExecuteReader())
+                {
+                    while(reader.Read()) result.Add(
+                        new ProductCountDto { 
+                            Id = reader.GetInt32(0),
+                            ProductId = reader.GetInt32(1),
+                            Count = reader.GetInt32(2),
+                            Date = reader.GetDateTime(3),
+                            ChangeReason = reader.GetString(4)
+                        }
+                    );
+                }
+            }
+            return result;
+        }
+        private static IEnumerable<ProductPriceDto> GetProductPrices(NpgsqlConnection connection, int productId)
+        {
+            var query = """
+                select "Id", "ProductId", "Price", "Date" from "ProductCounts" where "ProductId" = @productId;
+                """;
+            var result = new List<ProductPriceDto>();
+            using (var command = new NpgsqlCommand(query, connection)
+            {
+                CommandType = System.Data.CommandType.Text
+            })
+            {
+                command.Parameters.AddWithValue("productId", productId);
+                using (var reader = command.ExecuteReader())
+                {
+                    while (reader.Read()) result.Add(
+                        new ProductPriceDto
+                        {
+                            Id = reader.GetInt32(0),
+                            ProductId = reader.GetInt32(1),
+                            Price = reader.GetDecimal(2),
+                            Date = reader.GetDateTime(3),   
+                        }
+                    );
+                }
+            }
+            return result;
         }
     }
 }
