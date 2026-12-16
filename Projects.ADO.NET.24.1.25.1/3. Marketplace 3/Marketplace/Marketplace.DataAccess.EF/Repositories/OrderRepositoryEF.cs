@@ -69,7 +69,30 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public IEnumerable<OrderDto> GetOrdersByClientId(int clientId)
         {
-            throw new NotImplementedException();
+            using var context = new MarketplaceContext();
+            var orderQuery = from o in context.Orders
+                             join c in context.Clients on o.ClientId equals c.Id
+                             where c.Id == clientId
+                             select new { Order = o, Client = c, };
+            var ocs = orderQuery;
+            if (ocs == null) return null;
+            var results = from oc in ocs select ToDto(oc.Order, oc.Client);
+            foreach( var result in results )
+            {
+                result.Products = context.OrderProducts.Select(ToDto).ToList();
+                var statusQuery = from os in context.OrderStatuses
+                                  join s in context.Statuses on os.StatusId equals s.Id
+                                  where os.OrderId == result.Id
+                                  orderby os.Date
+                                  select new
+                                  {
+                                      OrderStatus = os,
+                                      Status = s,
+                                  };
+                var orderStatusPairs = statusQuery.ToList();
+                result.Statuses = orderStatusPairs.Select(osp => ToDto(osp.OrderStatus, osp.Status)).ToList();
+            }
+            return results;
         }
 
         public bool UpdateOrder(OrderDto orderDto)
