@@ -38,7 +38,7 @@ namespace Marketplace.DataAccess.Dapper.Repositories
                 """;
             using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
             connection.Open();
-            return (connection.Execute(query, productPriceDto) > 0;
+            return connection.Execute(query, productPriceDto) > 0;
         }
 
         public ProductCategoryDto CreateCategory(ProductCategoryDto category)
