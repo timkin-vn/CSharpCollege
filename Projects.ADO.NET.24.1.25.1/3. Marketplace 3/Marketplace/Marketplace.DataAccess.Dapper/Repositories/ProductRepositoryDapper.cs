@@ -14,17 +14,43 @@ namespace Marketplace.DataAccess.Dapper.Repositories
     {
         public bool AddProductCount(ProductCountDto productCountDto)
         {
-            throw new NotImplementedException();
+            var query = """
+                insert into "ProductCounts" ("ProductId", "Count", "Date", "Reason")
+                values (@ProductId, @Count, @Date, @Reason)
+                on conflict ("ProductId") do update
+                set "Count" = excluded."Count"
+                set "Date" = excluded."Date"
+                set "Reason" = excluded."Reason"
+                """;
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
+            return connection.Execute(query, productCountDto) > 0;
         }
 
         public bool AddProductPrice(ProductPriceDto productPriceDto)
         {
-            throw new NotImplementedException();
+            var query = """
+                insert into "ProductPrices" ("ProductId", "Price", "Date")
+                values (@ProductId, @Price, @Date)
+                on conflict ("ProductId") do update
+                set "Price" = excluded."Price"
+                set "Date" = excluded."Date"
+                """;
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
+            return (connection.Execute(query, productPriceDto) > 0;
         }
 
         public ProductCategoryDto CreateCategory(ProductCategoryDto category)
         {
-            throw new NotImplementedException();
+            var query = """
+                insert into "Categories" ("Name")
+                values (@categoryName)
+                returning "Id", "Name" "CategoryName"
+                """;
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
+            return connection.QuerySingle<ProductCategoryDto>(query, category);
         }
 
         public int CreateProduct(ProductDto productDto)
@@ -44,7 +70,16 @@ namespace Marketplace.DataAccess.Dapper.Repositories
 
         public bool DeleteProduct(int productId)
         {
-            throw new NotImplementedException();
+            var query = """
+                delete from "Products"
+                where "Id" = @productId;
+                """;
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
+            return connection.Execute(query, new
+            {
+                productId
+            }) > 0;
         }
 
         public IEnumerable<ProductCategoryDto> GetAllCategories()
@@ -66,7 +101,20 @@ namespace Marketplace.DataAccess.Dapper.Repositories
 
         public IEnumerable<ProductDto> GetAllProducts()
         {
-            throw new NotImplementedException();
+            var selectQuery = """
+                select
+                    p."Id" "ProductId",
+                    p."Name" "ProductName",
+                    p."Description",
+                    c."Id" "CategoryId",
+                    c."Name" "CategoryName"
+                from
+                    "Products" p
+                    join "Categories" c on p."CategoryId" = c."Id"
+                """;
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
+            return connection.Query<ProductWithCategory>(selectQuery).Select(ToDto).ToList();
         }
 
         public ProductDto GetProductById(int productId)
@@ -100,17 +148,53 @@ namespace Marketplace.DataAccess.Dapper.Repositories
 
         public IEnumerable<ProductDto> GetProductsByCategory(int categoryId)
         {
-            throw new NotImplementedException();
+            var selectQuery = """
+                select
+                    p."Id" "ProductId",
+                    p."Name" "ProductName",
+                    p."Description",
+                    c."Id" "CategoryId",
+                    c."Name" "CategoryName"
+                from
+                    "Products" p
+                    join "Categories" c on p."CategoryId" = c."Id"
+                where
+                    c."Id" = @categoryId
+                """;
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
+            return connection.Query<ProductWithCategory>(selectQuery, new
+            {
+                categoryId
+            }).Select(ToDto).ToList();
         }
 
         public ProductCategoryDto UpdateCategory(ProductCategoryDto category)
         {
-            throw new NotImplementedException();
+            var updateQuery = """
+                update "Categories"
+                set "Name" = @CategoryName
+                where "Id" = @Id
+                returning "Id" "Name" "CategoryName"
+                """;
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
+            var result = connection.QuerySingleOrDefault<ProductCategoryDto>(updateQuery, category);
+            return result ?? throw new InvalidOperationException($"Category {category.Id} isn\'t found");
         }
 
         public bool UpdateProduct(ProductDto productDto)
         {
-            throw new NotImplementedException();
+            var query = """
+                update "Products"
+                set "Name = @Name,
+                "Description" = @Description,
+                "CategoryId" = @CategoryId
+                where "Id" = @Id
+                """;
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
+            return connection.Execute(query, productDto) > 0;
         }
 
         private ProductDto ToDto(ProductWithCategory pc)
