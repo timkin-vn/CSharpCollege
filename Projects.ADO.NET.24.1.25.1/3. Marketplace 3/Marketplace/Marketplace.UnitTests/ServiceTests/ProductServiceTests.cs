@@ -1,6 +1,7 @@
 ﻿using Marketplace.Business.Services;
 using Marketplace.Common.BusinessModels;
 using Marketplace.Common.Dtos;
+using Marketplace.DataAccess.Dapper.Repositories;
 using Marketplace.DataAccess.Repositories;
 using System;
 using System.Collections.Generic;
@@ -14,7 +15,7 @@ namespace Marketplace.UnitTests.ServiceTests
         public void CreateAndGetTest()
         {
             var rnd = new Random();
-            var service = new ProductService(new ProductRepository());
+            var service = new ProductService(new ProductRepositoryDapper());
             var categories = service.GetAllCategories().ToList();
 
             var newProduct = new Product

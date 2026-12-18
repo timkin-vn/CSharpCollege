@@ -1,7 +1,9 @@
 ﻿using Marketplace.Business.Services;
 using Marketplace.Common.BusinessModels;
 using Marketplace.Common.Dtos;
+using Marketplace.DataAccess.Dapper.Repositories;
 using Marketplace.DataAccess.Repositories;
+using Marketplace.UnitTests.RepositoryTests;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -14,7 +16,7 @@ namespace Marketplace.UnitTests.ServiceTests
         public void CreateAndGetTest()
         {
             var rnd = new Random();
-            var service = new ClientService(new ClientRepository());
+            var service = new ClientService(new ClientRepositoryDapper());
             var newClient = new Client
             {
                 Login = $"Client{rnd.Next(100)}",
@@ -49,7 +51,7 @@ namespace Marketplace.UnitTests.ServiceTests
         public void GetAllTest()
         {
             var rnd = new Random();
-            var service = new ClientService(new ClientRepository());
+            var service = new ClientService(new ClientRepositoryDapper());
             var newClient = new Client
             {
                 Login = $"Client{rnd.Next(100)}",
@@ -72,7 +74,7 @@ namespace Marketplace.UnitTests.ServiceTests
         public void UpdateTest()
         {
             var rnd = new Random();
-            var service = new ClientService(new ClientRepository());
+            var service = new ClientService(new ClientRepositoryDapper());
             var newClient = new Client
             {
                 Login = $"Client{rnd.Next(100)}",
