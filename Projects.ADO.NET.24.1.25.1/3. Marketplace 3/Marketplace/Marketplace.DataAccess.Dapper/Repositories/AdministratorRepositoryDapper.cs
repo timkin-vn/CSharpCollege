@@ -78,7 +78,7 @@ namespace Marketplace.DataAccess.Dapper.Repositories
             connection.Open();
             return connection.QueryFirstOrDefault<AdministratorDto>(query, new
             {
-                Login = login, Pasword = password
+                Login = login, Password = password
             });
         }
 

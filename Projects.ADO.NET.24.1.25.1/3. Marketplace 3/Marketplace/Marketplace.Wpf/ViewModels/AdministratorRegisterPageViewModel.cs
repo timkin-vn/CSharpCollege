@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Marketplace.Common.BusinessModels;
 using Marketplace.Common.Contracts.Repositories;
+using Marketplace.Common.Contracts.Services;
 using Marketplace.Common.Dtos;
 using Marketplace.Wpf.ViewServices;
 
@@ -13,7 +14,7 @@ namespace Marketplace.Wpf.ViewModels
     {
         private readonly ContentManager _contentManager;
         private readonly ApplicationData _applicationData;
-        private IAdministratorRepository _administratorRepository;
+        private IAdministratorService _administratorService;
 
         public Action<string> ErrorMessage;
         private RelayCommand _createAdminitratorCommand;
@@ -22,11 +23,11 @@ namespace Marketplace.Wpf.ViewModels
 
         }
 
-        public AdministratorRegisterPageViewModel(ContentManager contentManager, ApplicationData applicationData, IAdministratorRepository administratorRepository)
+        public AdministratorRegisterPageViewModel(ContentManager contentManager, ApplicationData applicationData, IAdministratorService administratorService)
         {
             _contentManager = contentManager;
             _applicationData = applicationData;
-            _administratorRepository = administratorRepository;
+            _administratorService = administratorService;
         }
 
         public RelayCommand CreateAdminitratorCommand => _createAdminitratorCommand ??= new RelayCommand(CreateAdministrator);
@@ -68,7 +69,7 @@ namespace Marketplace.Wpf.ViewModels
                 ErrorMessage?.Invoke("Неверный формат номера. Создать администратора невозможно");
                 return;
             }
-            var administrator = _administratorRepository.GetByLoginAndPassword(Login, Password);
+            var administrator = _administratorService.GetByLoginAndPassword(Login, Password);
             if(administrator != null)
             {
                 ErrorMessage?.Invoke("Администратор с логином и паролем уже существует. Создать администратора невозможно");
@@ -84,7 +85,9 @@ namespace Marketplace.Wpf.ViewModels
                 Phone = Phone,
                 Password = Password
             };
-            var administratorId = 
+            var administratorId = _administratorService.Create(newAdministrator);
+            administrator = _administratorService.GetById(administratorId);
+            _applicationData.Administrator = administrator;
         }
     }
 }

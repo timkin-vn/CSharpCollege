@@ -10,6 +10,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Marketplace.Wpf.ViewModels;
 
 namespace Marketplace.Wpf.Views
 {
@@ -18,9 +19,14 @@ namespace Marketplace.Wpf.Views
     /// </summary>
     public partial class AdministratorLoginPage : UserControl
     {
-        public AdministratorLoginPage()
+        public AdministratorLoginPage(AdministratorLoginPageViewModel viewModel)
         {
             InitializeComponent();
+            DataContext = viewModel;
+            viewModel.UserNotFound += MessageQuestion;
         }
+
+        private bool MessageQuestion() => MessageBox.Show("Этого администратора нет в системе. Создать?",
+            "Ошибка", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
     }
 }

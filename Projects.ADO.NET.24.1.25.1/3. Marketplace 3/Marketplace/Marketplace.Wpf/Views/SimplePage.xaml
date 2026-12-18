@@ -7,7 +7,7 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800" Loaded="UserControl_Loaded">
     <DockPanel>
-        <Grid DockPanel.Dock="Top">
+        <Grid DockPanel.Dock="Top" Background="#ddd">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
@@ -16,6 +16,28 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition MinWidth="100"/>
             </Grid.ColumnDefinitions>
+            <Button>
+                <Button.Template>
+                    <ControlTemplate>
+                        <Path Stroke="Black"
+                              StrokeThickness="2"
+                              Data="M20,30L10,20L20,10M10,20L30,20"
+                              Width="40"
+                              Height="40"/>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+            <Button Grid.Column="1">
+                <Button.Template>
+                    <ControlTemplate>
+                        <Path Stroke="Black"
+                  StrokeThickness="2"
+                  Data="M20,30L30,20L20,10M10,20L30,20"
+                  Width="40"
+                  Height="40"/>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
             <TextBox Margin="5" Padding="5" Grid.Column="3"/>
             <GridSplitter HorizontalAlignment="Center" Width="1" Grid.Column="4"/>
         </Grid>

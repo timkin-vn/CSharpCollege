@@ -42,7 +42,7 @@ namespace Marketplace.Business.Services
             Phone = administrator.Phone,
             Password = administrator.Password,
         };
-        private static Administrator FromDto(AdministratorDto administrator) => new Administrator
+        private static Administrator FromDto(AdministratorDto administrator) => administrator != null ? new Administrator
         {
             Id = administrator.Id,
             FirstName = administrator.FirstName,
@@ -52,6 +52,6 @@ namespace Marketplace.Business.Services
             Age = administrator.Age,
             Phone = administrator.Phone,
             Password = administrator.Password,
-        };
+        } : null;
     }
 }

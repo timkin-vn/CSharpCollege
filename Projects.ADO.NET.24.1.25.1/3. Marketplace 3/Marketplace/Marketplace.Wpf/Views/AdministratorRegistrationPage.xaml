@@ -44,5 +44,7 @@
         <TextBox Grid.Row="7" Grid.Column="1" Margin="5" FontSize="16" Text="{Binding Phone}"/>
         <TextBlock Grid.Row="8" Text="Пароль" Margin="5" FontSize="16" TextAlignment="Left"/>
         <PasswordBox Grid.Row="8" Grid.Column="1" FontSize="16" Margin="5" models:PasswordHelper.Password="{Binding Password, UpdateSourceTrigger=PropertyChanged}"/>
+        <Button Grid.Row="9" Content="Подтвердить" Margin="5" Padding="5" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"
+                Command="{Binding CreateAdminitratorCommand}"/>
     </Grid>
 </UserControl>

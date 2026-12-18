@@ -10,6 +10,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Marketplace.Wpf.ViewModels;
 
 namespace Marketplace.Wpf.Views
 {
@@ -18,9 +19,15 @@ namespace Marketplace.Wpf.Views
     /// </summary>
     public partial class AdministratorRegistrationPage : UserControl
     {
-        public AdministratorRegistrationPage()
+        public AdministratorRegistrationPage(AdministratorRegisterPageViewModel viewModel)
         {
             InitializeComponent();
+            DataContext = viewModel;
+            viewModel.ErrorMessage += ErrorMessage;
+        }
+        public void ErrorMessage(string message)
+        {
+            MessageBox.Show(message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 }

@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:Marketplace.Wpf"
         xmlns:viewModels="clr-namespace:Marketplace.Wpf.ViewModels"
         mc:Ignorable="d"
-        Title="Интернет-магазин Cranberries" Height="450" Width="800" Loaded="Window_Loaded">
+        Title="Интернет-магазин Cranberries" Height="500" Width="800" Loaded="Window_Loaded">
     <Window.DataContext>
         <viewModels:MainWindowViewModel />
     </Window.DataContext>
