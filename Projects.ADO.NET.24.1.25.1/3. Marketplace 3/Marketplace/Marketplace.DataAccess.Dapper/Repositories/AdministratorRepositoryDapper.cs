@@ -23,17 +23,7 @@ namespace Marketplace.DataAccess.Dapper.Repositories
             return connection.ExecuteScalar<int>(createQuery, administrator);
         }
 
-        public int CreateProduct(ProductAdministratorDto productAdministrator)
-        {
-            var createQuery = """
-                insert into "ProductAdministrators"
-                ("ProductId", "AdministratorId", "Date") values
-                (@ProductId, @AdministratorId, @Date) returning "Id"
-                """;
-            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
-            connection.Open();
-            return connection.ExecuteScalar<int>(createQuery, productAdministrator);
-        }
+        
 
         public bool Delete(AdministratorDto administrator)
         {

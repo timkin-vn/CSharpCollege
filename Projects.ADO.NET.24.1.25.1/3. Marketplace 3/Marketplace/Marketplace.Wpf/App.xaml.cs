@@ -33,6 +33,7 @@ namespace Marketplace.Wpf
             services.AddSingleton<IProductRepository, ProductRepositoryDapper>();
             services.AddSingleton<IOrderRepository, OrderRepositoryDapper>();
             services.AddSingleton<IAdministratorRepository, AdministratorRepositoryDapper>();
+            services.AddSingleton<IProductAdministratorRepository, ProductAdministratorRepositoryDapper>();
 
             services.AddSingleton<IClientService, ClientService>();
             services.AddSingleton<IProductService, ProductService>();
