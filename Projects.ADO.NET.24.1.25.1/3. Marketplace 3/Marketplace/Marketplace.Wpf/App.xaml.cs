@@ -39,6 +39,7 @@ namespace Marketplace.Wpf
             services.AddSingleton<IProductService, ProductService>();
             services.AddSingleton<IOrderService, OrderService>();
             services.AddSingleton<IAdministratorService, AdministratorService>();
+            services.AddSingleton<IProductAdministratorService, ProductAdministratorService>();
 
             services.AddSingleton<MainWindow>();
             services.AddSingleton<StartPage>();
@@ -62,6 +63,7 @@ namespace Marketplace.Wpf
 
             services.AddSingleton<ContentManager>();
             services.AddSingleton<ApplicationData>();
+            services.AddSingleton<PageManger>();
         }
 
         private void Application_Startup(object sender, StartupEventArgs e)
