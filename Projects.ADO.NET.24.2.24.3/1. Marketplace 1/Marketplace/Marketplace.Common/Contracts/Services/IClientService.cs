@@ -1,4 +1,4 @@
-﻿using Marketplace.Common.BusinessModels;
+using Marketplace.Common.BusinessModels;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -11,9 +11,9 @@ namespace Marketplace.Common.Contracts.Services
 
         IEnumerable<Client> GetAll();
 
-        Client GetById(int clientId);
+        Client? GetById(int clientId);
 
-        Client GetByLogin(string clientLogin);
+        Client? GetByLogin(string clientLogin);
 
         bool Update(Client client);
 

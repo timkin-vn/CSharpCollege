@@ -1,4 +1,4 @@
-﻿using Marketplace.Common.Dtos;
+using Marketplace.Common.Dtos;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -13,9 +13,9 @@ namespace Marketplace.Common.Contracts.Repositories
 
         IEnumerable<ClientDto> GetAll();
 
-        ClientDto GetById(int clientId);
+        ClientDto? GetById(int clientId);
 
-        ClientDto GetByLogin(string clientLogin);
+        ClientDto? GetByLogin(string clientLogin);
 
         bool Update(ClientDto clientDto);
 

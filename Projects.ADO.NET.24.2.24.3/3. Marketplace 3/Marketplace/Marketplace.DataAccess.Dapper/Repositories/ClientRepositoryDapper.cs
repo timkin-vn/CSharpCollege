@@ -1,4 +1,4 @@
-﻿using Dapper;
+using Dapper;
 using Marketplace.Common.BusinessModels;
 using Marketplace.Common.Contracts.Repositories;
 using Marketplace.Common.Dtos;
@@ -65,7 +65,7 @@ namespace Marketplace.DataAccess.Dapper.Repositories
             }
         }
 
-        public ClientDto GetById(int clientId)
+        public ClientDto? GetById(int clientId)
         {
             var selectQuery = """
                 select
@@ -87,7 +87,7 @@ namespace Marketplace.DataAccess.Dapper.Repositories
             }
         }
 
-        public ClientDto GetByLogin(string clientLogin)
+        public ClientDto? GetByLogin(string clientLogin)
         {
             var selectQuery = """
                 select
@@ -113,10 +113,10 @@ namespace Marketplace.DataAccess.Dapper.Repositories
         {
             var updateQuery = """
                 update "Clients"
-                set 
-                    "Login" = @Login, 
-                    "FirstName" = @FirstName, 
-                    "LastName" = @LastName, 
+                set
+                    "Login" = @Login,
+                    "FirstName" = @FirstName,
+                    "LastName" = @LastName,
                     "Address" = @Address
                 where
                     "Id" = @Id

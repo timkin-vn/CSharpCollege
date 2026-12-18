@@ -1,4 +1,4 @@
-﻿using Marketplace.Common.BusinessModels;
+using Marketplace.Common.BusinessModels;
 using Marketplace.Common.Contracts.Repositories;
 using Marketplace.Common.Contracts.Services;
 using Marketplace.Common.Dtos;
@@ -32,14 +32,14 @@ namespace Marketplace.Business.Services
             return _clientRepository.GetAll().Select(FromDto).ToList();
         }
 
-        public Client GetById(int clientId)
+        public Client? GetById(int clientId)
         {
-            return FromDto(_clientRepository.GetById(clientId));
+            return _clientRepository.GetById(clientId) is { } dto ? FromDto(dto) : null;
         }
 
-        public Client GetByLogin(string clientLogin)
+        public Client? GetByLogin(string clientLogin)
         {
-            return FromDto(_clientRepository.GetByLogin(clientLogin));
+            return _clientRepository.GetByLogin(clientLogin) is { } dto ? FromDto(dto) : null;
         }
 
         public bool Update(Client client)
@@ -61,11 +61,6 @@ namespace Marketplace.Business.Services
 
         private Client FromDto(ClientDto clientDto)
         {
-            if (clientDto == null)
-            {
-                return null;
-            }
-
             return new Client
             {
                 Id = clientDto.Id,

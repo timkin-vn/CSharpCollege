@@ -1,4 +1,4 @@
-﻿using Marketplace.Common.Contracts.Repositories;
+using Marketplace.Common.Contracts.Repositories;
 using Marketplace.Common.Dtos;
 using Marketplace.DataAccess.Infrastructure;
 using Npgsql;
@@ -30,7 +30,7 @@ namespace Marketplace.DataAccess.Repositories
                     command.Parameters.AddWithValue("address", clientDto.Address);
 
                     var insertResult = command.ExecuteScalar();
-                    return (int)insertResult;
+                    return insertResult is int id ? id : throw new InvalidOperationException("Не удалось создать клиента.");
                 }
             }
         }
@@ -102,7 +102,7 @@ namespace Marketplace.DataAccess.Repositories
             }
         }
 
-        public ClientDto GetById(int clientId)
+        public ClientDto? GetById(int clientId)
         {
             var selectQuery = """
                 select
@@ -144,7 +144,7 @@ namespace Marketplace.DataAccess.Repositories
             return null;
         }
 
-        public ClientDto GetByLogin(string clientLogin)
+        public ClientDto? GetByLogin(string clientLogin)
         {
             var selectQuery = """
                 select
@@ -189,10 +189,10 @@ namespace Marketplace.DataAccess.Repositories
         {
             var updateQuery = """
                 update "Clients"
-                set 
-                    "Login" = @login, 
-                    "FirstName" = @firstName, 
-                    "LastName" = @lastName, 
+                set
+                    "Login" = @login,
+                    "FirstName" = @firstName,
+                    "LastName" = @lastName,
                     "Address" = @address
                 where
                     "Id" = @clientId

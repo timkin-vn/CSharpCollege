@@ -1,4 +1,4 @@
-﻿using Marketplace.Common.Contracts.Repositories;
+using Marketplace.Common.Contracts.Repositories;
 using Marketplace.Common.Dtos;
 using Marketplace.DataAcces.EF.DataContext;
 using Marketplace.DataAcces.EF.Entities;
@@ -46,19 +46,19 @@ namespace Marketplace.DataAcces.EF.Repositories
             }
         }
 
-        public ClientDto GetById(int clientId)
+        public ClientDto? GetById(int clientId)
         {
             using (var db = new MarketplaceContext())
             {
-                return ToDto(db.Clients.FirstOrDefault(c => c.Id == clientId));
+                return db.Clients.FirstOrDefault(c => c.Id == clientId) is { } found ? ToDto(found) : null;
             }
         }
 
-        public ClientDto GetByLogin(string clientLogin)
+        public ClientDto? GetByLogin(string clientLogin)
         {
             using (var db = new MarketplaceContext())
             {
-                return ToDto(db.Clients.FirstOrDefault(c => c.Login == clientLogin));
+                return db.Clients.FirstOrDefault(c => c.Login == clientLogin) is { } found ? ToDto(found) : null;
             }
         }
 
@@ -96,11 +96,6 @@ namespace Marketplace.DataAcces.EF.Repositories
 
         private ClientDto ToDto(Client client)
         {
-            if (client == null)
-            {
-                return null;
-            }
-
             return new ClientDto
             {
                 Id = client.Id,
