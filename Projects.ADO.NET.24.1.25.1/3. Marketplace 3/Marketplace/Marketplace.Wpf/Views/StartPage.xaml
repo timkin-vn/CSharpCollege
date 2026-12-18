@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:Marketplace.Wpf.Views" xmlns:viewmodels="clr-namespace:Marketplace.Wpf.ViewModels"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <UserControl.DataContext>
+    <UserControl.DataContext>   
         <viewmodels:StartPageViewModel />
     </UserControl.DataContext>
     
