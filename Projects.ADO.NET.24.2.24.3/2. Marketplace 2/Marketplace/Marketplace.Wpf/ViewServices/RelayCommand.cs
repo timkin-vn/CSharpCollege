@@ -1,32 +1,47 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using System.Windows;
 using System.Windows.Input;
 
-namespace Marketplace.Wpf.ViewServices
+namespace Marketplace.Wpf.ViewServices;
+
+public class RelayCommand : ICommand
 {
-    public class RelayCommand : ICommand
+    readonly Action<object?> execute;
+    readonly Func<bool>? allowed;
+    bool running;
+    public event EventHandler? CanExecuteChanged
     {
-        private Action _execute;
+        add => CommandManager.RequerySuggested += value;
+        remove => CommandManager.RequerySuggested -= value;
+    }
 
-        private Func<bool> _canExecute;
+    public RelayCommand(Action action,Func<bool>? canExecute=null) : this(_=>action(),canExecute) { }
+    public RelayCommand(Action<object?> action, Func<bool>? canExecute=null)
+    {
+        execute=action;
+        allowed=canExecute;
+    }
 
-        public event EventHandler? CanExecuteChanged;
-
-        public RelayCommand(Action execute, Func<bool> canExecute = null)
+    public bool CanExecute(object? parameter) => !running && (allowed?.Invoke() ?? true);
+    public void Execute(object? parameter)
+    {
+        if(!CanExecute(parameter)) return;
+        running=true;
+        try { execute(parameter); }
+        catch (Exception ex)
         {
-            _execute = execute;
-            _canExecute = canExecute;
+            var reason=ex.GetBaseException();
+            var message=reason switch
+            {
+                Npgsql.PostgresException { SqlState:"23505" } => "Запись уже существует.",
+                Npgsql.NpgsqlException => "Ошибка PostgreSQL. Проверьте подключение и обновите данные.",
+                _ => reason.Message
+            };
+            MessageBox.Show(message,"Маркет",MessageBoxButton.OK,MessageBoxImage.Warning);
         }
-
-        public bool CanExecute(object? parameter)
+        finally
         {
-            return _canExecute == null || _canExecute();
-        }
-
-        public void Execute(object? parameter)
-        {
-            _execute();
+            running=false;
+            CommandManager.InvalidateRequerySuggested();
         }
     }
 }
