@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Marketplace.Wpf.ViewServices
 {
-    public class PageManger
+    public class PageManager
     {
     }
 }

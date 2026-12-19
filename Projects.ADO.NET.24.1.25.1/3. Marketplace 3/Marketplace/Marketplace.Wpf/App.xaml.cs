@@ -63,7 +63,7 @@ namespace Marketplace.Wpf
 
             services.AddSingleton<ContentManager>();
             services.AddSingleton<ApplicationData>();
-            services.AddSingleton<PageManger>();
+            services.AddSingleton<PageManager>();
         }
 
         private void Application_Startup(object sender, StartupEventArgs e)

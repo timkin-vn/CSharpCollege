@@ -17,6 +17,8 @@ namespace Marketplace.Wpf.ViewModels
 
         private readonly ClientRegistrationPage _clientRegistrationPage;
 
+        private readonly SimplePage _simplePage;
+
         private RelayCommand _checkUserLogin;
 
         public string ClientLogin { get; set; }
@@ -28,12 +30,14 @@ namespace Marketplace.Wpf.ViewModels
         public UserLoginPageViewModel(ContentManager contentManager, 
             IClientService clientService, 
             ApplicationData applicationData,
-            ClientRegistrationPage clientRegistrationPage)
+            ClientRegistrationPage clientRegistrationPage,
+            SimplePage simplePage)
         {
             _contentManager = contentManager;
             _clientService = clientService;
             _applicationData = applicationData;
             _clientRegistrationPage = clientRegistrationPage;
+            _simplePage = simplePage;
         }
 
         public RelayCommand CheckUserLogin => _checkUserLogin ??
@@ -47,6 +51,7 @@ namespace Marketplace.Wpf.ViewModels
                 _applicationData.Client = client;
                 // Отобразить страницу клиента:
                 // _contentManager.SetContent(_clientPage);
+                _contentManager.SetContent(_simplePage);
                 return;
             }
 

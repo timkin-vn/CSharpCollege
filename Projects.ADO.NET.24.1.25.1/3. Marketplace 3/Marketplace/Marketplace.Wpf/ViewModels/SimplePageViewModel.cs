@@ -8,16 +8,31 @@ namespace Marketplace.Wpf.ViewModels
 {
     public class SimplePageViewModel : ViewModelBase
     {
-        private readonly PageManger _pageManger;
+        private readonly PageManager _pageManger;
         private readonly ProductListPage _productListPage;
-        public SimplePageViewModel(PageManger pageManger, ProductListPage productListPage)
+        private readonly ApplicationData _applicationData;
+        public SimplePageViewModel(PageManager pageManger, ProductListPage productListPage,
+            ApplicationData applicationData)
         {
             _productListPage = productListPage;
             _pageManger = pageManger;
+            _applicationData = applicationData;
         }
         public SimplePageViewModel()
         {
-                    
+             
+        }
+
+        public string FIO
+        {
+            get
+            {
+                var client = _applicationData?.Client;
+                if (client == null) return string.Empty;
+                return string.Join(" ", new string[] {
+                    client.LastName, client.FirstName,
+                    }.Where(s => !string.IsNullOrWhiteSpace(s)));
+            }
         }
     }
 }
