@@ -1,16 +1,61 @@
-﻿using Microsoft.Extensions.Configuration;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Microsoft.Extensions.Configuration;
+using Npgsql;
 
-namespace Marketplace.DataAccess.Infrastructure
+namespace Marketplace.DataAccess.Infrastructure;
+
+internal static class ConnectionStringFactory
 {
-    internal static class ConnectionStringFactory
+    private static readonly Lazy<string> Main = new(ReadSettings);
+
+    public static string GetConnectionString() =>
+        AppContext.GetData("Marketplace.TestConnection") as string ?? Main.Value;
+
+    private static string ReadSettings()
     {
-        public static string GetConnectionString()
+        var config = new ConfigurationBuilder()
+            .SetBasePath(AppContext.BaseDirectory)
+            .AddJsonFile("dalsettings.json")
+            .AddJsonFile("dalsettings.local.json", optional: true)
+            .Build();
+        using var lifetime = config as IDisposable;
+        var value = config.GetConnectionString("Main");
+        if (string.IsNullOrWhiteSpace(value))
+            throw new InvalidOperationException("В dalsettings.json отсутствует ConnectionStrings.Main.");
+        var settings = new NpgsqlConnectionStringBuilder(value);
+        if (string.IsNullOrWhiteSpace(settings.Database) || string.IsNullOrWhiteSpace(settings.Host))
+            throw new InvalidOperationException("Укажите Host и Database в dalsettings.json.");
+        if (bool.TryParse(config["CreateDatabaseIfMissing"], out var create) && create &&
+            settings.Host is "localhost" or "127.0.0.1" or "::1")
         {
-            var config = new ConfigurationBuilder().AddJsonFile("dalsettings.json").Build();
-            return config.GetConnectionString("Main");
+            CreateIfMissing(settings);
+        }
+        return value;
+    }
+
+    private static void CreateIfMissing(NpgsqlConnectionStringBuilder settings)
+    {
+        using var target = new NpgsqlConnection(settings.ConnectionString);
+        try
+        {
+            target.Open();
+            return;
+        }
+        catch (PostgresException ex) when (ex.SqlState == PostgresErrorCodes.InvalidCatalogName)
+        {
+            // Only a missing database warrants creation. Other errors go to the caller.
+        }
+
+        var admin = new NpgsqlConnectionStringBuilder(settings.ConnectionString)
+            { Database = "postgres", Pooling = false };
+        using var connection = new NpgsqlConnection(admin.ConnectionString);
+        connection.Open();
+        using var builder = new NpgsqlCommandBuilder();
+        var name = builder.QuoteIdentifier(settings.Database!);
+        using var create = new NpgsqlCommand("CREATE DATABASE " + name, connection);
+        try { create.ExecuteNonQuery(); }
+        catch (PostgresException ex) when (ex.SqlState == PostgresErrorCodes.DuplicateDatabase)
+        {
+            // Another instance created the database while we were connecting.
         }
     }
 }
