@@ -1,28 +1,11 @@
-﻿using Marketplace.Wpf.Views;
 using Marketplace.Wpf.ViewServices;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Marketplace.Wpf.Views;
+using Marketplace.Common.BusinessModels;
+using Marketplace.Common.Contracts.Services;
 
-namespace Marketplace.Wpf.ViewModels
+namespace Marketplace.Wpf.ViewModels;
+
+public class MainWindowViewModel(ContentManager content, StartPage start) : ViewModelBase
 {
-    public class MainWindowViewModel : ViewModelBase
-    {
-        private readonly ContentManager _contentManager;
-
-        private readonly StartPage _startPage;
-
-        private RelayCommand _toMainPage;
-
-        public MainWindowViewModel() { }
-
-        public MainWindowViewModel(ContentManager contentManager, StartPage startPage)
-        {
-            _contentManager = contentManager;
-            _startPage = startPage;
-        }
-
-        public RelayCommand ToMainPage => _toMainPage ??
-            (_toMainPage = new RelayCommand(() => _contentManager.SetContent(_startPage)));
-    }
+    public RelayCommand ToMainPage { get; } = new(()=>content.SetContent(start));
 }
