@@ -1,0 +1,6 @@
+<UserControl x:Class="Marketplace.Wpf.Views.ProductImagesEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- ЗАГЛУШКА: заменяет человек 4 -->
+    <TextBlock Text="Изображения (заглушка)" Foreground="Gray" />
+</UserControl>
