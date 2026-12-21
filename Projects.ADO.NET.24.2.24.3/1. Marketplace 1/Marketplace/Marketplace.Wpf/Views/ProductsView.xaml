@@ -1,0 +1,6 @@
+<UserControl x:Class="Marketplace.Wpf.Views.ProductsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- ЗАГЛУШКА: заменяет человек 3 -->
+    <TextBlock Text="Раздел «Товары» (заглушка)" Foreground="Gray" />
+</UserControl>
