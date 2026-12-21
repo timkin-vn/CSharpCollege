@@ -58,7 +58,7 @@ namespace Marketplace.Wpf
             catch (Exception ex)
             {
                 MessageBox.Show("Не удалось подготовить базу. Проверьте appsettings.json рядом с программой и доступ к PostgreSQL.\n" +
-                    ex.GetBaseException().Message, "Контур", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    ex.GetBaseException().Message, "Интернет-магазин", MessageBoxButton.OK, MessageBoxImage.Warning);
                 Shutdown(1);
                 return;
             }

@@ -36,7 +36,7 @@ public class RelayCommand : ICommand
                 Npgsql.NpgsqlException => "Ошибка PostgreSQL. Проверьте подключение и обновите данные.",
                 _ => reason.Message
             };
-            MessageBox.Show(message,"Маркет",MessageBoxButton.OK,MessageBoxImage.Warning);
+            MessageBox.Show(message,"Интернет-магазин",MessageBoxButton.OK,MessageBoxImage.Warning);
         }
         finally
         {

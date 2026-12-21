@@ -6,8 +6,11 @@
              xmlns:local="clr-namespace:Marketplace.Wpf.Views"
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid MaxHeight="310">
+
+    <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
             <RowDefinition />
             <RowDefinition Height="Auto" />
             <RowDefinition />
@@ -23,8 +26,8 @@
 
         <Button Grid.Row="1" Grid.Column="1" Content="Войти как клиент" Command="{Binding ToClientLoginPage}" FontSize="24" Margin="5" Padding="5" />
 
-        <Button Grid.Row="2" Grid.Column="1" Content="Регистрация" Command="{Binding Register}" VerticalAlignment="Center" FontSize="20" Margin="5" Padding="5" Style="{StaticResource Light}" />
+        <Button Grid.Row="3" Grid.Column="1" Content="Регистрация" Command="{Binding Register}" FontSize="24" Margin="5" Padding="5" />
 
-        <Button Grid.Row="3" Grid.Column="1" Content="Войти как администратор · демо" Command="{Binding Admin}" FontSize="24" Margin="5" Padding="5" />
+        <Button Grid.Row="5" Grid.Column="1" Content="Войти как администратор" Command="{Binding Admin}" ToolTip="Учебный режим без пароля" FontSize="24" Margin="5" Padding="5" />
     </Grid>
 </UserControl>
