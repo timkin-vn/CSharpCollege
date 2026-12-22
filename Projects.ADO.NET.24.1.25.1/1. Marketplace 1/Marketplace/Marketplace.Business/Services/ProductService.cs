@@ -54,7 +54,13 @@ namespace Marketplace.Business.Services
 
         public ProductCategory CreateCategory(ProductCategory category)
         {
-            throw new NotImplementedException();
+            var dto = new ProductCategoryDto
+            {
+                Id = category.Id,
+                CategoryName = category.CategoryName
+            };
+            var created = _productRepository.CreateCategory(dto);
+            return GetAllCategories().FirstOrDefault(c => c.Id == created.Id);
         }
 
         public int CreateProduct(Product product)
@@ -88,7 +94,10 @@ namespace Marketplace.Business.Services
 
         public bool DeleteProduct(int productId)
         {
-            throw new NotImplementedException();
+            var product = _productRepository.GetProductById(productId);
+            if (product == null) return false;
+            _productRepository.DeleteProduct(productId);
+            return true;
         }
 
         public IEnumerable<ProductCategory> GetAllCategories()
@@ -98,7 +107,7 @@ namespace Marketplace.Business.Services
 
         public IEnumerable<Product> GetAllProducts()
         {
-            throw new NotImplementedException();
+            return _productRepository.GetAllProducts().Select(FromDto).ToList();
         }
 
         public Product GetProductById(int productId)
@@ -108,17 +117,32 @@ namespace Marketplace.Business.Services
 
         public IEnumerable<Product> GetProductsByCategory(int categoryId)
         {
-            throw new NotImplementedException();
+            return _productRepository.GetProductsByCategory(categoryId).Select(FromDto);
         }
 
         public ProductCategory UpdateCategory(ProductCategory category)
         {
-            throw new NotImplementedException();
+            var existing = _productRepository.GetAllCategories()
+                .FirstOrDefault(c => c.Id == category.Id);
+            if(existing == null)
+            {
+                return null;
+            }
+            var dto = new ProductCategoryDto
+            {
+                Id = category.Id,
+                CategoryName = category.CategoryName,
+            };
+            _productRepository.UpdateCategory(dto);
+            return FromDto(_productRepository.GetAllCategories().First(c => c.Id == category.Id));
         }
 
         public bool UpdateProduct(Product product)
         {
-            throw new NotImplementedException();
+            var existing = _productRepository.GetProductById(product.Id);
+            if( existing == null) { return false; }
+            _productRepository.UpdateProduct(ToDto(product));
+            return true;
         }
 
         public bool UpdateProductCount(int productId, int countDiff, string reason)
