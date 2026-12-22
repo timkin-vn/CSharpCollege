@@ -98,7 +98,7 @@ namespace Marketplace.Business.Services
 
         public IEnumerable<Product> GetAllProducts()
         {
-            throw new NotImplementedException();
+            return _productRepository.GetAllProducts().Select(FromDto).ToList();
         }
 
         public Product GetProductById(int productId)
@@ -108,7 +108,7 @@ namespace Marketplace.Business.Services
 
         public IEnumerable<Product> GetProductsByCategory(int categoryId)
         {
-            throw new NotImplementedException();
+            return _productRepository.GetProductsByCategory(categoryId).Select(FromDto).ToList();
         }
 
         public ProductCategory UpdateCategory(ProductCategory category)
@@ -162,22 +162,26 @@ namespace Marketplace.Business.Services
                 Id = productDto.Id,
                 Name = productDto.Name,
                 Description = productDto.Description,
-                Category = FromDto(productDto.Category),
-                Prices = productDto.Prices.Select(pp => new ProductPrice
-                {
-                    Id = pp.Id,
-                    ProductId = pp.ProductId,
-                    Price = pp.Price,
-                    Date = pp.Date,
-                }).ToList(),
-                Counts = productDto.Counts.Select(pc => new ProductCount
-                {
-                    Id = pc.Id,
-                    ProductId = pc.ProductId,
-                    Count = pc.Count,
-                    Date = pc.Date,
-                    ChangeReason = pc.ChangeReason,
-                }).ToList(),
+                Category = productDto.Category != null ? FromDto(productDto.Category) : null,
+                Prices = productDto.Prices != null
+                    ? productDto.Prices.Select(pp => new ProductPrice
+                    {
+                        Id = pp.Id,
+                        ProductId = pp.ProductId,
+                        Price = pp.Price,
+                        Date = pp.Date,
+                    }).ToList()
+                    : new List<ProductPrice>(),
+                Counts = productDto.Counts != null
+                    ? productDto.Counts.Select(pc => new ProductCount
+                    {
+                        Id = pc.Id,
+                        ProductId = pc.ProductId,
+                        Count = pc.Count,
+                        Date = pc.Date,
+                        ChangeReason = pc.ChangeReason,
+                    }).ToList()
+                    : new List<ProductCount>(),
             };
         }
 
