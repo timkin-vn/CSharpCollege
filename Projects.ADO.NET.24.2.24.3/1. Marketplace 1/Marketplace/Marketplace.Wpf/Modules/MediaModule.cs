@@ -1,13 +1,18 @@
+using Marketplace.Business.Services;
+using Marketplace.Common.Contracts.Repositories;
+using Marketplace.Common.Contracts.Services;
+using Marketplace.DataAccess.Repositories;
 using Marketplace.Wpf.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Marketplace.Wpf.Modules
 {
-    // Файл заменяет человек 4: здесь регистрируются IProductMediaRepository/Service и редакторы.
     public static class MediaModule
     {
         public static IServiceCollection AddMediaModule(this IServiceCollection services)
         {
+            services.AddSingleton<IProductMediaRepository, ProductMediaRepository>();
+            services.AddSingleton<IProductMediaService, ProductMediaService>();
             services.AddTransient<ProductImagesEditorViewModel>();
             services.AddTransient<ProductCharacteristicsEditorViewModel>();
             return services;
