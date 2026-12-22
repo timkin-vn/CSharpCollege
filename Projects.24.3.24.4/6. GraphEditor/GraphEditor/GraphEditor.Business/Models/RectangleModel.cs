@@ -31,9 +31,10 @@ namespace GraphEditor.Business.Models
 
         public Color BorderColor { get; set; } = Color.Blue;
 
+        public ShapeKind Kind { get; set; } = ShapeKind.Rectangle;
+
         public bool IsInside(PointModel loc) =>
-            loc.X >= Left && loc.X <= Right &&
-                loc.Y >= Top && loc.Y <= Bottom;
+            ShapeGeometry.Contains(Kind, Left, Top, Width, Height, loc);
 
         public void Normalize()
         {

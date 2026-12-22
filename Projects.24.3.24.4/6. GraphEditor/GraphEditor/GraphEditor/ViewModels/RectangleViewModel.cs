@@ -33,6 +33,20 @@ namespace GraphEditor.ViewModels
 
         public Color BorderColor { get; set; } = Color.Blue;
 
+        public ShapeKind Kind { get; set; }
+
+        /// <summary>Вершины фигуры для рисования (null — эллипс, он рисуется по Rectangle).</summary>
+        public Point[] Polygon
+        {
+            get
+            {
+                var r = Rectangle;
+                return ShapeGeometry.GetPolygon(Kind, r.X, r.Y, r.Width, r.Height)?
+                    .Select(p => new Point(p.X, p.Y))
+                    .ToArray();
+            }
+        }
+
         public IEnumerable<MarkerViewModel> Markers => new[]
         {
             new MarkerViewModel
@@ -44,7 +58,7 @@ namespace GraphEditor.ViewModels
                     Width = MarkerViewModel.MarkerHalfSize * 2,
                     Height = MarkerViewModel.MarkerHalfSize * 2,
                 },
-                IsActive = false,
+                IsActive = true,
                 EditMode = EditMode.ResizeTL,
                 Cursor = Cursors.SizeNWSE,
             },
@@ -57,7 +71,7 @@ namespace GraphEditor.ViewModels
                     Width = MarkerViewModel.MarkerHalfSize * 2,
                     Height = MarkerViewModel.MarkerHalfSize * 2,
                 },
-                IsActive = false,
+                IsActive = true,
                 EditMode = EditMode.ResizeT,
                 Cursor = Cursors.SizeNS,
             },
@@ -70,7 +84,7 @@ namespace GraphEditor.ViewModels
                     Width = MarkerViewModel.MarkerHalfSize * 2,
                     Height = MarkerViewModel.MarkerHalfSize * 2,
                 },
-                IsActive = false,
+                IsActive = true,
                 EditMode = EditMode.ResizeTR,
                 Cursor = Cursors.SizeNESW,
             },
@@ -109,7 +123,7 @@ namespace GraphEditor.ViewModels
                     Width = MarkerViewModel.MarkerHalfSize * 2,
                     Height = MarkerViewModel.MarkerHalfSize * 2,
                 },
-                IsActive = false,
+                IsActive = true,
                 EditMode = EditMode.ResizeB,
                 Cursor = Cursors.SizeNS,
             },
@@ -122,7 +136,7 @@ namespace GraphEditor.ViewModels
                     Width = MarkerViewModel.MarkerHalfSize * 2,
                     Height = MarkerViewModel.MarkerHalfSize * 2,
                 },
-                IsActive = false,
+                IsActive = true,
                 EditMode = EditMode.ResizeBL,
                 Cursor = Cursors.SizeNESW,
             },
@@ -135,7 +149,7 @@ namespace GraphEditor.ViewModels
                     Width = MarkerViewModel.MarkerHalfSize * 2,
                     Height = MarkerViewModel.MarkerHalfSize * 2,
                 },
-                IsActive = false,
+                IsActive = true,
                 EditMode = EditMode.ResizeL,
                 Cursor = Cursors.SizeWE,
             },
@@ -160,6 +174,7 @@ namespace GraphEditor.ViewModels
                 EditMode = model.EditMode,
                 FillColor = model.FillColor,
                 BorderColor = model.BorderColor,
+                Kind = model.Kind,
                 Dx = model.Dx,
                 Dy = model.Dy,
             };
