@@ -1,13 +1,18 @@
+using Marketplace.Business.Services;
+using Marketplace.Common.Contracts.Repositories;
+using Marketplace.Common.Contracts.Services;
+using Marketplace.DataAccess.Repositories;
 using Marketplace.Wpf.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Marketplace.Wpf.Modules
 {
-    // Файл заменяет человек 2: здесь регистрируются ICategoryRepository, ICategoryService и т.д.
     public static class CategoriesModule
     {
         public static IServiceCollection AddCategoriesModule(this IServiceCollection services)
         {
+            services.AddSingleton<ICategoryRepository, CategoryRepository>();
+            services.AddSingleton<ICategoryService, CategoryService>();
             services.AddSingleton<CategoryListViewModel>();
             return services;
         }
