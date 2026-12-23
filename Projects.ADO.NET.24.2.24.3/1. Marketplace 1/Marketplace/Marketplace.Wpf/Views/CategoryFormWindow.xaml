@@ -1,0 +1,39 @@
+<Window x:Class="Marketplace.Wpf.Views.CategoryFormWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding WindowTitle}" Width="520" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" Background="White">
+    <StackPanel Margin="24">
+        <TextBlock Text="{Binding WindowTitle}" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,16" />
+
+        <TextBlock Text="Название *" Style="{StaticResource FieldLabel}" />
+        <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Field}" MaxLength="100" />
+
+        <TextBlock Text="Описание" Style="{StaticResource FieldLabel}" />
+        <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Field}"
+                 AcceptsReturn="True" TextWrapping="Wrap" Height="80" VerticalScrollBarVisibility="Auto" MaxLength="1000" />
+
+        <TextBlock Text="Порядок отображения" Style="{StaticResource FieldLabel}" />
+        <TextBox Text="{Binding SortOrderText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Field}" Width="120" HorizontalAlignment="Left" />
+
+        <CheckBox Content="Категория активна" IsChecked="{Binding IsActive}" Margin="0,0,0,12" />
+
+        <TextBlock Text="Изображение" Style="{StaticResource FieldLabel}" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <Border Width="90" Height="90" Background="#F3F4F6" CornerRadius="6" Margin="0,0,12,0" ClipToBounds="True">
+                <Image Source="{Binding ImageFullPath}" Stretch="UniformToFill" />
+            </Border>
+            <StackPanel VerticalAlignment="Center">
+                <Button Content="Выбрать файл…" Command="{Binding ChooseImageCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,0,8" />
+                <Button Content="Убрать" Command="{Binding ClearImageCommand}" Style="{StaticResource SecondaryButton}" Margin="0" />
+            </StackPanel>
+        </StackPanel>
+
+        <TextBlock Text="{Binding ErrorText}" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" Margin="0,0,0,12" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Сохранить" Command="{Binding SaveCommand}" IsDefault="True" Style="{StaticResource PrimaryButton}" />
+            <Button Content="Отмена" Command="{Binding CancelCommand}" IsCancel="True" Style="{StaticResource SecondaryButton}" Margin="0" />
+        </StackPanel>
+    </StackPanel>
+</Window>

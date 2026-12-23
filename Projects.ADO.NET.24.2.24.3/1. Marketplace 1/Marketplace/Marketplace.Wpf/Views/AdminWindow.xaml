@@ -1,0 +1,81 @@
+<Window x:Class="Marketplace.Wpf.Views.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Marketplace.Wpf.ViewModels"
+        xmlns:views="clr-namespace:Marketplace.Wpf.Views"
+        Title="Админ-панель" Height="760" Width="1280" MinHeight="560" MinWidth="960"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+
+        <!-- Какая страница показывается для какой ViewModel -->
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <views:DashboardView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CategoryListViewModel}">
+            <views:CategoriesView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ProductListViewModel}">
+            <views:ProductsView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Боковое меню -->
+        <Border Background="{StaticResource SidebarBrush}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="0,20,0,20">
+                    <TextBlock Text="Marketplace" Foreground="White" FontSize="20" FontWeight="Bold" Margin="20,0,0,2" />
+                    <TextBlock Text="Администратор" Foreground="#9CA3AF" Margin="20,0,0,0" />
+                    <TextBlock Text="{Binding AdminLogin}" Foreground="#9CA3AF" Margin="20,0,0,0" FontSize="12" />
+                </StackPanel>
+
+                <Button DockPanel.Dock="Bottom" Content="Выйти" Command="{Binding Logout}"
+                        Style="{StaticResource SecondaryButton}" Margin="16" />
+
+                <StackPanel>
+                    <RadioButton GroupName="Menu" Content="Главная" Style="{StaticResource MenuButton}"
+                                 Command="{Binding ShowDashboard}" IsChecked="{Binding IsDashboardActive, Mode=OneWay}" />
+                    <RadioButton GroupName="Menu" Content="Категории" Style="{StaticResource MenuButton}"
+                                 Command="{Binding ShowCategories}" IsChecked="{Binding IsCategoriesActive, Mode=OneWay}" />
+                    <RadioButton GroupName="Menu" Content="Товары" Style="{StaticResource MenuButton}"
+                                 Command="{Binding ShowProducts}" IsChecked="{Binding IsProductsActive, Mode=OneWay}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Контент -->
+        <Grid Grid.Column="1" Background="{StaticResource PageBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="{Binding CurrentTitle}" FontSize="24" FontWeight="SemiBold" Margin="24,20,24,8" />
+
+            <ContentControl Grid.Row="1" Content="{Binding CurrentSection}" Margin="24,8,24,24" />
+
+            <!-- Уведомления -->
+            <Border Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="24" Padding="16,10"
+                    CornerRadius="8" MaxWidth="460"
+                    Visibility="{Binding Notifications.IsVisible, Converter={StaticResource BoolToVisibility}}">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Background" Value="{StaticResource SuccessBrush}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Notifications.IsError}" Value="True">
+                                <Setter Property="Background" Value="{StaticResource DangerBrush}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <TextBlock Text="{Binding Notifications.Message}" Foreground="White" TextWrapping="Wrap" />
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

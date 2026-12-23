@@ -27,6 +27,6 @@
 
         <Button Grid.Row="1" Grid.Column="1" Content="Войти как клиент" Command="{Binding ToClientLoginPage}" FontSize="24" Margin="5" Padding="5" />
 
-        <Button Grid.Row="3" Grid.Column="1" Content="Войти как администратор" FontSize="24" Margin="5" Padding="5" />
+		<Button Grid.Row="3" Grid.Column="1" Content="Войти как администратор" Command="{Binding ToAdminLoginPage}" FontSize="24" Margin="5" Padding="5" />
     </Grid>
 </UserControl>
