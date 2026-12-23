@@ -1,199 +1,243 @@
-﻿using Marketplace.Common.BusinessModels;
+using Marketplace.Business.Mapping;
+using Marketplace.Common.BusinessModels;
+using Marketplace.Common.BusinessModels.Enums;
 using Marketplace.Common.Contracts.Repositories;
 using Marketplace.Common.Contracts.Services;
 using Marketplace.Common.Dtos;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Marketplace.Common.Exceptions;
+using System.Text.RegularExpressions;
 
-namespace Marketplace.Business.Services
+namespace Marketplace.Business.Services;
+
+public class ProductService : IProductService
 {
-    public class ProductService : IProductService
+    private static readonly Regex SkuRegex = new(@"^[A-Za-z0-9][A-Za-z0-9\-_.]{2,63}$", RegexOptions.Compiled);
+
+    private readonly IProductRepository _productRepository;
+
+    private readonly IAdminSession _session;
+
+    public ProductService(IProductRepository productRepository, IAdminSession session)
     {
-        private readonly IProductRepository _productRepository;
+        _productRepository = productRepository;
+        _session = session;
+    }
 
-        public ProductService(IProductRepository productRepository)
+    public IEnumerable<ProductCategory> GetAllCategories()
+    {
+        return _productRepository.GetAllCategories().Select(c => CategoryMapper.FromDto(c)!).ToList();
+    }
+
+    public IEnumerable<Product> GetAllProducts() => GetProducts(new ProductFilter());
+
+    public IEnumerable<Product> GetProducts(ProductFilter filter)
+    {
+        return _productRepository.GetProducts(filter).Select(p => ProductMapper.FromDto(p)!).ToList();
+    }
+
+    public IEnumerable<Product> GetProductsByCategory(int categoryId)
+    {
+        return _productRepository.GetProductsByCategory(categoryId).Select(p => ProductMapper.FromDto(p)!).ToList();
+    }
+
+    public Product? GetProductById(int productId)
+    {
+        return ProductMapper.FromDto(_productRepository.GetProductById(productId));
+    }
+
+    public int CreateProduct(Product product)
+    {
+        _session.EnsureAdmin();
+        Validate(product, 0);
+
+        var productId = _productRepository.CreateProduct(ProductMapper.ToDto(product));
+        var createDate = DateTime.Now;
+
+        foreach (var pp in product.Prices ?? Enumerable.Empty<ProductPrice>())
         {
-            _productRepository = productRepository;
-        }
-
-        public bool AddProductCount(int productId, int count, string reason)
-        {
-            if (_productRepository.GetProductById(productId) == null)
-            {
-                return false;
-            }
-
-            _productRepository.AddProductCount(new ProductCountDto
-            {
-                ProductId = productId,
-                Count = count,
-                ChangeReason = reason,
-                Date = DateTime.Now
-            });
-
-            return true;
-        }
-
-        public bool AddProductPrice(int productId, decimal price)
-        {
-            if (_productRepository.GetProductById(productId) == null)
-            {
-                return false;
-            }
-
             _productRepository.AddProductPrice(new ProductPriceDto
             {
                 ProductId = productId,
-                Price = price,
-                Date = DateTime.Now
+                Price = pp.Price,
+                Date = createDate,
             });
-
-            return true;
         }
 
-        public ProductCategory CreateCategory(ProductCategory category)
+        foreach (var pc in product.Counts ?? Enumerable.Empty<ProductCount>())
         {
-            throw new NotImplementedException();
-        }
-
-        public int CreateProduct(Product product)
-        {
-            var productId = _productRepository.CreateProduct(ToDto(product));
-            var createdDate = DateTime.Now;
-
-            foreach (var pp in product.Prices)
-            {
-                _productRepository.AddProductPrice(new ProductPriceDto
-                {
-                    ProductId = productId,
-                    Price = pp.Price,
-                    Date = createdDate,
-                });
-            }
-
-            foreach (var pc in product.Counts)
-            {
-                _productRepository.AddProductCount(new ProductCountDto
-                {
-                    ProductId = productId,
-                    Count = pc.Count,
-                    ChangeReason = pc.ChangeReason,
-                    Date = createdDate,
-                });
-            }
-
-            return productId;
-        }
-
-        public bool DeleteProduct(int productId)
-        {
-            throw new NotImplementedException();
-        }
-
-        public IEnumerable<ProductCategory> GetAllCategories()
-        {
-            return _productRepository.GetAllCategories().Select(FromDto).ToList();
-        }
-
-        public IEnumerable<Product> GetAllProducts()
-        {
-            throw new NotImplementedException();
-        }
-
-        public Product GetProductById(int productId)
-        {
-            return FromDto(_productRepository.GetProductById(productId));
-        }
-
-        public IEnumerable<Product> GetProductsByCategory(int categoryId)
-        {
-            throw new NotImplementedException();
-        }
-
-        public ProductCategory UpdateCategory(ProductCategory category)
-        {
-            throw new NotImplementedException();
-        }
-
-        public bool UpdateProduct(Product product)
-        {
-            throw new NotImplementedException();
-        }
-
-        public bool UpdateProductCount(int productId, int countDiff, string reason)
-        {
-            var product = _productRepository.GetProductById(productId);
-            if (product == null)
-            {
-                return false;
-            }
-
-            var currentProductCount = product.Counts.LastOrDefault()?.Count ?? 0;
             _productRepository.AddProductCount(new ProductCountDto
             {
                 ProductId = productId,
-                Count = currentProductCount + countDiff,
-                ChangeReason = reason,
-                Date = DateTime.Now
+                Count = pc.Count,
+                Date = createDate,
+                ChangeReason = string.IsNullOrWhiteSpace(pc.ChangeReason) ? "Начальный остаток" : pc.ChangeReason,
             });
-
-            return true;
         }
 
-        private ProductCategory FromDto(ProductCategoryDto productCategoryDto)
+        return productId;
+    }
+
+    public bool UpdateProduct(Product product)
+    {
+        _session.EnsureAdmin();
+
+        var existing = _productRepository.GetProductById(product.Id);
+        if (existing == null)
         {
-            return new ProductCategory
-            {
-                Id = productCategoryDto.Id,
-                CategoryName = productCategoryDto.CategoryName,
-            };
+            throw new ServiceValidationException("Товар не найден. Возможно, он уже удалён.");
         }
 
-        private Product FromDto(ProductDto productDto)
+        Validate(product, product.Id);
+
+        var updated = _productRepository.UpdateProduct(ProductMapper.ToDto(product));
+        var now = DateTime.Now;
+
+        // Цена и остаток хранятся как история: новая запись добавляется, только если значение изменилось.
+        var newPrice = (product.Prices ?? Enumerable.Empty<ProductPrice>()).LastOrDefault();
+        var oldPrice = existing.Prices.OrderByDescending(p => p.Date).ThenByDescending(p => p.Id).FirstOrDefault();
+        if (newPrice != null && (oldPrice == null || oldPrice.Price != newPrice.Price))
         {
-            if (productDto == null)
-            {
-                return null;
-            }
-
-            return new Product
-            {
-                Id = productDto.Id,
-                Name = productDto.Name,
-                Description = productDto.Description,
-                Category = FromDto(productDto.Category),
-                Prices = productDto.Prices.Select(pp => new ProductPrice
-                {
-                    Id = pp.Id,
-                    ProductId = pp.ProductId,
-                    Price = pp.Price,
-                    Date = pp.Date,
-                }).ToList(),
-                Counts = productDto.Counts.Select(pc => new ProductCount
-                {
-                    Id = pc.Id,
-                    ProductId = pc.ProductId,
-                    Count = pc.Count,
-                    Date = pc.Date,
-                    ChangeReason = pc.ChangeReason,
-                }).ToList(),
-            };
+            _productRepository.AddProductPrice(new ProductPriceDto { ProductId = product.Id, Price = newPrice.Price, Date = now });
         }
 
-        private ProductDto ToDto(Product product)
+        var newCount = (product.Counts ?? Enumerable.Empty<ProductCount>()).LastOrDefault();
+        var oldCount = existing.Counts.OrderByDescending(c => c.Date).ThenByDescending(c => c.Id).FirstOrDefault();
+        if (newCount != null && (oldCount == null || oldCount.Count != newCount.Count))
         {
-            return new ProductDto
+            _productRepository.AddProductCount(new ProductCountDto
             {
-                Id = product.Id,
-                Name = product.Name,
-                Description = product.Description,
-                Category = new ProductCategoryDto
-                {
-                    Id = product.Category.Id,
-                    CategoryName = product.Category.CategoryName,
-                }
-            };
+                ProductId = product.Id,
+                Count = newCount.Count,
+                Date = now,
+                ChangeReason = string.IsNullOrWhiteSpace(newCount.ChangeReason)
+                    ? "Корректировка администратором"
+                    : newCount.ChangeReason,
+            });
         }
+
+        return updated;
+    }
+
+    public ProductDeleteResult DeleteProduct(int productId)
+    {
+        _session.EnsureAdmin();
+
+        if (_productRepository.GetProductById(productId) == null)
+        {
+            return ProductDeleteResult.NotFound;
+        }
+
+        // Товар из истории заказов физически не удаляем — только скрываем.
+        if (_productRepository.IsProductInOrders(productId))
+        {
+            _productRepository.SoftDeleteProduct(productId);
+            return ProductDeleteResult.Deactivated;
+        }
+
+        _productRepository.DeleteProduct(productId);
+        return ProductDeleteResult.Deleted;
+    }
+
+    public bool SetProductActive(int productId, bool isActive)
+    {
+        _session.EnsureAdmin();
+        return _productRepository.SetProductActive(productId, isActive);
+    }
+
+    public bool AddProductPrice(int productId, decimal price)
+    {
+        _session.EnsureAdmin();
+
+        if (price <= 0)
+        {
+            throw new ServiceValidationException("Цена должна быть больше нуля.");
+        }
+
+        if (_productRepository.GetProductById(productId) == null)
+        {
+            return false;
+        }
+
+        return _productRepository.AddProductPrice(new ProductPriceDto
+        {
+            ProductId = productId,
+            Price = price,
+            Date = DateTime.Now,
+        });
+    }
+
+    public bool AddProductCount(int productId, int count, string reason)
+    {
+        _session.EnsureAdmin();
+
+        if (count < 0)
+        {
+            throw new ServiceValidationException("Остаток не может быть отрицательным.");
+        }
+
+        if (_productRepository.GetProductById(productId) == null)
+        {
+            return false;
+        }
+
+        return _productRepository.AddProductCount(new ProductCountDto
+        {
+            ProductId = productId,
+            Count = count,
+            ChangeReason = reason,
+            Date = DateTime.Now,
+        });
+    }
+
+    private void Validate(Product product, int productId)
+    {
+        var errors = new List<string>();
+
+        var name = product.Name?.Trim() ?? string.Empty;
+        if (name.Length < 2 || name.Length > 200)
+        {
+            errors.Add("Название товара должно содержать от 2 до 200 символов.");
+        }
+
+        var sku = product.Sku?.Trim() ?? string.Empty;
+        if (!SkuRegex.IsMatch(sku))
+        {
+            errors.Add("Артикул: 3–64 символа, только латиница, цифры и знаки - _ .");
+        }
+        else if (_productRepository.SkuExists(sku, productId))
+        {
+            errors.Add("Товар с таким артикулом уже существует.");
+        }
+
+        if (product.Category == null || product.Category.Id <= 0)
+        {
+            errors.Add("Выберите категорию.");
+        }
+
+        if ((product.Description?.Length ?? 0) > 4000)
+        {
+            errors.Add("Описание не должно превышать 4000 символов.");
+        }
+
+        var price = (product.Prices ?? Enumerable.Empty<ProductPrice>()).LastOrDefault();
+        if (price != null && price.Price <= 0)
+        {
+            errors.Add("Цена должна быть больше нуля.");
+        }
+
+        var count = (product.Counts ?? Enumerable.Empty<ProductCount>()).LastOrDefault();
+        if (count != null && count.Count < 0)
+        {
+            errors.Add("Остаток не может быть отрицательным.");
+        }
+
+        if (errors.Count > 0)
+        {
+            throw new ServiceValidationException(errors);
+        }
+
+        product.Name = name;
+        product.Sku = sku;
+        product.Description = product.Description?.Trim() ?? string.Empty;
     }
 }
