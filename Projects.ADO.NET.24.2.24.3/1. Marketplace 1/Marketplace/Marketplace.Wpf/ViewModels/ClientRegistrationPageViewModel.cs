@@ -1,73 +1,41 @@
-﻿using Marketplace.Common.BusinessModels;
-using Marketplace.Common.Contracts.Services;
 using Marketplace.Wpf.ViewServices;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Marketplace.Wpf.Views;
+using Marketplace.Common.BusinessModels;
+using Marketplace.Common.Contracts.Services;
 
-namespace Marketplace.Wpf.ViewModels
+namespace Marketplace.Wpf.ViewModels;
+
+public class ClientRegistrationPageViewModel(ContentManager content,IClientService clients) : ViewModelBase
 {
-    public class ClientRegistrationPageViewModel : ViewModelBase
+    public string Login { get; set; } = "";
+    public string FirstName { get; set; } = "";
+    public string LastName { get; set; } = "";
+    public string Address { get; set; } = "";
+    public Action<string>? ErrorMessage { get; set; }
+    public RelayCommand CreateClientCommand => new(Create);
+
+    public void SetLogin(string login)
     {
-        private readonly ContentManager _contentManager;
+        Login=login;
+        FirstName=LastName=Address="";
+        OnPropertyChanged(string.Empty);
+    }
 
-        private readonly IClientService _clientService;
-
-        private RelayCommand _createClientCommand;
-
-        public ClientRegistrationPageViewModel() { }
-
-        public ClientRegistrationPageViewModel(ContentManager contentManager, IClientService clientService)
+    void Create()
+    {
+        if(new[]{Login,FirstName,LastName,Address}.Any(string.IsNullOrWhiteSpace))
         {
-            _contentManager = contentManager;
-            _clientService = clientService;
+            ErrorMessage?.Invoke("Заполните все поля.");
+            return;
         }
-
-        public string Login { get; set; }
-
-        public string FirstName { get; set; }
-
-        public string LastName { get; set; }
-
-        public string Address { get; set; }
-
-        public Action<string> ErrorMessage { get; set; }
-
-        public RelayCommand CreateClientCommand => _createClientCommand ??
-            (_createClientCommand = new RelayCommand(CreateClient));
-
-        private void CreateClient()
+        if(clients.GetByLogin(Login.Trim())!=null)
         {
-            if (string.IsNullOrEmpty(Login) ||
-                string.IsNullOrEmpty(FirstName) ||
-                string.IsNullOrEmpty(LastName) ||
-                string.IsNullOrEmpty(Address))
-            {
-                ErrorMessage?.Invoke("Заполнены не все поля. Создать клиента невозможно");
-                return;
-            }
-
-            var client = _clientService.GetByLogin(Login);
-            if (client != null)
-            {
-                ErrorMessage?.Invoke("Клиент с таким логином уже существует. Создать клиента невозможно");
-                return;
-            }
-
-            var newClient = new Client
-            {
-                Login = Login,
-                FirstName = FirstName,
-                LastName = LastName,
-                Address = Address,
-            };
-
-            var clientId = _clientService.Create(newClient);
-            client = _clientService.GetById(clientId);
-
-            _contentManager.Client = client;
-            // Отобразить страницу клиента:
-            // _contentManager.SetContent(_clientPage);
+            ErrorMessage?.Invoke("Этот логин уже занят.");
+            return;
         }
+        var client=new Client {Login=Login.Trim(),FirstName=FirstName.Trim(),LastName=LastName.Trim(),Address=Address.Trim()};
+        client.Id=clients.Create(client);
+        SetLogin("");
+        content.OpenShop(client);
     }
 }

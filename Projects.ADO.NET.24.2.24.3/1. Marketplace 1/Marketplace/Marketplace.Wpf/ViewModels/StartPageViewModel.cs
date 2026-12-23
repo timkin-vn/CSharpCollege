@@ -1,28 +1,13 @@
-﻿using Marketplace.Wpf.Views;
 using Marketplace.Wpf.ViewServices;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Marketplace.Wpf.Views;
+using Marketplace.Common.BusinessModels;
+using Marketplace.Common.Contracts.Services;
 
-namespace Marketplace.Wpf.ViewModels
+namespace Marketplace.Wpf.ViewModels;
+
+public class StartPageViewModel(ContentManager content,ClientLoginPage login,ClientRegistrationPage registration) : ViewModelBase
 {
-    public class StartPageViewModel : ViewModelBase
-    {
-        private readonly ContentManager _contentManager;
-
-        private readonly ClientLoginPage _clientLoginPage;
-
-        private RelayCommand _toClientLoginPage;
-
-        public StartPageViewModel() { }
-
-        public StartPageViewModel(ContentManager contentManager, ClientLoginPage clientLoginPage)
-        {
-            _contentManager = contentManager;
-            _clientLoginPage = clientLoginPage;
-        }
-
-        public RelayCommand ToClientLoginPage => _toClientLoginPage ??
-            (_toClientLoginPage = new RelayCommand(() => _contentManager.SetContent(_clientLoginPage)));
-    }
+    public RelayCommand ToClientLoginPage { get; } = new(()=>content.SetContent(login));
+    public RelayCommand Register { get; } = new(()=>content.SetContent(registration));
+    public RelayCommand Admin { get; } = new(()=>content.OpenShop(null));
 }

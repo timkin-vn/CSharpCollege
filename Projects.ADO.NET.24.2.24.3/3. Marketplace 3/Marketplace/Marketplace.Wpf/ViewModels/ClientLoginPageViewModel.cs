@@ -1,56 +1,28 @@
-﻿using Marketplace.Common.Contracts.Services;
-using Marketplace.Wpf.Views;
 using Marketplace.Wpf.ViewServices;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Marketplace.Wpf.Views;
+using Marketplace.Common.BusinessModels;
+using Marketplace.Common.Contracts.Services;
 
-namespace Marketplace.Wpf.ViewModels
+namespace Marketplace.Wpf.ViewModels;
+
+public class ClientLoginPageViewModel(ContentManager content,IClientService clients,ClientRegistrationPage registration) : ViewModelBase
 {
-    public class ClientLoginPageViewModel : ViewModelBase
+    internal Func<bool>? CreateNewClientQuestion;
+    public string ClientLogin { get; set; } = "";
+    public RelayCommand CheckUserLogin => new(Check);
+
+    void Check()
     {
-        private readonly ContentManager _contentManager;
-
-        private readonly IClientService _clientService;
-
-        private readonly ClientRegistrationPage _clientRegistrationPage;
-
-        internal Func<bool> CreateNewClientQuestion;
-
-        private RelayCommand _checkUserLogin;
-
-        public ClientLoginPageViewModel() { }
-
-        public ClientLoginPageViewModel(ContentManager contentManager, 
-            IClientService clientService, 
-            ClientRegistrationPage clientRegistrationPage)
+        if(string.IsNullOrWhiteSpace(ClientLogin)) throw new ArgumentException("Введите логин.");
+        var client=clients.GetByLogin(ClientLogin.Trim());
+        if(client!=null) content.OpenShop(client);
+        else if(CreateNewClientQuestion?.Invoke()==true)
         {
-            _contentManager = contentManager;
-            _clientService = clientService;
-            _clientRegistrationPage = clientRegistrationPage;
+            if (registration.DataContext is ClientRegistrationPageViewModel vm) vm.SetLogin(ClientLogin.Trim());
+            content.SetContent(registration);
         }
-
-        public string ClientLogin { get; set; }
-
-        public RelayCommand CheckUserLogin => _checkUserLogin ??
-            (_checkUserLogin = new RelayCommand(CheckUser));
-
-        private void CheckUser()
-        {
-            var client = _clientService.GetByLogin(ClientLogin);
-            if (client != null)
-            {
-                _contentManager.Client = client;
-                // Отобразить страницу клиента:
-                // _contentManager.SetContent(_clientPage);
-                return;
-            }
-
-            if (CreateNewClientQuestion?.Invoke() ?? false)
-            {
-                // Отобразить страницу регистрации клиента:
-                _contentManager.SetContent(_clientRegistrationPage);
-            }
-        }
+        else return;
+        ClientLogin="";
+        OnPropertyChanged(nameof(ClientLogin));
     }
 }

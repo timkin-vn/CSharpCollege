@@ -1,22 +1,19 @@
-﻿using Marketplace.Common.BusinessModels;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Marketplace.Common.BusinessModels;
+using Marketplace.Common.Contracts.Services;
+using Marketplace.Wpf.ViewModels;
+using Marketplace.Wpf.Views;
 using System.Windows.Controls;
 
-namespace Marketplace.Wpf.ViewServices
+namespace Marketplace.Wpf.ViewServices;
+
+public class ContentManager(IProductService products,IOrderService orders)
 {
-    public class ContentManager
+    public MainWindow MainWindow { private get; set; } = null!;
+    public void SetContent(UserControl page) => MainWindow.SetMainContent(page);
+
+    public void OpenShop(Client? client)
     {
-        private MainWindow _mainWindow;
-
-        public MainWindow MainWindow { set => _mainWindow = value; }
-
-        public void SetContent(UserControl userControl)
-        {
-            _mainWindow.SetMainContent(userControl);
-        }
-
-        public Client Client { get; set; }
+        // A fresh view model keeps baskets separate between sessions.
+        SetContent(new ShopPage { DataContext=new ShopViewModel(products,orders,client) });
     }
 }
