@@ -1,7 +1,0 @@
-<Solution>
-  <Project Path="Marketplace.Business/Marketplace.Business.csproj" />
-  <Project Path="Marketplace.Common/Marketplace.Common.csproj" />
-  <Project Path="Marketplace.DataAccess/Marketplace.DataAccess.csproj" />
-  <Project Path="Marketplace.UnitTests/Marketplace.UnitTests.csproj" />
-  <Project Path="Marketplace.Wpf/Marketplace.Wpf.csproj" />
-</Solution>
