@@ -54,7 +54,8 @@ namespace Marketplace.Business.Services
 
         public ProductCategory CreateCategory(ProductCategory category)
         {
-            throw new NotImplementedException();
+            var result = _productRepository.CreateCategory(ToDto(category));
+            return FromDto(result);
         }
 
         public int CreateProduct(Product product)
@@ -113,12 +114,13 @@ namespace Marketplace.Business.Services
 
         public ProductCategory UpdateCategory(ProductCategory category)
         {
-            throw new NotImplementedException();
+            var result = _productRepository.UpdateCategory(ToDto(category));
+            return result != null ? FromDto(result) : null;
         }
 
         public bool UpdateProduct(Product product)
         {
-            throw new NotImplementedException();
+            return _productRepository.UpdateProduct(ToDto(product));
         }
 
         public bool UpdateProductCount(int productId, int countDiff, string reason)
@@ -197,6 +199,14 @@ namespace Marketplace.Business.Services
                     Id = product.Category.Id,
                     CategoryName = product.Category.CategoryName,
                 }
+            };
+        }
+        private ProductCategoryDto ToDto(ProductCategory category)
+        {
+            return new ProductCategoryDto
+            {
+                Id = category.Id,
+                CategoryName = category.CategoryName,
             };
         }
     }

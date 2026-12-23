@@ -60,7 +60,25 @@ namespace Marketplace.DataAccess.Repositories
 
         public ProductCategoryDto CreateCategory(ProductCategoryDto category)
         {
-            throw new NotImplementedException();
+            var insertQuery = """
+                insert into "Categories" ("Name")
+                values (@name)
+                returning "Id"
+                """;
+
+            using (var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString()))
+            {
+                connection.Open();
+
+                using (var command = new NpgsqlCommand(insertQuery, connection) { CommandType = System.Data.CommandType.Text })
+                {
+                    command.Parameters.AddWithValue("name", category.CategoryName);
+
+                    var insertResult = command.ExecuteScalar();
+                    category.Id = (int)insertResult;
+                    return category;
+                }
+            }
         }
 
         public int CreateProduct(ProductDto productDto)
@@ -89,7 +107,41 @@ namespace Marketplace.DataAccess.Repositories
 
         public bool DeleteProduct(int productId)
         {
-            throw new NotImplementedException();
+            using (var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString()))
+            {
+                connection.Open();
+                using (var transaction = connection.BeginTransaction())
+                {
+                    // Сначала чистим зависимые записи, потом сам товар
+                    using (var cmd = new NpgsqlCommand(
+                        """delete from "ProductPrices" where "ProductId" = @id""",
+                        connection, transaction))
+                    {
+                        cmd.Parameters.AddWithValue("id", productId);
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    using (var cmd = new NpgsqlCommand(
+                        """delete from "ProductCounts" where "ProductId" = @id""",
+                        connection, transaction))
+                    {
+                        cmd.Parameters.AddWithValue("id", productId);
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    int deleted;
+                    using (var cmd = new NpgsqlCommand(
+                        """delete from "Products" where "Id" = @id""",
+                        connection, transaction))
+                    {
+                        cmd.Parameters.AddWithValue("id", productId);
+                        deleted = cmd.ExecuteNonQuery();
+                    }
+
+                    transaction.Commit();
+                    return deleted == 1;
+                }
+            }
         }
 
         public IEnumerable<ProductCategoryDto> GetAllCategories()
@@ -183,16 +235,56 @@ namespace Marketplace.DataAccess.Repositories
 
         public ProductCategoryDto UpdateCategory(ProductCategoryDto category)
         {
-            throw new NotImplementedException();
+            var updateQuery = """
+                update "Categories"
+                set "Name" = @name
+                where "Id" = @id
+                """;
+
+            using (var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString()))
+            {
+                connection.Open();
+
+                using (var command = new NpgsqlCommand(updateQuery, connection) { CommandType = System.Data.CommandType.Text })
+                {
+                    command.Parameters.AddWithValue("name", category.CategoryName);
+                    command.Parameters.AddWithValue("id", category.Id);
+
+                    var count = command.ExecuteNonQuery();
+                    return count == 1 ? category : null;
+                }
+            }
         }
 
         public bool UpdateProduct(ProductDto productDto)
         {
-            throw new NotImplementedException();
+            var updateQuery = """
+                update "Products"
+                set
+                    "Name" = @name,
+                    "Description" = @description,
+                    "CategoryId" = @categoryId
+                where
+                    "Id" = @id
+                """;
+
+            using (var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString()))
+            {
+                connection.Open();
+
+                using (var command = new NpgsqlCommand(updateQuery, connection) { CommandType = System.Data.CommandType.Text })
+                {
+                    command.Parameters.AddWithValue("name", productDto.Name);
+                    command.Parameters.AddWithValue("description", productDto.Description);
+                    command.Parameters.AddWithValue("categoryId", productDto.Category.Id);
+                    command.Parameters.AddWithValue("id", productDto.Id);
+
+                    var count = command.ExecuteNonQuery();
+                    return count == 1;
+                }
+            }
         }
 
-        // Загружает товары вместе с категорией, ценами и остатками
-        // Цены и остатки подтягиваются отдельными запросами и группируются по ProductId
         private List<ProductDto> LoadProductsWithDetails(
             string productsQuery,
             int? productId = null,
@@ -244,12 +336,13 @@ namespace Marketplace.DataAccess.Repositories
                     return products;
                 }
 
-                // Цены
+                // Цены обязательно с order by "Id"
                 var pricesQuery = productId.HasValue
                     ? """
                       select "Id", "ProductId", "Price", "Date"
                       from "ProductPrices"
                       where "ProductId" = @productId
+                      order by "Id"
                       """
                     : categoryId.HasValue
                         ? """
@@ -257,10 +350,12 @@ namespace Marketplace.DataAccess.Repositories
                           from "ProductPrices" pp
                           join "Products" p on pp."ProductId" = p."Id"
                           where p."CategoryId" = @categoryId
+                          order by pp."Id"
                           """
                         : """
                           select "Id", "ProductId", "Price", "Date"
                           from "ProductPrices"
+                          order by "Id"
                           """;
 
                 using (var command = new NpgsqlCommand(pricesQuery, connection) { CommandType = System.Data.CommandType.Text })
@@ -288,12 +383,13 @@ namespace Marketplace.DataAccess.Repositories
                     }
                 }
 
-                // Остатки
+                // Остатки обязательно с order by "Id"
                 var countsQuery = productId.HasValue
                     ? """
                       select "Id", "ProductId", "Count", "Date", "ChangeReason"
                       from "ProductCounts"
                       where "ProductId" = @productId
+                      order by "Id"
                       """
                     : categoryId.HasValue
                         ? """
@@ -301,10 +397,12 @@ namespace Marketplace.DataAccess.Repositories
                           from "ProductCounts" pc
                           join "Products" p on pc."ProductId" = p."Id"
                           where p."CategoryId" = @categoryId
+                          order by pc."Id"
                           """
                         : """
                           select "Id", "ProductId", "Count", "Date", "ChangeReason"
                           from "ProductCounts"
+                          order by "Id"
                           """;
 
                 using (var command = new NpgsqlCommand(countsQuery, connection) { CommandType = System.Data.CommandType.Text })
