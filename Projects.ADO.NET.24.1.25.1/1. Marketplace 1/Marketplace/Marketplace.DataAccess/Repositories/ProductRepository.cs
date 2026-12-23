@@ -388,7 +388,7 @@ namespace Marketplace.DataAccess.Repositories
         private static IEnumerable<ProductPriceDto> GetProductPrices(NpgsqlConnection connection, int productId)
         {
             var query = """
-                select "Id", "ProductId", "Price", "Date" from "ProductCounts" where "ProductId" = @productId;
+                select "Id", "ProductId", "Price", "Date" from "ProductPrices" where "ProductId" = @productId;
                 """;
             var result = new List<ProductPriceDto>();
             using (var command = new NpgsqlCommand(query, connection)

@@ -159,14 +159,15 @@ namespace Marketplace.DataAccess.Repositories
                                 LastName = reader.GetString(6),
                                 Address = reader.GetString(7),
                             },
-                            Products = ReadOrderProducts(connection, orderId),
-                            Statuses = ReadOrderStatuses(connection, orderId),
+                            
                         };
                     }
                 }
 
                 // TODO: Добавить выборку списков товаров и статусов
-
+                if (result is null) return null;
+                result.Products = ReadOrderProducts(connection, orderId);
+                result.Statuses = ReadOrderStatuses(connection, orderId);
                 return result;
             }
         }
@@ -323,11 +324,11 @@ namespace Marketplace.DataAccess.Repositories
         private static List<OrderStatusDto> ReadOrderStatuses(NpgsqlConnection connection, int orderId)
         {
             var query = """
-        select "Id", "OrderId", s."Id", s."Desription", or."Date"
-        from "OrderStatuses"
-        join "Statuses" s on s."Id" = or."StatusId"
-        where "OrderId" = @orderId
-        order by "Date"
+        select os."Id", os."OrderId", s."Id", s."Status", s."OrderValue", os."Date"
+        from "OrderStatuses" os
+        join "Statuses" s on s."Id" = os."StatusId"
+        where os."OrderId" = @orderId
+        order by os."Date"
         """;
 
             var statuses = new List<OrderStatusDto>();

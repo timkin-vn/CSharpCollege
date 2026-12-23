@@ -35,5 +35,13 @@ namespace Marketplace.UnitTests.RepositoryTests
             Assert.That(() => gotOrder.Client != null);
             Assert.That(gotOrder.Client.Id, Is.EqualTo(newOrder.Client.Id));
         }
+
+        [Test]
+        public void DeleteTest()
+        {
+            var rnd = new Random();
+            var orderRepository = new OrderRepository();
+            
+        }
     }
 }

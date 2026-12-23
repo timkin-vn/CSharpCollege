@@ -32,5 +32,14 @@ namespace Marketplace.UnitTests.RepositoryTests
             Assert.That(newProduct.Category.Id, Is.EqualTo(gotProduct.Category.Id));
             Assert.That(newProduct.Category.CategoryName, Is.EqualTo(gotProduct.Category.CategoryName));
         }
+        [Test]
+        public void DeleteProduct()
+        {
+            var rnd = new Random();
+            var repository = new ProductRepository();
+            var products = repository.GetAllProducts().ToList();
+            var id = products[rnd.Next(products.Count)].Id;
+            Assert.That(repository.DeleteProduct(id), Is.True);
+        }
     }
 }
