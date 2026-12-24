@@ -1,6 +1,5 @@
 ﻿using Marketplace.Common.Dtos;
 using Marketplace.DataAcces.EF.Repositories;
-using Marketplace.DataAccess.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Text;

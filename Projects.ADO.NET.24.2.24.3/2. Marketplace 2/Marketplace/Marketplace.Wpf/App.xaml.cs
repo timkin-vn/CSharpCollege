@@ -2,7 +2,7 @@
 using Marketplace.Common.Contracts.Repositories;
 using Marketplace.Common.Contracts.Services;
 using Marketplace.DataAcces.EF.Repositories;
-using Marketplace.DataAccess.Repositories;
+using Marketplace.Wpf.Modules;
 using Marketplace.Wpf.ViewModels;
 using Marketplace.Wpf.Views;
 using Marketplace.Wpf.ViewServices;
@@ -13,9 +13,6 @@ using System.Windows;
 
 namespace Marketplace.Wpf
 {
-    /// <summary>
-    /// Interaction logic for App.xaml
-    /// </summary>
     public partial class App : Application
     {
         private readonly IServiceProvider _serviceProvider;
@@ -48,6 +45,12 @@ namespace Marketplace.Wpf
             services.AddSingleton<ClientRegistrationPageViewModel>();
 
             services.AddSingleton<ContentManager>();
+
+            services.AddAdminBase();
+            services.AddCategoriesModule();
+            services.AddProductsModule();
+            services.AddMediaModule();
+            services.AddClientShop();
         }
 
         private void Application_Startup(object sender, StartupEventArgs e)

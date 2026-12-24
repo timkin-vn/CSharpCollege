@@ -1,32 +1,30 @@
-﻿using Marketplace.Common.BusinessModels;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Marketplace.Common.BusinessModels;
+using Marketplace.Common.BusinessModels.Enums;
 
-namespace Marketplace.Common.Contracts.Services
+namespace Marketplace.Common.Contracts.Services;
+
+public interface IProductService
 {
-    public interface IProductService
-    {
-        IEnumerable<ProductCategory> GetAllCategories();
+    IEnumerable<ProductCategory> GetAllCategories();
 
-        ProductCategory UpdateCategory(ProductCategory category);
+    IEnumerable<Product> GetAllProducts();
 
-        ProductCategory CreateCategory(ProductCategory category);
+    IEnumerable<Product> GetProducts(ProductFilter filter);
 
-        IEnumerable<Product> GetAllProducts();
+    IEnumerable<Product> GetProductsByCategory(int categoryId);
 
-        IEnumerable<Product> GetProductsByCategory(int categoryId);
+    Product? GetProductById(int productId);
 
-        Product GetProductById(int productId);
+    int CreateProduct(Product product);
 
-        int CreateProduct(Product productDto);
+    bool UpdateProduct(Product product);
 
-        bool UpdateProduct(Product productDto);
+    /// <summary>Если товар есть в заказах, он только деактивируется и скрывается (история заказов защищена).</summary>
+    ProductDeleteResult DeleteProduct(int productId);
 
-        bool DeleteProduct(int productId);
+    bool SetProductActive(int productId, bool isActive);
 
-        bool AddProductPrice(int productId, decimal price);
+    bool AddProductPrice(int productId, decimal price);
 
-        bool AddProductCount(int productId, int count, string reason);
-    }
+    bool AddProductCount(int productId, int count, string reason);
 }
