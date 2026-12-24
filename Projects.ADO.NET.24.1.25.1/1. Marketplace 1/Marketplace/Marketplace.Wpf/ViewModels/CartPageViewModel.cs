@@ -61,11 +61,17 @@ namespace Marketplace.Wpf.ViewModels
                 }
             });
 
-            CheckoutCommand = new RelayCommand(PlaceOrder, () => !IsCartEmpty);
+            CheckoutCommand = new RelayCommand(PlaceOrder);
         }
 
         private void PlaceOrder()
         {
+            if (IsCartEmpty)
+            {
+                MessageBox.Show("Корзина пуста.", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
             if (_appData.Client == null)
             {
                 MessageBox.Show("Сначала войдите в систему.", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -85,7 +91,7 @@ namespace Marketplace.Wpf.ViewModels
             }
         }
 
-        private void RefreshTotals()
+        public void RefreshTotals()
         {
             var temp = Items.ToList();
             Items.Clear();

@@ -1,42 +1,32 @@
-﻿using Marketplace.Common.Contracts.Services;
-using Marketplace.Wpf.ViewModels;
+﻿using Marketplace.Wpf.ViewModels;
 using Marketplace.Wpf.Views;
-using System.Text;
+using Marketplace.Wpf.ViewServices;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace Marketplace.Wpf
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
-        private readonly UserControl _startPage;
+        private readonly ContentManager _contentManager;
+        private readonly StartPage _startPage;
 
-        public MainWindow(MainWindowViewModel viewModel, StartPage startPage)
+        public MainWindow(MainWindowViewModel viewModel, ContentManager contentManager, StartPage startPage)
         {
-            _startPage = startPage;
-
             InitializeComponent();
             DataContext = viewModel;
+            _contentManager = contentManager;
+            _startPage = startPage;
         }
 
-        public void SetMainContent(UserControl userControl)
+        public void SetMainContent(UserControl content)
         {
-            MainContainer.Child = userControl;
+            MainContainer.Child = content;
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            SetMainContent(_startPage);
+            _contentManager.SetContent(_startPage);
         }
     }
 }

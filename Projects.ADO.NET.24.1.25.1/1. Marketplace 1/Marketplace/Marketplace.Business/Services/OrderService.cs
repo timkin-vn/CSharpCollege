@@ -10,10 +10,12 @@ namespace Marketplace.Business.Services
     public class OrderService : IOrderService
     {
         private readonly IOrderRepository _orderRepository;
+        private readonly IProductRepository _productRepository;
 
-        public OrderService(IOrderRepository orderRepository)
+        public OrderService(IOrderRepository orderRepository, IProductRepository productRepository)
         {
             _orderRepository = orderRepository;
+            _productRepository = productRepository;
         }
 
         public int PlaceOrder(int clientId, IEnumerable<OrderProductDto> items)
@@ -37,13 +39,26 @@ namespace Marketplace.Business.Services
             {
                 item.OrderId = orderId;
                 _orderRepository.AddProductToOrder(item);
+
+                // Списываем купленное количество со склада
+                var productFromDb = _productRepository.GetProductById(item.ProductId);
+                int currentStock = productFromDb?.Counts?.LastOrDefault()?.Count ?? 0;
+                int newStock = Math.Max(0, currentStock - item.Count);
+
+                _productRepository.AddProductCount(new ProductCountDto
+                {
+                    ProductId = item.ProductId,
+                    Count = newStock,
+                    Date = DateTime.UtcNow,
+                    ChangeReason = $"Заказ №{orderId}"
+                });
             }
 
             _orderRepository.AddOrderStatus(new OrderStatusDto
             {
                 OrderId = orderId,
                 Date = DateTime.UtcNow,
-                Status = new StatusDto { Id = 1 } // 1 = "Создан"
+                Status = new StatusDto { Id = 1 }
             });
 
             return orderId;

@@ -7,6 +7,34 @@
              d:DesignHeight="650" d:DesignWidth="950"
              Background="#F5F7FA">
 
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+
+        <Style x:Key="StepDot" TargetType="Border">
+            <Setter Property="Width" Value="24"/>
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Background" Value="#E2E8F0"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding}" Value="True">
+                    <Setter Property="Background" Value="#2563EB"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="StepLine" TargetType="Border">
+            <Setter Property="Height" Value="3"/>
+            <Setter Property="Background" Value="#E2E8F0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="4,0"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding}" Value="True">
+                    <Setter Property="Background" Value="#2563EB"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
     <Grid Margin="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -23,21 +51,74 @@
             <ItemsControl ItemsSource="{Binding Orders}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Background="White" CornerRadius="12" Padding="20" Margin="0,0,0,14">
+                        <Border Background="White" CornerRadius="12" Padding="20" Margin="0,0,0,16">
                             <Border.Effect>
                                 <DropShadowEffect Color="#101828" Opacity="0.06" BlurRadius="12" ShadowDepth="2"/>
                             </Border.Effect>
                             <StackPanel>
-                                <Grid Margin="0,0,0,12">
+                                <Grid Margin="0,0,0,16">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="{Binding Id, StringFormat=Заказ №{0}}" FontSize="18" FontWeight="Bold" Foreground="#0F172A"/>
                                         <TextBlock Text="{Binding CreatedAt, StringFormat=от {0:dd.MM.yyyy HH:mm}}" FontSize="14" Foreground="#64748B" Margin="10,0,0,0" VerticalAlignment="Center"/>
+
+                                        <Border Background="#EFF6FF" CornerRadius="8" Padding="10,4" Margin="14,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding CurrentStatusName}" FontSize="12" FontWeight="SemiBold" Foreground="#2563EB"/>
+                                        </Border>
                                     </StackPanel>
 
-                                    <TextBlock Text="{Binding TotalCost, StringFormat={}{0:N0} ₽}" FontSize="18" FontWeight="Bold" Foreground="#2563EB" HorizontalAlignment="Right"/>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                        <Button Content="Следующий этап →" Padding="10,5" Margin="0,0,14,0" FontSize="12"
+                                                Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" Cursor="Hand"
+                                                Visibility="{Binding CanAdvance, Converter={StaticResource BoolToVis}}"
+                                                Command="{Binding DataContext.NextStatusCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}"/>
+
+                                        <TextBlock Text="{Binding TotalCost, StringFormat={}{0:N0} ₽}" FontSize="18" FontWeight="Bold" Foreground="#2563EB" VerticalAlignment="Center"/>
+                                    </StackPanel>
                                 </Grid>
 
-                                <Separator Background="#F1F5F9" Margin="0,0,0,12"/>
+                                <Border Background="#F8FAFC" CornerRadius="10" Padding="16,12" Margin="0,0,0,14">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="6"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Border Grid.Row="0" Grid.Column="0" DataContext="{Binding IsStep1Done}" Style="{StaticResource StepDot}">
+                                            <TextBlock Text="1" Foreground="White" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <Border Grid.Row="0" Grid.Column="1" DataContext="{Binding IsStep2Done}" Style="{StaticResource StepLine}"/>
+
+                                        <Border Grid.Row="0" Grid.Column="2" DataContext="{Binding IsStep2Done}" Style="{StaticResource StepDot}">
+                                            <TextBlock Text="2" Foreground="White" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <Border Grid.Row="0" Grid.Column="3" DataContext="{Binding IsStep3Done}" Style="{StaticResource StepLine}"/>
+
+                                        <Border Grid.Row="0" Grid.Column="4" DataContext="{Binding IsStep3Done}" Style="{StaticResource StepDot}">
+                                            <TextBlock Text="3" Foreground="White" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <Border Grid.Row="0" Grid.Column="5" DataContext="{Binding IsStep4Done}" Style="{StaticResource StepLine}"/>
+
+                                        <Border Grid.Row="0" Grid.Column="6" DataContext="{Binding IsStep4Done}" Style="{StaticResource StepDot}">
+                                            <TextBlock Text="✓" Foreground="White" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Создан" FontSize="12" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Center"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="2" Text="Оплачен" FontSize="12" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Center"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="4" Text="В пути" FontSize="12" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Center"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="6" Text="Доставлен" FontSize="12" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
 
                                 <ItemsControl ItemsSource="{Binding Products}">
                                     <ItemsControl.ItemTemplate>

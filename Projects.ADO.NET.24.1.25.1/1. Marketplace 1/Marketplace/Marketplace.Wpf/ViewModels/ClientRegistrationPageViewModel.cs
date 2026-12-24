@@ -3,77 +3,86 @@ using Marketplace.Common.Contracts.Services;
 using Marketplace.Wpf.Views;
 using Marketplace.Wpf.ViewServices;
 using System;
-using System.Collections.Generic;
-using System.Text;
+using System.Windows;
 
 namespace Marketplace.Wpf.ViewModels
 {
     public class ClientRegistrationPageViewModel : ViewModelBase
     {
         private readonly ContentManager _contentManager;
-
         private readonly ApplicationData _applicationData;
-
         private readonly IClientService _clientService;
-
-        private RelayCommand _createClientCommand;
+        private readonly CartPage _nextPage;
+        private readonly IServiceProvider _serviceProvider;
 
         public string Login { get; set; }
-
+        public string Password { get; set; }
         public string FirstName { get; set; }
-
         public string LastName { get; set; }
-
         public string Address { get; set; }
 
-        public Action<string> ErrorMessage { get; set; }
+        public RelayCommand CreateClientCommand { get; }
+        public RelayCommand BackToLoginCommand { get; }
 
         public ClientRegistrationPageViewModel() { }
 
-        public ClientRegistrationPageViewModel(ContentManager contentManager, 
-            ApplicationData applicationData, 
-            IClientService clientService)
+        public ClientRegistrationPageViewModel(
+            ContentManager contentManager,
+            ApplicationData applicationData,
+            IClientService clientService,
+            CartPage nextPage,
+            IServiceProvider serviceProvider)
         {
             _contentManager = contentManager;
             _applicationData = applicationData;
             _clientService = clientService;
-        }
+            _nextPage = nextPage;
+            _serviceProvider = serviceProvider;
 
-        public RelayCommand CreateClientCommand => _createClientCommand ??
-            (_createClientCommand = new RelayCommand(CreateClient));
+            CreateClientCommand = new RelayCommand(CreateClient);
+            BackToLoginCommand = new RelayCommand(GoToLogin);
+        }
 
         private void CreateClient()
         {
-            if (string.IsNullOrEmpty(Login) ||
-                string.IsNullOrEmpty(FirstName) ||
-                string.IsNullOrEmpty(LastName) ||
-                string.IsNullOrEmpty(Address))
+            if (string.IsNullOrWhiteSpace(Login) ||
+                string.IsNullOrWhiteSpace(Password) ||
+                string.IsNullOrWhiteSpace(FirstName) ||
+                string.IsNullOrWhiteSpace(LastName) ||
+                string.IsNullOrWhiteSpace(Address))
             {
-                ErrorMessage?.Invoke("Заполнены не все поля. Создать клиента невозможно");
+                MessageBox.Show("Заполнены не все поля. Создать клиента невозможно.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            var client = _clientService.GetByLogin(Login);
-            if (client != null)
+            try
             {
-                ErrorMessage?.Invoke("Клиент с таким логином уже существует. Создать клиента невозможно");
-                return;
+                var newClient = new Client
+                {
+                    Login = Login,
+                    Password = Password,
+                    FirstName = FirstName,
+                    LastName = LastName,
+                    Address = Address,
+                };
+
+                var clientId = _clientService.Create(newClient);
+                var client = _clientService.GetById(clientId);
+
+                _applicationData.Client = client;
+                MessageBox.Show("Регистрация прошла успешно!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                _contentManager.SetContent(_nextPage);
             }
-
-            var newClient = new Client
+            catch (Exception ex)
             {
-                Login = Login,
-                FirstName = FirstName,
-                LastName = LastName,
-                Address = Address,
-            };
+                MessageBox.Show(ex.Message, "Ошибка регистрации", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
 
-            var clientId = _clientService.Create(newClient);
-            client = _clientService.GetById(clientId);
-
-            _applicationData.Client = client;
-            // Отобразить страницу клиента:
-            //_contentManager.SetContent(_clientPage);
+        private void GoToLogin()
+        {
+            var loginPage = (UserLoginPage)_serviceProvider.GetService(typeof(UserLoginPage));
+            _contentManager.SetContent(loginPage);
         }
     }
 }

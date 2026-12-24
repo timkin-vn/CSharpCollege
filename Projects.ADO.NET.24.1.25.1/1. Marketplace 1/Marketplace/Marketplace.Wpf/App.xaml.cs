@@ -6,15 +6,11 @@ using Marketplace.Wpf.ViewModels;
 using Marketplace.Wpf.Views;
 using Marketplace.Wpf.ViewServices;
 using Microsoft.Extensions.DependencyInjection;
-using System.Configuration;
-using System.Data;
+using System;
 using System.Windows;
 
 namespace Marketplace.Wpf
 {
-    /// <summary>
-    /// Interaction logic for App.xaml
-    /// </summary>
     public partial class App : Application
     {
         private IServiceProvider _serviceProvider;
@@ -40,14 +36,22 @@ namespace Marketplace.Wpf
             services.AddSingleton<StartPage>();
             services.AddSingleton<UserLoginPage>();
             services.AddSingleton<ClientRegistrationPage>();
+            services.AddSingleton<CartPage>();
+            services.AddSingleton<OrdersPage>();
 
             services.AddSingleton<MainWindowViewModel>();
             services.AddSingleton<StartPageViewModel>();
             services.AddSingleton<UserLoginPageViewModel>();
             services.AddSingleton<ClientRegistrationPageViewModel>();
+            services.AddSingleton<CartPageViewModel>();
+            services.AddSingleton<OrdersPageViewModel>();
 
             services.AddSingleton<ContentManager>();
             services.AddSingleton<ApplicationData>();
+            
+            services.AddSingleton<ProfilePage>();
+            services.AddSingleton<ProfilePageViewModel>();
+
         }
 
         private void Application_Startup(object sender, StartupEventArgs e)

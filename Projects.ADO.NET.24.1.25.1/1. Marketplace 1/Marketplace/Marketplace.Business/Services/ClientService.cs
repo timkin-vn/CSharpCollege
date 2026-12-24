@@ -4,7 +4,7 @@ using Marketplace.Common.Contracts.Services;
 using Marketplace.Common.Dtos;
 using System;
 using System.Collections.Generic;
-using System.Text;
+using System.Linq;
 
 namespace Marketplace.Business.Services
 {
@@ -19,7 +19,33 @@ namespace Marketplace.Business.Services
 
         public int Create(Client client)
         {
+            if (string.IsNullOrWhiteSpace(client.Login) || string.IsNullOrWhiteSpace(client.Password))
+            {
+                throw new ArgumentException("Логин и пароль обязательны для заполнения.");
+            }
+
+            if (_clientRepository.GetByLogin(client.Login) != null)
+            {
+                throw new InvalidOperationException("Пользователь с таким логином уже существует.");
+            }
+
             return _clientRepository.Create(ToDto(client));
+        }
+
+        public Client Login(string login, string password)
+        {
+            if (string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(password))
+            {
+                return null;
+            }
+
+            var dto = _clientRepository.GetByLogin(login);
+            if (dto == null || dto.Password != password)
+            {
+                return null;
+            }
+
+            return FromDto(dto);
         }
 
         public bool Delete(int clientId)
@@ -53,6 +79,7 @@ namespace Marketplace.Business.Services
             {
                 Id = client.Id,
                 Login = client.Login,
+                Password = client.Password,
                 FirstName = client.FirstName,
                 LastName = client.LastName,
                 Address = client.Address,
@@ -70,6 +97,7 @@ namespace Marketplace.Business.Services
             {
                 Id = clientDto.Id,
                 Login = clientDto.Login,
+                Password = clientDto.Password,
                 FirstName = clientDto.FirstName,
                 LastName = clientDto.LastName,
                 Address = clientDto.Address,
