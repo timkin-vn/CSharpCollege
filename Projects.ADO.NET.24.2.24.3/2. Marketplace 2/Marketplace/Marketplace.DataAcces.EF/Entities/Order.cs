@@ -13,6 +13,7 @@ namespace Marketplace.DataAcces.EF.Entities
         public decimal TotalCost { get; set; }
 
         public DateTime CreatedAt { get; set; }
+        public string DeliveryAddress { get; set; } = string.Empty;
 
         public Client Client { get; set; }
 

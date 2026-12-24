@@ -1,6 +1,5 @@
 ﻿using Marketplace.Common.Dtos;
 using Marketplace.DataAcces.EF.Repositories;
-using Marketplace.DataAccess.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Net;
@@ -46,7 +45,7 @@ namespace Marketplace.UnitTests.RepositoryTests
         public void GetAllTest()
         {
             var rnd = new Random();
-            var repository = new ClientRepository();
+            var repository = new ClientRepositoryEF();
             var clients = repository.GetAll();
             var newClient = new ClientDto
             {
@@ -68,7 +67,7 @@ namespace Marketplace.UnitTests.RepositoryTests
         public void UpdateTest()
         {
             var rnd = new Random();
-            var repository = new ClientRepository();
+            var repository = new ClientRepositoryEF();
             var newClient = new ClientDto
             {
                 Login = $"Client{rnd.Next(100)}",
