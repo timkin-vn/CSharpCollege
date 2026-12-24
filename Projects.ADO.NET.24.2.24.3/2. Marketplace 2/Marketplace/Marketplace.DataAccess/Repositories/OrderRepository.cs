@@ -1,4 +1,5 @@
 ﻿using Marketplace.Common.BusinessModels;
+using Marketplace.Common.BusinessModels.Enums;
 using Marketplace.Common.Contracts.Repositories;
 using Marketplace.Common.Dtos;
 using Marketplace.DataAccess.Infrastructure;
@@ -50,68 +51,81 @@ namespace Marketplace.DataAccess.Repositories
             throw new NotImplementedException();
         }
 
-        public OrderDto GetOrder(int orderId)
+        public OrderDto GetOrder(int orderId) => ReadOrders("o.\"Id\" = @id", orderId).FirstOrDefault();
+
+        public IEnumerable<OrderDto> GetOrdersByClientId(int clientId) => ReadOrders("o.\"ClientId\" = @id", clientId);
+
+        // condition — только константы из двух методов выше, значение передаётся параметром.
+        private static List<OrderDto> ReadOrders(string condition, int id)
         {
-            var selectQuery = """
+            var query = $"""
                 select
-                    o."Id" "OrderId",
-                    o."Date",
-                    o."TotalCost",
-                    c."Id" "ClientId",
-                    c."Login",
-                    c."FirstName",
-                    c."LastName",
-                    c."Address"
+                    o."Id", o."Date", o."TotalCost", o."DeliveryAddress", o."Status",
+                    c."Id", c."Login", c."FirstName", c."LastName", c."Address"
                 from
                     "Orders" o
                     join "Clients" c on o."ClientId" = c."Id"
                 where
-                    o."Id" = @orderId
+                    {condition}
+                order by o."Date" desc, o."Id" desc
                 """;
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
 
-            // TODO: Добавить запросы на извлечение списка товаров и списка статусов
-
-            using (var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString()))
+            var result = new List<OrderDto>();
+            using (var command = new NpgsqlCommand(query, connection))
             {
-                connection.Open();
-                OrderDto result = null;
-
-                using (var command = new NpgsqlCommand(selectQuery, connection) { CommandType = System.Data.CommandType.Text })
+                command.Parameters.AddWithValue("id", id);
+                using var reader = command.ExecuteReader();
+                while (reader.Read())
                 {
-                    command.Parameters.AddWithValue("orderId", orderId);
-                    using (var reader = command.ExecuteReader())
+                    var status = (OrderStatusEnum)reader.GetInt32(4);
+                    result.Add(new OrderDto
                     {
-                        if (!reader.Read())
+                        Id = reader.GetInt32(0),
+                        CreatedAt = reader.GetDateTime(1),
+                        TotalCost = reader.GetDecimal(2),
+                        DeliveryAddress = reader.GetString(3),
+                        StatusName = status == OrderStatusEnum.Created ? "Создан" : status.ToString(),
+                        Client = new ClientDto
                         {
-                            return null;
-                        }
+                            Id = reader.GetInt32(5),
+                            Login = reader.GetString(6),
+                            FirstName = reader.GetString(7),
+                            LastName = reader.GetString(8),
+                            Address = reader.GetString(9),
+                        },
+                    });
+                }
+            }
 
-                        result = new OrderDto
-                        {
-                            Id = reader.GetInt32(0),
-                            CreatedAt = reader.GetDateTime(1).ToLocalTime(),
-                            TotalCost = reader.GetDecimal(2),
-                            Client = new ClientDto
-                            {
-                                Id = reader.GetInt32(3),
-                                Login = reader.GetString(4),
-                                FirstName = reader.GetString(5),
-                                LastName = reader.GetString(6),
-                                Address = reader.GetString(7),
-                            }
-                        };
-                    }
+            foreach (var order in result)
+            {
+                using var command = new NpgsqlCommand("""
+                    select op."Id", op."ProductId", p."Name", op."Price", op."Count"
+                    from "OrderProducts" op join "Products" p on p."Id" = op."ProductId"
+                    where op."OrderId" = @id order by op."Id"
+                    """, connection);
+                command.Parameters.AddWithValue("id", order.Id);
+                using var reader = command.ExecuteReader();
+                var products = new List<OrderProductDto>();
+                while (reader.Read())
+                {
+                    products.Add(new OrderProductDto
+                    {
+                        Id = reader.GetInt32(0),
+                        OrderId = order.Id,
+                        ProductId = reader.GetInt32(1),
+                        ProductName = reader.GetString(2),
+                        Price = reader.GetDecimal(3),
+                        Count = reader.GetInt32(4),
+                    });
                 }
 
-                // TODO: Добавить выборку списков товаров и статусов
-
-                return result;
+                order.Products = products;
             }
-        }
 
-        public IEnumerable<OrderDto> GetOrdersByClientId(int clientId)
-        {
-            throw new NotImplementedException();
+            return result;
         }
 
         public bool UpdateOrder(OrderDto orderDto)

@@ -15,5 +15,9 @@ namespace Marketplace.Common.Dtos
         public decimal Price { get; set; }
 
         public int Count { get; set; }
+
+        public string ProductName { get; set; } = string.Empty;
+
+        public decimal Total => Price * Count;
     }
 }

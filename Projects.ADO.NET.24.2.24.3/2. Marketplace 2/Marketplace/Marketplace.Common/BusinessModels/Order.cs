@@ -14,6 +14,10 @@ namespace Marketplace.Common.BusinessModels
 
         public DateTime CreatedAt { get; set; }
 
+        public string DeliveryAddress { get; set; } = string.Empty;
+
+        public string StatusName { get; set; } = string.Empty;
+
         public IEnumerable<OrderStatus> Status { get; set; }
 
         public IEnumerable<OrderProduct> Products { get; set; }
