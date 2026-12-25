@@ -9,6 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 using System.Configuration;
 using System.Data;
 using System.Windows;
+using System.Windows.Controls;
 
 namespace Marketplace.Wpf
 {
@@ -33,24 +34,22 @@ namespace Marketplace.Wpf
             services.AddSingleton<IOrderRepository, OrderRepository>();
             services.AddSingleton<IAdministratorRepository, AdministratorRepository>();
 
+            services.AddSingleton<IAdministratorService, AdministratorService>();
             services.AddSingleton<IClientService, ClientService>();
             services.AddSingleton<IProductService, ProductService>();
             services.AddSingleton<IOrderService, OrderService>();
-            services.AddSingleton<IAdministratorService, AdministratorService>();
+            
 
             services.AddSingleton<MainWindow>();
             services.AddSingleton<StartPage>();
             services.AddSingleton<UserLoginPage>();
             services.AddSingleton<ClientRegistrationPage>();
-            services.AddSingleton<AdministratorLoginPage>();
-            services.AddSingleton<AdministratorRegistrationPage>();
+
 
             services.AddSingleton<MainWindowViewModel>();
             services.AddSingleton<StartPageViewModel>();
             services.AddSingleton<UserLoginPageViewModel>();
             services.AddSingleton<ClientRegistrationPageViewModel>();
-            services.AddSingleton<AdministratorLoginPageViewModel>();
-            services.AddSingleton<AdministratorRegisterPageViewModel>();
 
             services.AddSingleton<ContentManager>();
             services.AddSingleton<ApplicationData>();
