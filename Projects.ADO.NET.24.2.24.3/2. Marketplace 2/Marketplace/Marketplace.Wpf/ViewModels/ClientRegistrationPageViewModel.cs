@@ -1,5 +1,7 @@
 ﻿using Marketplace.Common.BusinessModels;
 using Marketplace.Common.Contracts.Services;
+using Marketplace.Common.Exceptions;
+using Marketplace.Wpf.Views;
 using Marketplace.Wpf.ViewServices;
 using System;
 using System.Collections.Generic;
@@ -11,16 +13,19 @@ namespace Marketplace.Wpf.ViewModels
     {
         private readonly ContentManager _contentManager;
 
-        private readonly IClientService _clientService;
+        private readonly IAccountService _accountService;
+
+        private readonly ClientShellPage _clientShellPage;
 
         private RelayCommand _createClientCommand;
 
         public ClientRegistrationPageViewModel() { }
 
-        public ClientRegistrationPageViewModel(ContentManager contentManager, IClientService clientService)
+        public ClientRegistrationPageViewModel(ContentManager contentManager, IAccountService accountService, ClientShellPage clientShellPage)
         {
             _contentManager = contentManager;
-            _clientService = clientService;
+            _accountService = accountService;
+            _clientShellPage = clientShellPage;
         }
 
         public string Login { get; set; }
@@ -30,6 +35,10 @@ namespace Marketplace.Wpf.ViewModels
         public string LastName { get; set; }
 
         public string Address { get; set; }
+
+        public string Password { get; set; } = string.Empty;
+
+        internal Action ClearPassword;
 
         public Action<string> ErrorMessage { get; set; }
 
@@ -47,27 +56,28 @@ namespace Marketplace.Wpf.ViewModels
                 return;
             }
 
-            var client = _clientService.GetByLogin(Login);
-            if (client != null)
+            try
             {
-                ErrorMessage?.Invoke("Клиент с таким логином уже существует. Создать клиента невозможно");
-                return;
+                _accountService.Register(new ClientProfile
+                {
+                    Login = Login,
+                    FirstName = FirstName,
+                    LastName = LastName,
+                    Address = Address,
+                }, Password);
+
+                ClearPassword?.Invoke();
+                _contentManager.SetContent(_clientShellPage);
+                _clientShellPage.Start();
             }
-
-            var newClient = new Client
+            catch (ServiceValidationException e)
             {
-                Login = Login,
-                FirstName = FirstName,
-                LastName = LastName,
-                Address = Address,
-            };
-
-            var clientId = _clientService.Create(newClient);
-            client = _clientService.GetById(clientId);
-
-            _contentManager.Client = client;
-            // Отобразить страницу клиента:
-            // _contentManager.SetContent(_clientPage);
+                ErrorMessage?.Invoke(e.Message);
+            }
+            catch (Exception)
+            {
+                ErrorMessage?.Invoke("Не удалось создать клиента. Проверьте подключение к базе данных.");
+            }
         }
     }
 }

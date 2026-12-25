@@ -24,7 +24,11 @@ namespace Marketplace.Wpf.Views
             InitializeComponent();
             DataContext = viewModel;
             viewModel.ErrorMessage += ErrorMessage;
+            viewModel.ClearPassword += () => PasswordInput.Clear();
         }
+
+        private void Password_Changed(object sender, RoutedEventArgs e) =>
+            ((ClientRegistrationPageViewModel)DataContext).Password = ((PasswordBox)sender).Password;
 
         public void ErrorMessage(string message)
         {
