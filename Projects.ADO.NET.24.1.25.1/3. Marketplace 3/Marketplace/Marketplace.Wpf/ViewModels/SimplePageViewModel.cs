@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Marketplace.Common.BusinessModels;
 using Marketplace.Wpf.Views;
 using Marketplace.Wpf.ViewServices;
 
@@ -23,16 +24,12 @@ namespace Marketplace.Wpf.ViewModels
              
         }
 
-        public string FIO
+        public Client Client { get; private set; }
+
+        public void SetClient(Client client)
         {
-            get
-            {
-                var client = _applicationData?.Client;
-                if (client == null) return string.Empty;
-                return string.Join(" ", new string[] {
-                    client.LastName, client.FirstName,
-                    }.Where(s => !string.IsNullOrWhiteSpace(s)));
-            }
+            Client = client;
         }
+
     }
 }

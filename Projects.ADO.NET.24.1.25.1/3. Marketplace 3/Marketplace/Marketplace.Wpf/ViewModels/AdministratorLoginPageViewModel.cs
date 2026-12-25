@@ -15,6 +15,7 @@ namespace Marketplace.Wpf.ViewModels
         private readonly ApplicationData _applicationData;
 
         private readonly AdministratorRegistrationPage _registrationPage;
+        private readonly AdministratorPage _administratorPage;
 
         private RelayCommand _checkAdministratorLogin;
         public AdministratorLoginPageViewModel()
@@ -26,12 +27,15 @@ namespace Marketplace.Wpf.ViewModels
             ContentManager contentManager,
             IAdministratorService administratorService,
             ApplicationData applicationData,
-            AdministratorRegistrationPage registrationPage)
+            AdministratorRegistrationPage registrationPage,
+            AdministratorPage administratorPage
+            )
         {
             _contentManager = contentManager;
             _administratorService = administratorService;
             _applicationData = applicationData;
             _registrationPage = registrationPage;
+            _administratorPage = administratorPage;
         }
 
         public string AdministratorLogin { get; set; }
@@ -47,6 +51,7 @@ namespace Marketplace.Wpf.ViewModels
             if(administrator != null)
             {
                 _applicationData.Administrator = administrator;
+                _contentManager.SetContent(_administratorPage);
                 return;
             }
             if(UserNotFound?.Invoke() ?? false)

@@ -14,7 +14,7 @@ namespace Marketplace.UnitTests.RepositoryTests
         public void CreateAndGetTest()
         {
             var rnd = new Random();
-            var repository = new ProductRepositoryDapper();
+            var repository = new ProductRepository();
             var categories = repository.GetAllCategories().ToList();
 
             var newProduct = new ProductDto
@@ -33,6 +33,23 @@ namespace Marketplace.UnitTests.RepositoryTests
             Assert.That(newProduct.Description, Is.EqualTo(gotProduct.Description));
             Assert.That(newProduct.Category.Id, Is.EqualTo(gotProduct.Category.Id));
             Assert.That(newProduct.Category.CategoryName, Is.EqualTo(gotProduct.Category.CategoryName));
+        }
+
+        [Test]
+        public void CreatePrice()
+        {
+            var rnd = new Random();
+            var repository = new ProductRepository();
+            var products = repository.GetAllProducts().ToList();
+            var product = products[rnd.Next(products.Count)];
+            var newProductPrice = new ProductPriceDto
+            {
+                ProductId = product.Id,
+                Price = 9m,
+                Date = DateTime.Today
+            };
+            var productPriceId = repository.AddProductPrice(newProductPrice);
+            Assert.That(productPriceId, Is.True);
         }
     }
 }

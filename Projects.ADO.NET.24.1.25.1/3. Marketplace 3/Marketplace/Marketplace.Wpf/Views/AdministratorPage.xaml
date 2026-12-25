@@ -4,9 +4,47 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Marketplace.Wpf.Views"
+             xmlns:viewModels="clr-namespace:Marketplace.Wpf.ViewModels"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
+    <UserControl.Resources>
+        <Style TargetType="ListBox" x:Key="ProductList">
+            <Style.Triggers>
+                <Trigger Property="HasItems" Value="False">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ListBox">
+                                <Border BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        Background="{TemplateBinding Background}">
+                                    <TextBlock Text="Продуктов нет"
+                                               Foreground="Gray"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <UserControl.DataContext>
+        <viewModels:AdministratorPageViewModel/>
+    </UserControl.DataContext>
+    <DockPanel>
+        <Grid DockPanel.Dock="Top" Background="#ddd">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Button Margin="5" Padding="5">
+                Создать продукт
+            </Button>
+        </Grid>
+        <ListBox Style="{StaticResource ProductList}" ItemsSource="{Binding Products}">
             
-    </Grid>
+        </ListBox>
+    </DockPanel>
 </UserControl>

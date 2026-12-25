@@ -6,6 +6,7 @@ using Marketplace.Common.BusinessModels;
 using Marketplace.Common.Contracts.Repositories;
 using Marketplace.Common.Contracts.Services;
 using Marketplace.Common.Dtos;
+using Marketplace.Wpf.Views;
 using Marketplace.Wpf.ViewServices;
 
 namespace Marketplace.Wpf.ViewModels
@@ -15,6 +16,7 @@ namespace Marketplace.Wpf.ViewModels
         private readonly ContentManager _contentManager;
         private readonly ApplicationData _applicationData;
         private IAdministratorService _administratorService;
+        private AdministratorPage _administratorPage;
 
         public Action<string> ErrorMessage;
         private RelayCommand _createAdminitratorCommand;
@@ -23,11 +25,13 @@ namespace Marketplace.Wpf.ViewModels
 
         }
 
-        public AdministratorRegisterPageViewModel(ContentManager contentManager, ApplicationData applicationData, IAdministratorService administratorService)
+        public AdministratorRegisterPageViewModel(ContentManager contentManager, ApplicationData applicationData, IAdministratorService administratorService,
+            AdministratorPage administratorPage)
         {
             _contentManager = contentManager;
             _applicationData = applicationData;
             _administratorService = administratorService;
+            _administratorPage = administratorPage;
         }
 
         public RelayCommand CreateAdminitratorCommand => _createAdminitratorCommand ??= new RelayCommand(CreateAdministrator);
@@ -52,7 +56,7 @@ namespace Marketplace.Wpf.ViewModels
                 || string.IsNullOrWhiteSpace(MiddleName)
                 || string.IsNullOrWhiteSpace(LastName)
                 || string.IsNullOrWhiteSpace(Login)
-                || Age > 0
+                || Age <= 0
                 || string.IsNullOrWhiteSpace(Phone)
                 || string.IsNullOrWhiteSpace(Password))
             {
@@ -88,6 +92,7 @@ namespace Marketplace.Wpf.ViewModels
             var administratorId = _administratorService.Create(newAdministrator);
             administrator = _administratorService.GetById(administratorId);
             _applicationData.Administrator = administrator;
+            _contentManager.SetContent(_administratorPage);
         }
     }
 }

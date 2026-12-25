@@ -157,27 +157,30 @@ namespace Marketplace.DataAccess.Repositories
 
             using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
             connection.Open();
-
-            using var command = new NpgsqlCommand(query, connection) { CommandType = CommandType.Text };
-
-            using var reader = command.ExecuteReader();
             var products = new List<ProductDto>();
-
-            while (reader.Read())
+            using (var command = new NpgsqlCommand(query, connection) { CommandType = CommandType.Text })
             {
-                products.Add(new ProductDto
+
+                using var reader = command.ExecuteReader();
+                
+
+                while (reader.Read())
                 {
-                    Id = reader.GetInt32(0),
-                    Name = reader.GetString(1),
-                    Description = reader.IsDBNull(2) ? null : reader.GetString(2),
-                    Category = new ProductCategoryDto
+                    products.Add(new ProductDto
                     {
-                        Id = reader.GetInt32(3),
-                        CategoryName = reader.GetString(4),
-                    },
-                    Counts = new List<ProductCountDto>(),
-                    Prices = new List<ProductPriceDto>(),
-                });
+                        Id = reader.GetInt32(0),
+                        Name = reader.GetString(1),
+                        Description = reader.IsDBNull(2) ? null : reader.GetString(2),
+                        Category = new ProductCategoryDto
+                        {
+                            Id = reader.GetInt32(3),
+                            CategoryName = reader.GetString(4),
+                        },
+                        Counts = new List<ProductCountDto>(),
+                        Prices = new List<ProductPriceDto>(),
+                    });
+                }
+                
             }
             foreach (var product in products)
             {

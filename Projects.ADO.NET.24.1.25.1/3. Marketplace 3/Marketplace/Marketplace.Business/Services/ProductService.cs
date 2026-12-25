@@ -163,14 +163,14 @@ namespace Marketplace.Business.Services
                 Name = productDto.Name,
                 Description = productDto.Description,
                 Category = FromDto(productDto.Category),
-                Prices = productDto.Prices.Select(pp => new ProductPrice
+                Prices = (productDto.Prices ?? Enumerable.Empty<ProductPriceDto>()).Select(pp => new ProductPrice
                 {
                     Id = pp.Id,
                     ProductId = pp.ProductId,
                     Price = pp.Price,
                     Date = pp.Date,
                 }).ToList(),
-                Counts = productDto.Counts.Select(pc => new ProductCount
+                Counts = (productDto.Counts ?? Enumerable.Empty<ProductCountDto>()).Select(pc => new ProductCount
                 {
                     Id = pc.Id,
                     ProductId = pc.ProductId,
