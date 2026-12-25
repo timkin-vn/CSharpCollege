@@ -9,13 +9,21 @@ namespace Marketplace.Common.Dtos
     {
         public int Id { get; set; }
 
-        public int ClientId => Client.Id;
-
         public ClientDto Client { get; set; }
 
         public decimal TotalCost { get; set; }
 
         public DateTime CreatedAt { get; set; }
+
+        public string DeliveryAddress { get; set; } = string.Empty;
+
+        public string StatusName { get; set; } = string.Empty;
+
+        public Marketplace.Common.BusinessModels.Enums.OrderStatusEnum CurrentStatus { get; set; }
+
+        public DateTime? InvoiceIssuedAt { get; set; }
+
+        public DateTime? PaidAt { get; set; }
 
         public IEnumerable<OrderStatusDto> Status { get; set; }
 
