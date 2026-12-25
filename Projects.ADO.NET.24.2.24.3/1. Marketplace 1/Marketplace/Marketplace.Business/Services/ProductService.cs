@@ -1,4 +1,4 @@
-﻿using Marketplace.Common.BusinessModels;
+using Marketplace.Common.BusinessModels;
 using Marketplace.Common.Contracts.Repositories;
 using Marketplace.Common.Contracts.Services;
 using Marketplace.Common.Dtos;
@@ -19,107 +19,42 @@ namespace Marketplace.Business.Services
 
         public bool AddProductCount(int productId, int count, string reason)
         {
-            if (_productRepository.GetProductById(productId) == null)
-            {
-                return false;
-            }
-
-            _productRepository.AddProductCount(new ProductCountDto
-            {
-                ProductId = productId,
-                Count = count,
-                ChangeReason = reason,
-                Date = DateTime.Now,
-            });
-
-            return true;
+            if (count < 0 || string.IsNullOrWhiteSpace(reason)) throw new ArgumentException("Укажите остаток и причину.");
+            return _productRepository.AddProductCount(new() { ProductId=productId, Count=count, ChangeReason=reason, Date=DateTime.UtcNow });
         }
 
         public bool AddProductPrice(int productId, decimal price)
         {
-            if (_productRepository.GetProductById(productId) == null)
-            {
-                return false;
-            }
-
-            _productRepository.AddProductPrice(new ProductPriceDto
-            {
-                ProductId = productId,
-                Price = price,
-                Date = DateTime.Now,
-            });
-
-            return true;
+            CheckPrice(price);
+            return _productRepository.AddProductPrice(new() { ProductId=productId, Price=price, Date=DateTime.UtcNow });
         }
 
-        public ProductCategory CreateCategory(ProductCategory category)
+        private static void CheckPrice(decimal price)
         {
-            throw new NotImplementedException();
+            if (price <= 0 || decimal.Round(price,2) != price) throw new ArgumentException("Проверьте цену в рублях и копейках.");
         }
 
-        public int CreateProduct(Product product)
-        {
-            var productId = _productRepository.CreateProduct(ToDto(product));
-            var createDate = DateTime.Now;
+        public ProductCategory CreateCategory(ProductCategory category) =>
+            FromDto(_productRepository.CreateCategory(new() { Name=category.Name }));
 
-            foreach (var pp in product.Prices)
-            {
-                _productRepository.AddProductPrice(new ProductPriceDto
-                {
-                    ProductId = productId,
-                    Price = pp.Price,
-                    Date = createDate,
-                });
-            }
+        public ProductCategory UpdateCategory(ProductCategory category) =>
+            FromDto(_productRepository.UpdateCategory(new() { Id=category.Id, Name=category.Name }));
 
-            foreach (var pc in product.Counts)
-            {
-                _productRepository.AddProductCount(new ProductCountDto
-                {
-                    ProductId = productId,
-                    Count = pc.Count,
-                    Date = pc.Date,
-                    ChangeReason = pc.ChangeReason,
-                });
-            }
+        public int CreateProduct(Product product) => _productRepository.CreateProduct(ToDto(product));
 
-            return productId;
-        }
+        public bool UpdateProduct(Product product) => _productRepository.UpdateProduct(ToDto(product));
 
-        public bool DeleteProduct(int productId)
-        {
-            throw new NotImplementedException();
-        }
+        public bool DeleteProduct(int productId) => _productRepository.DeleteProduct(productId);
 
-        public IEnumerable<ProductCategory> GetAllCategories()
-        {
-            return _productRepository.GetAllCategories().Select(FromDto).ToList();
-        }
+        public IEnumerable<ProductCategory> GetAllCategories() => _productRepository.GetAllCategories().Select(FromDto).ToList();
 
-        public IEnumerable<Product> GetAllProducts()
-        {
-            throw new NotImplementedException();
-        }
+        public IEnumerable<Product> GetAllProducts() => _productRepository.GetAllProducts().Select(FromDto).ToList();
 
-        public Product GetProductById(int productId)
-        {
-            return FromDto(_productRepository.GetProductById(productId));
-        }
+        public Product? GetProductById(int productId) =>
+            _productRepository.GetProductById(productId) is { } dto ? FromDto(dto) : null;
 
-        public IEnumerable<Product> GetProductsByCategory(int categoryId)
-        {
-            return _productRepository.GetProductsByCategory(categoryId).Select(FromDto).ToList();
-        }
-
-        public ProductCategory UpdateCategory(ProductCategory category)
-        {
-            throw new NotImplementedException();
-        }
-
-        public bool UpdateProduct(Product productDto)
-        {
-            throw new NotImplementedException();
-        }
+        public IEnumerable<Product> GetProductsByCategory(int categoryId) =>
+            _productRepository.GetProductsByCategory(categoryId).Select(FromDto).ToList();
 
         private ProductCategory FromDto(ProductCategoryDto productCategoryDto)
         {
@@ -132,11 +67,6 @@ namespace Marketplace.Business.Services
 
         private Product FromDto(ProductDto productDto)
         {
-            if (productDto == null)
-            {
-                return null;
-            }
-
             return new Product
             {
                 Id = productDto.Id,
@@ -163,9 +93,16 @@ namespace Marketplace.Business.Services
 
         private ProductDto ToDto(Product product)
         {
+            if (string.IsNullOrWhiteSpace(product.Name) || product.Category.Id <= 0)
+                throw new ArgumentException("Укажите название и категорию.");
+            foreach (var price in product.Prices) CheckPrice(price.Price);
+            if (product.Counts.Any(c => c.Count < 0)) throw new ArgumentException("Отрицательный остаток.");
             return new ProductDto
             {
                 Id = product.Id,
+                ExpectedStockId = product.ExpectedStockId,
+                Prices = product.Prices.Select(p=>new ProductPriceDto { Price=p.Price }).ToList(),
+                Counts = product.Counts.Select(c=>new ProductCountDto { Count=c.Count, ChangeReason=c.ChangeReason }).ToList(),
                 Name = product.Name,
                 Description = product.Description,
                 Category = new ProductCategoryDto
