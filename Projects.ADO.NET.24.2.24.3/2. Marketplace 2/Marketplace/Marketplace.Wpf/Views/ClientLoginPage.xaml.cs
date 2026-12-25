@@ -24,7 +24,12 @@ namespace Marketplace.Wpf.Views
             InitializeComponent();
             DataContext = viewModel;
             viewModel.CreateNewClientQuestion += CreateNewClientQuestion;
+            viewModel.ErrorMessage += message => MessageBox.Show(message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            viewModel.ClearPassword += () => PasswordInput.Clear();
         }
+
+        private void Password_Changed(object sender, RoutedEventArgs e) =>
+            ((ClientLoginPageViewModel)DataContext).Password = ((PasswordBox)sender).Password;
 
         public bool CreateNewClientQuestion()
         {

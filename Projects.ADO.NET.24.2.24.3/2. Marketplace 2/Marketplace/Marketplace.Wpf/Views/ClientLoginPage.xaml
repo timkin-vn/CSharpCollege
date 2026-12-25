@@ -18,6 +18,7 @@
             <RowDefinition />
             <RowDefinition Height="Auto" />
             <RowDefinition />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <Grid.ColumnDefinitions>
@@ -30,6 +31,11 @@
 
         <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding ClientLogin}" Width="200" FontSize="24" Margin="5" />
 
-        <Button Grid.Row="5" Grid.Column="1" Content="Вход" Command="{Binding CheckUserLogin}" FontSize="24" Margin="5" Padding="5" />
+        <StackPanel Grid.Row="5" Grid.Column="1">
+            <TextBlock Text="Пароль:" FontSize="24" Margin="5" />
+            <PasswordBox x:Name="PasswordInput" Width="200" FontSize="24" Margin="5" PasswordChanged="Password_Changed" />
+        </StackPanel>
+
+        <Button Grid.Row="7" Grid.Column="1" Content="Вход" Command="{Binding CheckUserLogin}" FontSize="24" Margin="5" Padding="5" />
     </Grid>
 </UserControl>
