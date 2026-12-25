@@ -1,5 +1,5 @@
 {
   "ConnectionStrings": {
-    "Main": "Server=localhost;Port=5432;Database=Marketplace.2.24.1.25.1;User Id=postgres;Password=Qwerty123;"
+    "Main": "Server=localhost;Port=5432;Database=Cranberries.2;User Id=postgres;Password=2ylT8W08;"
   }
 }

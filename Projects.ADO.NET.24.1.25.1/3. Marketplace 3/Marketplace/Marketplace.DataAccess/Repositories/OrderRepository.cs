@@ -1,11 +1,12 @@
-﻿using Marketplace.Common.BusinessModels;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Text;
+using Marketplace.Common.BusinessModels;
 using Marketplace.Common.Contracts.Repositories;
 using Marketplace.Common.Dtos;
 using Marketplace.DataAccess.Infrastructure;
 using Npgsql;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Marketplace.DataAccess.Repositories
 {
@@ -13,7 +14,22 @@ namespace Marketplace.DataAccess.Repositories
     {
         public int AddOrderStatus(OrderStatusDto orderStatusDto)
         {
-            throw new NotImplementedException();
+            const string query = """
+        insert into "OrderStatuses" ("OrderId", "Status", "Date")
+        values (@orderId, @status, @Sate)
+        returning "Id";
+        """;
+
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
+
+            using var command = new NpgsqlCommand(query, connection) { CommandType = CommandType.Text };
+            command.Parameters.AddWithValue("orderId", orderStatusDto.OrderId);
+            command.Parameters.AddWithValue("status", orderStatusDto.Status);
+            command.Parameters.AddWithValue("Date", orderStatusDto.Date);
+
+            return Convert.ToInt32(command.ExecuteScalar());
+
         }
 
         public int AddProductToOrder(OrderProductDto orderProductDto)
@@ -47,7 +63,18 @@ namespace Marketplace.DataAccess.Repositories
 
         public bool DeleteOrderProduct(int orderProductId)
         {
-            throw new NotImplementedException();
+            const string query = """
+        delete from "OrderProducts"
+        where "Id" = @orderProductId;
+        """;
+
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
+
+            using var command = new NpgsqlCommand(query, connection) { CommandType = CommandType.Text };
+            command.Parameters.AddWithValue("orderProductId", orderProductId);
+
+            return command.ExecuteNonQuery() > 0;
         }
 
         public OrderDto GetOrder(int orderId)
@@ -113,17 +140,103 @@ namespace Marketplace.DataAccess.Repositories
 
         public IEnumerable<OrderDto> GetOrdersByClientId(int clientId)
         {
-            throw new NotImplementedException();
+            const string query = """
+        select
+            o."Id" "OrderId",
+            o."Created",
+            o."TotalCost",
+            c."Id" "ClientId",
+            c."Login",
+            c."FirstName",
+            c."LastName",
+            c."Address"
+        from
+            "Orders" o
+            join "Clients" c on o."ClientId" = c."Id"
+        where
+            o."ClientId" = @clientId
+        """;
+
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
+
+            using var command = new NpgsqlCommand(query, connection) { CommandType = CommandType.Text };
+            command.Parameters.AddWithValue("clientId", clientId);
+
+            using var reader = command.ExecuteReader();
+            var orders = new List<OrderDto>();
+
+            while (reader.Read())
+            {
+                orders.Add(new OrderDto
+                {
+                    Id = reader.GetInt32(0),
+                    CreatedAt = reader.GetDateTime(1).ToLocalTime(),
+                    TotalCost = reader.GetDecimal(2),
+                    ClientId = reader.GetInt32(3),
+                    Client = new ClientDto
+                    {
+                        Id = reader.GetInt32(3),
+                        Login = reader.GetString(4),
+                        FirstName = reader.GetString(5),
+                        LastName = reader.GetString(6),
+                        Address = reader.IsDBNull(7) ? null : reader.GetString(7),
+                    }
+                });
+            }
+
+            return orders;
+
         }
 
         public bool UpdateOrder(OrderDto orderDto)
         {
-            throw new NotImplementedException();
+            const string query = """
+        update "Orders"
+        set
+            "ClientId" = @clientId,
+            "Created" = @created,
+            "TotalCost" = @totalCost
+        where
+            "Id" = @orderId;
+        """;
+
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
+
+            using var command = new NpgsqlCommand(query, connection) { CommandType = CommandType.Text };
+            command.Parameters.AddWithValue("clientId", orderDto.ClientId);
+            command.Parameters.AddWithValue("created", orderDto.CreatedAt);
+            command.Parameters.AddWithValue("totalCost", orderDto.TotalCost);
+            command.Parameters.AddWithValue("orderId", orderDto.Id);
+
+            return command.ExecuteNonQuery() > 0;
         }
 
         public bool UpdateOrderProduct(OrderProductDto orderProductDto)
         {
-            throw new NotImplementedException();
+            const string query = """
+        update "OrderProducts"
+        set
+            "OrderId" = @orderId,
+            "ProductId" = @productId,
+            "Count" = @count,
+            "Price" = @price
+        where
+            "Id" = @orderProductId;
+        """;
+
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
+
+            using var command = new NpgsqlCommand(query, connection) { CommandType = CommandType.Text };
+            command.Parameters.AddWithValue("orderId", orderProductDto.OrderId);
+            command.Parameters.AddWithValue("productId", orderProductDto.ProductId);
+            command.Parameters.AddWithValue("count", orderProductDto.Count);
+            command.Parameters.AddWithValue("price", orderProductDto.Price);
+            command.Parameters.AddWithValue("orderProductId", orderProductDto.Id);
+
+            return command.ExecuteNonQuery() > 0;
         }
     }
 }

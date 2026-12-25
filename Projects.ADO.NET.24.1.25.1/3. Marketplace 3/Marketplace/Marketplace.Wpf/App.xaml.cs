@@ -29,10 +29,10 @@ namespace Marketplace.Wpf
 
         private void ConfigureServices(IServiceCollection services)
         {
-            services.AddSingleton<IClientRepository, ClientRepositoryDapper>();
-            services.AddSingleton<IProductRepository, ProductRepositoryDapper>();
-            services.AddSingleton<IOrderRepository, OrderRepositoryDapper>();
-            services.AddSingleton<IAdministratorRepository, AdministratorRepositoryDapper>();
+            services.AddSingleton<IClientRepository, ClientRepository>();
+            services.AddSingleton<IProductRepository, ProductRepository>();
+            services.AddSingleton<IOrderRepository, OrderRepository>();
+            services.AddSingleton<IAdministratorRepository, AdministratorRepository>();
             services.AddSingleton<IProductAdministratorRepository, ProductAdministratorRepositoryDapper>();
 
             services.AddSingleton<IClientService, ClientService>();
