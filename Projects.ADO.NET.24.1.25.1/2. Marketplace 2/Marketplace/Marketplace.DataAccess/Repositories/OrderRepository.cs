@@ -198,5 +198,36 @@ namespace Marketplace.DataAccess.Repositories
             }
             return list;
         }
+        
+        public IEnumerable<OrderDto> GetAllOrders()
+        {
+            var query = """select "Id", "ClientId", "Created", "TotalCost" from "Orders" order by "Created" desc""";
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
+            var result = new List<OrderDto>();
+
+            using (var command = new NpgsqlCommand(query, connection))
+            {
+                using var reader = command.ExecuteReader();
+                while (reader.Read())
+                {
+                    result.Add(new OrderDto
+                    {
+                        Id = reader.GetInt32(0),
+                        ClientId = reader.GetInt32(1),
+                        CreatedAt = reader.GetDateTime(2).ToLocalTime(),
+                        TotalCost = reader.GetDecimal(3)
+                    });
+                }
+            }
+
+            foreach (var order in result)
+            {
+                order.Products = GetOrderProducts(connection, order.Id);
+                order.Statuses = GetOrderStatuses(connection, order.Id);
+            }
+            return result;
+        }
+
     }
 }

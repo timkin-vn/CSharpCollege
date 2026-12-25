@@ -15,9 +15,12 @@ namespace Marketplace.Wpf.ViewModels
         private readonly UserLoginPage _userLoginPage;
         private readonly ProfilePage _profilePage;
 
-        public string AccountDisplayName => _applicationData?.Client != null
-            ? $"{_applicationData.Client.FirstName} {_applicationData.Client.LastName}"
-            : "Войти";
+        public string AccountDisplayName => _applicationData?.IsAdmin == true
+            ? "Администратор"
+            : _applicationData?.Client != null
+                ? $"{_applicationData.Client.FirstName} {_applicationData.Client.LastName}"
+                : "Войти";
+
 
         public RelayCommand ToStartPage { get; }
         public RelayCommand ToCartPage { get; }
@@ -95,6 +98,25 @@ namespace Marketplace.Wpf.ViewModels
             {
                 try
                 {
+                    if (_applicationData?.IsAdmin == true)
+                    {
+                        var res = MessageBox.Show(
+                            "Вы вошли как Администратор.\n\nВыйти из режима администратора?",
+                            "Администратор",
+                            MessageBoxButton.YesNo,
+                            MessageBoxImage.Question);
+
+                        if (res == MessageBoxResult.Yes)
+                        {
+                            _applicationData.IsAdmin = false;
+                            RefreshAccountName();
+                            if (_startPage?.DataContext is StartPageViewModel startVm)
+                                startVm.LoadProducts();
+                            _contentManager?.SetContent(_startPage);
+                        }
+                        return;
+                    }
+
                     if (_applicationData?.Client != null)
                     {
                         if (_profilePage?.DataContext is ProfilePageViewModel vm)
@@ -115,9 +137,14 @@ namespace Marketplace.Wpf.ViewModels
             });
         }
 
+
         public void RefreshAccountName()
         {
             OnPropertyChanged(nameof(AccountDisplayName));
+            OnPropertyChanged(nameof(IsAdmin));
         }
+
+        
+        public bool IsAdmin => _applicationData?.IsAdmin ?? false;
     }
 }

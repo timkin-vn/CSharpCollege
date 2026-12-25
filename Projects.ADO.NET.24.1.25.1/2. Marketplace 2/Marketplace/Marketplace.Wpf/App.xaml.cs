@@ -51,6 +51,9 @@ namespace Marketplace.Wpf
             
             services.AddSingleton<ProfilePage>();
             services.AddSingleton<ProfilePageViewModel>();
+            
+            services.AddSingleton<AdminPage>();
+            services.AddSingleton<AdminPageViewModel>();
 
         }
 

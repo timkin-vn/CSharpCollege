@@ -8,6 +8,7 @@ namespace Marketplace.Wpf.ViewServices
     public class ApplicationData
     {
         public Client Client { get; set; }
+        public bool IsAdmin { get; set; }
 
         public ObservableCollection<OrderProductDto> CartItems { get; } = new();
 

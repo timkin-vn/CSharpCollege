@@ -10,6 +10,8 @@
         Loaded="Window_Loaded">
 
     <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+
         <Style x:Key="NavButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="#334155"/>
@@ -74,6 +76,9 @@
                     <Button Content="На главную" Style="{StaticResource NavButtonStyle}" Command="{Binding ToStartPage}"/>
                     <Button Content="Корзина" Style="{StaticResource NavButtonStyle}" Command="{Binding ToCartPage}"/>
                     <Button Content="Мои заказы" Style="{StaticResource NavButtonStyle}" Command="{Binding ToOrdersPage}"/>
+                    <Button Content="Админ-панель" Style="{StaticResource NavButtonStyle}"
+                            Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVis}}"
+                            Command="{Binding ToAdminPage}"/>
 
                     <Button Style="{StaticResource AccountBadgeStyle}" Command="{Binding ToAccountCommand}" ToolTip="Аккаунт / Вход">
                         <StackPanel Orientation="Horizontal">
