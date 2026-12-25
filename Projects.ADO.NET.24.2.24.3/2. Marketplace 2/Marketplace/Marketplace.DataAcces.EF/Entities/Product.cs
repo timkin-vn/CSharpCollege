@@ -15,5 +15,10 @@ namespace Marketplace.DataAcces.EF.Entities
         public int CategoryId { get; set; }
 
         public ProductCategory Category { get; set; }
+        public string Sku { get; set; } = string.Empty;
+        public bool IsActive { get; set; } = true;
+        public bool IsDeleted { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
     }
 }
