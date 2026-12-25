@@ -31,20 +31,26 @@ namespace Marketplace.Wpf
             services.AddSingleton<IClientRepository, ClientRepository>();
             services.AddSingleton<IProductRepository, ProductRepository>();
             services.AddSingleton<IOrderRepository, OrderRepository>();
+            services.AddSingleton<IAdministratorRepository, AdministratorRepository>();
 
             services.AddSingleton<IClientService, ClientService>();
             services.AddSingleton<IProductService, ProductService>();
             services.AddSingleton<IOrderService, OrderService>();
+            services.AddSingleton<IAdministratorService, AdministratorService>();
 
             services.AddSingleton<MainWindow>();
             services.AddSingleton<StartPage>();
             services.AddSingleton<UserLoginPage>();
             services.AddSingleton<ClientRegistrationPage>();
+            services.AddSingleton<AdministratorLoginPage>();
+            services.AddSingleton<AdministratorRegistrationPage>();
 
             services.AddSingleton<MainWindowViewModel>();
             services.AddSingleton<StartPageViewModel>();
             services.AddSingleton<UserLoginPageViewModel>();
             services.AddSingleton<ClientRegistrationPageViewModel>();
+            services.AddSingleton<AdministratorLoginPageViewModel>();
+            services.AddSingleton<AdministratorRegisterPageViewModel>();
 
             services.AddSingleton<ContentManager>();
             services.AddSingleton<ApplicationData>();

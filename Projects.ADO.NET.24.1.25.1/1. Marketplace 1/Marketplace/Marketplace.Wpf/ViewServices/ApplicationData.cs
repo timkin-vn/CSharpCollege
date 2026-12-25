@@ -8,5 +8,7 @@ namespace Marketplace.Wpf.ViewServices
     public class ApplicationData
     {
         public Client Client { get; set; }
+
+        public Administrator Administrator { get; set; }
     }
 }
