@@ -1,5 +1,5 @@
-﻿using Marketplace.Common.Dtos;
-using Marketplace.DataAccess.Repositories;
+﻿using Marketplace.DataAccess.Repositories;
+using Marketplace.Common.Dtos;
 using System;
 using System.Collections.Generic;
 using System.Net;
@@ -7,7 +7,7 @@ using System.Text;
 
 namespace Marketplace.UnitTests.RepositoryTests
 {
-    public class ProductRepositoryTests
+    public class ProductRepositoryTests : DatabaseTests
     {
         [Test]
         public void CreateAndGetProductTest()
@@ -26,6 +26,7 @@ namespace Marketplace.UnitTests.RepositoryTests
             var productId = repository.CreateProduct(newProduct);
 
             var gotProduct = repository.GetProductById(productId);
+            Assert.That(gotProduct, Is.Not.Null);
 
             Assert.That(productId, Is.AtLeast(1));
             Assert.That(newProduct.Name, Is.EqualTo(gotProduct.Name));

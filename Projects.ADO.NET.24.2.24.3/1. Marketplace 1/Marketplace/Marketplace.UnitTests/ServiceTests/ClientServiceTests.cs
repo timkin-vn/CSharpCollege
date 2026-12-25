@@ -1,14 +1,14 @@
-﻿using Marketplace.Business.Services;
+﻿using Marketplace.DataAccess.Repositories;
+using Marketplace.Business.Services;
 using Marketplace.Common.BusinessModels;
 using Marketplace.Common.Dtos;
-using Marketplace.DataAccess.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Marketplace.UnitTests.ServiceTests
 {
-    public class ClientServiceTests
+    public class ClientServiceTests : DatabaseTests
     {
         [Test]
         public void CreateAndGetTest()
@@ -17,7 +17,7 @@ namespace Marketplace.UnitTests.ServiceTests
             var service = new ClientService(new ClientRepository());
             var newClient = new Client
             {
-                Login = $"Client{rnd.Next(100)}",
+                Login = $"Client{Guid.NewGuid():N}",
                 FirstName = $"Name{rnd.Next(100)}",
                 LastName = $"LastName{rnd.Next(100)}",
                 Address = $"Address{rnd.Next(100)}",
@@ -26,6 +26,7 @@ namespace Marketplace.UnitTests.ServiceTests
             var clientId = service.Create(newClient);
 
             var gotClient = service.GetById(clientId);
+            Assert.That(gotClient, Is.Not.Null);
 
             Assert.That(gotClient.Id, Is.AtLeast(1));
             Assert.That(newClient.Login, Is.EqualTo(gotClient.Login));
@@ -34,6 +35,7 @@ namespace Marketplace.UnitTests.ServiceTests
             Assert.That(newClient.Address, Is.EqualTo(gotClient.Address));
 
             gotClient = service.GetByLogin(newClient.Login);
+            Assert.That(gotClient, Is.Not.Null);
 
             Assert.That(gotClient.Id, Is.AtLeast(1));
             Assert.That(newClient.Login, Is.EqualTo(gotClient.Login));
@@ -50,7 +52,7 @@ namespace Marketplace.UnitTests.ServiceTests
             var clients = service.GetAll();
             var newClient = new Client
             {
-                Login = $"Client{rnd.Next(100)}",
+                Login = $"Client{Guid.NewGuid():N}",
                 FirstName = $"Name{rnd.Next(100)}",
                 LastName = $"LastName{rnd.Next(100)}",
                 Address = $"Address{rnd.Next(100)}",
@@ -71,7 +73,7 @@ namespace Marketplace.UnitTests.ServiceTests
             var service = new ClientService(new ClientRepository());
             var newClient = new Client
             {
-                Login = $"Client{rnd.Next(100)}",
+                Login = $"Client{Guid.NewGuid():N}",
                 FirstName = $"Name{rnd.Next(100)}",
                 LastName = $"LastName{rnd.Next(100)}",
                 Address = $"Address{rnd.Next(100)}",
@@ -80,6 +82,7 @@ namespace Marketplace.UnitTests.ServiceTests
             var clientId = service.Create(newClient);
 
             var gotClient = service.GetById(clientId);
+            Assert.That(gotClient, Is.Not.Null);
 
             Assert.That(gotClient.Id, Is.AtLeast(1));
             Assert.That(newClient.Login, Is.EqualTo(gotClient.Login));
@@ -87,7 +90,7 @@ namespace Marketplace.UnitTests.ServiceTests
             Assert.That(newClient.LastName, Is.EqualTo(gotClient.LastName));
             Assert.That(newClient.Address, Is.EqualTo(gotClient.Address));
 
-            gotClient.Login = $"Client{rnd.Next(100)}";
+            gotClient.Login = $"Client{Guid.NewGuid():N}";
             gotClient.FirstName = $"Name{rnd.Next(100)}";
             gotClient.LastName = $"LastName{rnd.Next(100)}";
             gotClient.Address = $"Address{rnd.Next(100)}";
@@ -97,6 +100,7 @@ namespace Marketplace.UnitTests.ServiceTests
             Assert.That(updateResult, Is.True);
 
             var gotClient2 = service.GetById(clientId);
+            Assert.That(gotClient2, Is.Not.Null);
 
             Assert.That(gotClient2.Id, Is.EqualTo(gotClient.Id));
             Assert.That(gotClient2.Login, Is.EqualTo(gotClient.Login));

@@ -1,14 +1,14 @@
-﻿using Marketplace.Business.Services;
+﻿using Marketplace.DataAccess.Repositories;
+using Marketplace.Business.Services;
 using Marketplace.Common.BusinessModels;
 using Marketplace.Common.Dtos;
-using Marketplace.DataAccess.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Marketplace.UnitTests.ServiceTests
 {
-    public class ProductServiceTests
+    public class ProductServiceTests : DatabaseTests
     {
         [Test]
         public void CreateAndGetProductTest()
@@ -29,6 +29,7 @@ namespace Marketplace.UnitTests.ServiceTests
             var productId = service.CreateProduct(newProduct);
 
             var gotProduct = service.GetProductById(productId);
+            Assert.That(gotProduct, Is.Not.Null);
 
             Assert.That(productId, Is.AtLeast(1));
             Assert.That(newProduct.Name, Is.EqualTo(gotProduct.Name));
