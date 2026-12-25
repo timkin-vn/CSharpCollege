@@ -1,20 +1,16 @@
 ﻿using Marketplace.Business.Services;
 using Marketplace.Common.Contracts.Repositories;
 using Marketplace.Common.Contracts.Services;
-using Marketplace.DataAccess.EF.Repositories;
+using Marketplace.DataAccess.Repositories;
 using Marketplace.Wpf.ViewModels;
 using Marketplace.Wpf.Views;
 using Marketplace.Wpf.ViewServices;
 using Microsoft.Extensions.DependencyInjection;
-using System.Configuration;
-using System.Data;
+using System;
 using System.Windows;
 
 namespace Marketplace.Wpf
 {
-    /// <summary>
-    /// Interaction logic for App.xaml
-    /// </summary>
     public partial class App : Application
     {
         private IServiceProvider _serviceProvider;
@@ -28,9 +24,9 @@ namespace Marketplace.Wpf
 
         private void ConfigureServices(IServiceCollection services)
         {
-            services.AddSingleton<IClientRepository, ClientRepositoryEF>();
-            services.AddSingleton<IProductRepository, ProductRepositoryEF>();
-            services.AddSingleton<IOrderRepository, OrderRepositoryEF>();
+            services.AddSingleton<IClientRepository, ClientRepository>();
+            services.AddSingleton<IProductRepository, ProductRepository>();
+            services.AddSingleton<IOrderRepository, OrderRepository>();
 
             services.AddSingleton<IClientService, ClientService>();
             services.AddSingleton<IProductService, ProductService>();
@@ -40,14 +36,22 @@ namespace Marketplace.Wpf
             services.AddSingleton<StartPage>();
             services.AddSingleton<UserLoginPage>();
             services.AddSingleton<ClientRegistrationPage>();
+            services.AddSingleton<CartPage>();
+            services.AddSingleton<OrdersPage>();
 
             services.AddSingleton<MainWindowViewModel>();
             services.AddSingleton<StartPageViewModel>();
             services.AddSingleton<UserLoginPageViewModel>();
             services.AddSingleton<ClientRegistrationPageViewModel>();
+            services.AddSingleton<CartPageViewModel>();
+            services.AddSingleton<OrdersPageViewModel>();
 
             services.AddSingleton<ContentManager>();
             services.AddSingleton<ApplicationData>();
+            
+            services.AddSingleton<ProfilePage>();
+            services.AddSingleton<ProfilePageViewModel>();
+
         }
 
         private void Application_Startup(object sender, StartupEventArgs e)

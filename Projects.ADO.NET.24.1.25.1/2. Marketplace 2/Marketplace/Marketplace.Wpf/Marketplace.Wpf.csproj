@@ -9,17 +9,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
     <PackageReference Include="Npgsql" Version="11.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Marketplace.Business\Marketplace.Business.csproj" />
-    <ProjectReference Include="..\Marketplace.DataAccess.EF\Marketplace.DataAccess.EF.csproj" />
     <ProjectReference Include="..\Marketplace.DataAccess\Marketplace.DataAccess.csproj" />
   </ItemGroup>
 
