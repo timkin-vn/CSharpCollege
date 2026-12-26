@@ -1,133 +1,110 @@
-﻿using Dapper;
+using System.Data;
+using Dapper;
 using Marketplace.Common.BusinessModels;
+using Marketplace.Common.BusinessModels.Enums;
 using Marketplace.Common.Contracts.Repositories;
 using Marketplace.Common.Dtos;
+using Marketplace.Common.Exceptions;
+using Marketplace.Common.Helpers;
 using Marketplace.DataAccess.Dapper.Infrastructure;
-using Npgsql;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Marketplace.DataAccess.Dapper.Repositories
 {
     public class OrderRepositoryDapper : IOrderRepository
     {
-        public int AddOrderStatus(OrderStatusDto orderStatusDto)
+        public int CreateOrder(OrderDto order)
         {
-            throw new NotImplementedException();
-        }
-
-        public int AddProductToOrder(OrderProductDto orderProductDto)
-        {
-            throw new NotImplementedException();
-        }
-
-        public int CreateOrder(OrderDto orderDto)
-        {
-            var insertOrderQuery = """
-                insert into "Orders" ("ClientId", "Date", "TotalCost")
-                values (@ClientId, @CreatedAt, @TotalCost)
-                returning "Id"
-                """;
-
-            using (var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString()))
+            using var db = Db.Open();
+            return db.ExecuteScalar<int>("""
+                insert into "Orders" ("ClientId", "TotalCost", "CreatedAt", "DeliveryAddress")
+                values (@clientId, @TotalCost, @createdAt, @address) returning "Id"
+                """, new
             {
-                connection.Open();
-                return connection.ExecuteScalar<int>(insertOrderQuery, orderDto);
-            }
+                clientId = order.Client.Id, order.TotalCost, createdAt = order.CreatedAt.ToUniversalTime(),
+                address = order.DeliveryAddress ?? string.Empty,
+            });
+        }
+
+        public bool UpdateOrder(OrderDto order)
+        {
+            using var db = Db.Open();
+            return db.Execute(
+                """update "Orders" set "TotalCost" = @TotalCost, "DeliveryAddress" = @address where "Id" = @Id""",
+                new { order.Id, order.TotalCost, address = order.DeliveryAddress ?? string.Empty }) > 0;
+        }
+
+        public int AddProductToOrder(OrderProductDto line)
+        {
+            using var db = Db.Open();
+            return db.ExecuteScalar<int>("""
+                insert into "OrderProducts" ("OrderId", "ProductId", "Price", "Count")
+                values (@OrderId, @ProductId, @Price, @Count) returning "Id"
+                """, line);
+        }
+
+        public bool UpdateOrderProduct(OrderProductDto line)
+        {
+            using var db = Db.Open();
+            return db.Execute("""update "OrderProducts" set "Price" = @Price, "Count" = @Count where "Id" = @Id""", line) > 0;
         }
 
         public bool DeleteOrderProduct(int orderProductId)
         {
-            throw new NotImplementedException();
+            using var db = Db.Open();
+            return db.Execute("""delete from "OrderProducts" where "Id" = @orderProductId""", new { orderProductId }) > 0;
         }
 
-        public OrderDto GetOrder(int orderId)
+        public int AddOrderStatus(OrderStatusDto status)
         {
-            var selectQuery = """
-                select
-                    o."Id" "OrderId",
-                    o."Date",
-                    o."TotalCost",
-                    c."Id" "ClientId",
-                    c."Login",
-                    c."FirstName",
-                    c."LastName",
-                    c."Address"
-                from
-                    "Orders" o
-                    join "Clients" c on o."ClientId" = c."Id"
-                where
-                    o."Id" = @orderId
-                """;
+            using var db = Db.Open();
+            return db.ExecuteScalar<int>("""
+                insert into "OrderStatuses" ("OrderId", "StatusId", "Date")
+                select @OrderId, "Id", @date from "Statuses" where "Value" = @value order by "Id" limit 1
+                returning "Id"
+                """, new { status.OrderId, date = status.Date.ToUniversalTime(), value = (int)status.Status });
+        }
 
-            // TODO: Добавить запросы на извлечение списка товаров и списка статусов
-            using (var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString()))
+        public OrderDto GetOrder(int orderId) => Load("""o."Id" = @id""", orderId).FirstOrDefault()!;
+
+        public IEnumerable<OrderDto> GetOrdersByClientId(int clientId) => Load("""o."ClientId" = @id""", clientId);
+
+        // condition задаётся только константами внутри слоя, значение передаётся параметром.
+        internal static List<OrderDto> Load(string condition, int id)
+        {
+            using var db = Db.Open();
+            var orders = db.Query<OrderDto, ClientDto, OrderDto>($"""
+                select o."Id", o."TotalCost", o."CreatedAt", o."DeliveryAddress", i."IssuedAt" "InvoiceIssuedAt", i."PaidAt",
+                    c."Id", c."Login", c."FirstName", c."LastName", c."Address"
+                from "Orders" o
+                    join "Clients" c on c."Id" = o."ClientId"
+                    left join "Invoices" i on i."OrderId" = o."Id"
+                where {condition}
+                order by o."CreatedAt" desc, o."Id" desc
+                """, (o, c) =>
             {
-                connection.Open();
-                var result = ToDto(connection.Query<OrderWithClient>(selectQuery, new { orderId, }).FirstOrDefault());
+                o.Client = c;
+                return o;
+            }, new { id }, splitOn: "Id").ToList();
 
-                // TODO: Добавить выборку списков товаров и статусов
-
-                return result;
-            }
-        }
-
-        public IEnumerable<OrderDto> GetOrdersByClientId(int clientId)
-        {
-            throw new NotImplementedException();
-        }
-
-        public bool UpdateOrder(OrderDto orderDto)
-        {
-            throw new NotImplementedException();
-        }
-
-        public bool UpdateOrderProduct(OrderProductDto orderProductDto)
-        {
-            throw new NotImplementedException();
-        }
-
-        private OrderDto ToDto(OrderWithClient oc)
-        {
-            if (oc == null)
+            foreach (var order in orders)
             {
-                return null;
+                order.CreatedAt = order.CreatedAt.ToLocalTime();
+                order.InvoiceIssuedAt = order.InvoiceIssuedAt?.ToLocalTime();
+                order.PaidAt = order.PaidAt?.ToLocalTime();
+                order.Products = db.Query<OrderProductDto>("""
+                    select op."Id", op."OrderId", op."ProductId", p."Name" "ProductName", op."Price", op."Count", op."Discount"
+                    from "OrderProducts" op join "Products" p on p."Id" = op."ProductId"
+                    where op."OrderId" = @Id order by op."Id"
+                    """, new { order.Id }).ToList();
+                var last = db.ExecuteScalar<int?>("""
+                    select s."Value" from "OrderStatuses" os join "Statuses" s on s."Id" = os."StatusId"
+                    where os."OrderId" = @Id order by os."Date" desc, os."Id" desc limit 1
+                    """, new { order.Id });
+                order.CurrentStatus = (OrderStatusEnum)(last ?? (int)OrderStatusEnum.Created);
+                order.StatusName = EnumHelper.GetDescription(order.CurrentStatus);
             }
 
-            return new OrderDto
-            {
-                Id = oc.OrderId,
-                CreatedAt = oc.Date.ToLocalTime(),
-                TotalCost = oc.TotalCost,
-                Client = new ClientDto
-                {
-                    Id = oc.ClientId,
-                    Login = oc.Login,
-                    FirstName = oc.FirstName,
-                    LastName = oc.LastName,
-                    Address = oc.Address,
-                },
-            };
-        }
-
-        private class OrderWithClient
-        {
-            public int OrderId { get; set; }
-
-            public DateTime Date { get; set; }
-
-            public decimal TotalCost { get; set; }
-
-            public int ClientId { get; set; }
-
-            public string Login { get; set; }
-
-            public string FirstName { get; set; }
-
-            public string LastName { get; set; }
-
-            public string Address { get; set; }
+            return orders;
         }
     }
 }
