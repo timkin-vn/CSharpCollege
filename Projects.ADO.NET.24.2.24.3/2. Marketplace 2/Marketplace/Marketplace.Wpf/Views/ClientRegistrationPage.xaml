@@ -19,6 +19,7 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition />
         </Grid.RowDefinitions>
 
@@ -45,6 +46,10 @@
 
         <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding Address}" FontSize="16" Margin="5" />
 
-        <Button Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Content="OK" Command="{Binding CreateClientCommand}" FontSize="24" Margin="5" Padding="5" HorizontalAlignment="Center" />
+        <TextBlock Grid.Row="6" Grid.Column="0" Text="Пароль" FontSize="16" Margin="5" />
+
+        <PasswordBox x:Name="PasswordInput" Grid.Row="6" Grid.Column="1" FontSize="16" Margin="5" PasswordChanged="Password_Changed" />
+
+        <Button Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2" Content="OK" Command="{Binding CreateClientCommand}" FontSize="24" Margin="5" Padding="5" HorizontalAlignment="Center" />
     </Grid>
 </UserControl>
