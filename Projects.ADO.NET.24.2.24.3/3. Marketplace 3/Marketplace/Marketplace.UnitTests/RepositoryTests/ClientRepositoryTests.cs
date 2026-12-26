@@ -1,7 +1,5 @@
 ﻿using Marketplace.Common.Dtos;
-using Marketplace.DataAcces.EF.Repositories;
 using Marketplace.DataAccess.Dapper.Repositories;
-using Marketplace.DataAccess.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Net;
@@ -48,6 +46,7 @@ namespace Marketplace.UnitTests.RepositoryTests
         {
             var rnd = new Random();
             var repository = new ClientRepositoryDapper();
+            var clients = repository.GetAll();
             var newClient = new ClientDto
             {
                 Login = $"Client{rnd.Next(100)}",
@@ -58,7 +57,6 @@ namespace Marketplace.UnitTests.RepositoryTests
 
             var clientId = repository.Create(newClient);
 
-            var clients = repository.GetAll();
             Assert.That(clients.Any(), Is.True);
 
             var deleteResult = repository.Delete(clientId);
@@ -69,7 +67,7 @@ namespace Marketplace.UnitTests.RepositoryTests
         public void UpdateTest()
         {
             var rnd = new Random();
-            var repository = new ClientRepository();
+            var repository = new ClientRepositoryDapper();
             var newClient = new ClientDto
             {
                 Login = $"Client{rnd.Next(100)}",
