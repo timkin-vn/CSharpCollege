@@ -1,11 +1,8 @@
-﻿using Marketplace.Common.BusinessModels;
-using Marketplace.Common.Contracts.Repositories;
+﻿using Marketplace.Common.Contracts.Repositories;
 using Marketplace.Common.Dtos;
 using Marketplace.DataAccess.Infrastructure;
 using Npgsql;
-using System;
 using System.Collections.Generic;
-using System.Text;
 
 namespace Marketplace.DataAccess.Repositories
 {
@@ -14,209 +11,123 @@ namespace Marketplace.DataAccess.Repositories
         public int Create(ClientDto clientDto)
         {
             var insertQuery = """
-                insert into "Clients" ("Login", "FirstName", "LastName", "Address")
-                values (@login, @firstName, @lastName, @address)
+                insert into "Clients" ("Login", "Password", "FirstName", "LastName", "Address")
+                values (@login, @password, @firstName, @lastName, @address)
                 returning "Id"
                 """;
 
-            using (var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString()))
-            {
-                connection.Open();
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
 
-                using (var command = new NpgsqlCommand(insertQuery, connection) { CommandType = System.Data.CommandType.Text })
-                {
-                    command.Parameters.AddWithValue("login", clientDto.Login);
-                    command.Parameters.AddWithValue("firstName", clientDto.FirstName);
-                    command.Parameters.AddWithValue("lastName", clientDto.LastName);
-                    command.Parameters.AddWithValue("address", clientDto.Address);
+            using var command = new NpgsqlCommand(insertQuery, connection);
+            command.Parameters.AddWithValue("login", clientDto.Login);
+            command.Parameters.AddWithValue("password", clientDto.Password ?? string.Empty);
+            command.Parameters.AddWithValue("firstName", clientDto.FirstName);
+            command.Parameters.AddWithValue("lastName", clientDto.LastName);
+            command.Parameters.AddWithValue("address", clientDto.Address);
 
-                    var insertResult = command.ExecuteScalar();
-                    return (int)insertResult;
-                }
-            }
+            return (int)command.ExecuteScalar();
         }
 
         public bool Delete(int clientId)
         {
-            var deleteQuery = """
-                delete
-                from 
-                    "Clients"
-                where
-                    "Id" = @clientId
-                """;
+            var deleteQuery = """delete from "Clients" where "Id" = @clientId""";
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
 
-            using (var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString()))
-            {
-                connection.Open();
-
-                using (var command = new NpgsqlCommand(deleteQuery, connection) { CommandType = System.Data.CommandType.Text })
-                {
-                    command.Parameters.AddWithValue("clientId", clientId);
-
-                    var count = command.ExecuteNonQuery();
-
-                    return count == 1;
-                }
-            }
+            using var command = new NpgsqlCommand(deleteQuery, connection);
+            command.Parameters.AddWithValue("clientId", clientId);
+            return command.ExecuteNonQuery() == 1;
         }
 
         public IEnumerable<ClientDto> GetAll()
         {
-            var selectQuery = """
-                select
-                    "Id",
-                    "Login",
-                    "FirstName",
-                    "LastName",
-                    "Address"
-                from
-                    "Clients"
-                """;
+            var selectQuery = """select "Id", "Login", "Password", "FirstName", "LastName", "Address" from "Clients" """;
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
 
-            using (var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString()))
+            using var command = new NpgsqlCommand(selectQuery, connection);
+            using var reader = command.ExecuteReader();
+            var result = new List<ClientDto>();
+            while (reader.Read())
             {
-                connection.Open();
-                var result = new List<ClientDto>();
-
-                using (var command = new NpgsqlCommand(selectQuery, connection) { CommandType = System.Data.CommandType.Text })
+                result.Add(new ClientDto
                 {
-                    using (var reader = command.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            result.Add(new ClientDto
-                            {
-                                Id = reader.GetInt32(0),
-                                Login = reader.GetString(1),
-                                FirstName = reader.GetString(2),
-                                LastName = reader.GetString(3),
-                                Address = reader.GetString(4),
-                            });
-                        }
-                    }
-                }
-
-                return result;
+                    Id = reader.GetInt32(0),
+                    Login = reader.GetString(1),
+                    Password = reader.GetString(2),
+                    FirstName = reader.GetString(3),
+                    LastName = reader.GetString(4),
+                    Address = reader.GetString(5),
+                });
             }
+            return result;
         }
 
         public ClientDto GetById(int clientId)
         {
-            var selectQuery = """
-                select
-                    "Id",
-                    "Login",
-                    "FirstName",
-                    "LastName",
-                    "Address"
-                from
-                    "Clients"
-                where
-                    "Id" = @clientId
-                """;
+            var selectQuery = """select "Id", "Login", "Password", "FirstName", "LastName", "Address" from "Clients" where "Id" = @clientId""";
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
 
-            using (var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString()))
+            using var command = new NpgsqlCommand(selectQuery, connection);
+            command.Parameters.AddWithValue("clientId", clientId);
+            using var reader = command.ExecuteReader();
+            if (!reader.Read()) return null;
+
+            return new ClientDto
             {
-                connection.Open();
-
-                using (var command = new NpgsqlCommand(selectQuery, connection) { CommandType = System.Data.CommandType.Text })
-                {
-                    command.Parameters.AddWithValue("clientId", clientId);
-
-                    using (var reader = command.ExecuteReader())
-                    {
-                        if (!reader.Read())
-                        {
-                            return null;
-                        }
-
-                        return new ClientDto
-                        {
-                            Id = reader.GetInt32(0),
-                            Login = reader.GetString(1),
-                            FirstName = reader.GetString(2),
-                            LastName = reader.GetString(3),
-                            Address = reader.GetString(4),
-                        };
-                    }
-                }
-            }
+                Id = reader.GetInt32(0),
+                Login = reader.GetString(1),
+                Password = reader.GetString(2),
+                FirstName = reader.GetString(3),
+                LastName = reader.GetString(4),
+                Address = reader.GetString(5),
+            };
         }
 
         public ClientDto GetByLogin(string clientLogin)
         {
-            var selectQuery = """
-                select
-                    "Id",
-                    "Login",
-                    "FirstName",
-                    "LastName",
-                    "Address"
-                from
-                    "Clients"
-                where
-                    "Login" = @clientLogin
-                """;
+            var selectQuery = """select "Id", "Login", "Password", "FirstName", "LastName", "Address" from "Clients" where "Login" = @clientLogin""";
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
 
-            using (var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString()))
+            using var command = new NpgsqlCommand(selectQuery, connection);
+            command.Parameters.AddWithValue("clientLogin", clientLogin);
+            using var reader = command.ExecuteReader();
+            if (!reader.Read()) return null;
+
+            return new ClientDto
             {
-                connection.Open();
-
-                using (var command = new NpgsqlCommand(selectQuery, connection) { CommandType = System.Data.CommandType.Text })
-                {
-                    command.Parameters.AddWithValue("clientLogin", clientLogin);
-
-                    using (var reader = command.ExecuteReader())
-                    {
-                        if (!reader.Read())
-                        {
-                            return null;
-                        }
-
-                        return new ClientDto
-                        {
-                            Id = reader.GetInt32(0),
-                            Login = reader.GetString(1),
-                            FirstName = reader.GetString(2),
-                            LastName = reader.GetString(3),
-                            Address = reader.GetString(4),
-                        };
-                    }
-                }
-            }
+                Id = reader.GetInt32(0),
+                Login = reader.GetString(1),
+                Password = reader.GetString(2),
+                FirstName = reader.GetString(3),
+                LastName = reader.GetString(4),
+                Address = reader.GetString(5),
+            };
         }
 
         public bool Update(ClientDto clientDto)
         {
             var updateQuery = """
                 update "Clients"
-                set
-                    "Login" = @login,
-                    "FirstName" = @firstName,
-                    "LastName" = @lastName,
-                    "Address" = @address
-                where
-                    "Id" = @clientId
+                set "Login" = @login, "Password" = @password, "FirstName" = @firstName, "LastName" = @lastName, "Address" = @address
+                where "Id" = @clientId
                 """;
 
-            using (var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString()))
-            {
-                connection.Open();
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
 
-                using (var command = new NpgsqlCommand(updateQuery, connection) { CommandType = System.Data.CommandType.Text })
-                {
-                    command.Parameters.AddWithValue("clientId", clientDto.Id);
-                    command.Parameters.AddWithValue("login", clientDto.Login);
-                    command.Parameters.AddWithValue("firstName", clientDto.FirstName);
-                    command.Parameters.AddWithValue("lastName", clientDto.LastName);
-                    command.Parameters.AddWithValue("address", clientDto.Address);
-                    command.Parameters.AddWithValue("clientId", clientDto.Id);
+            using var command = new NpgsqlCommand(updateQuery, connection);
+            command.Parameters.AddWithValue("clientId", clientDto.Id);
+            command.Parameters.AddWithValue("login", clientDto.Login);
+            command.Parameters.AddWithValue("password", clientDto.Password ?? string.Empty);
+            command.Parameters.AddWithValue("firstName", clientDto.FirstName);
+            command.Parameters.AddWithValue("lastName", clientDto.LastName);
+            command.Parameters.AddWithValue("address", clientDto.Address);
 
-                    var updateResult = command.ExecuteNonQuery();
-                    return updateResult == 1;
-                }
-            }
+            return command.ExecuteNonQuery() == 1;
         }
     }
 }

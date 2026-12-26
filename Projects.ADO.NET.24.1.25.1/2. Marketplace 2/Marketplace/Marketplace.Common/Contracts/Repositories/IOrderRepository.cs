@@ -22,5 +22,7 @@ namespace Marketplace.Common.Contracts.Repositories
         OrderDto GetOrder(int orderId);
 
         IEnumerable<OrderDto> GetOrdersByClientId(int clientId);
+        
+        IEnumerable<OrderDto> GetAllOrders();
     }
 }

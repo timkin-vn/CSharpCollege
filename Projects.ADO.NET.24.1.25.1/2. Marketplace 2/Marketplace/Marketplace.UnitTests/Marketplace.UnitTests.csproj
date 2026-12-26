@@ -18,7 +18,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Marketplace.Business\Marketplace.Business.csproj" />
-    <ProjectReference Include="..\Marketplace.DataAccess.EF\Marketplace.DataAccess.EF.csproj" />
     <ProjectReference Include="..\Marketplace.DataAccess\Marketplace.DataAccess.csproj" />
   </ItemGroup>
 

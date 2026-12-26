@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
+using Marketplace.Common.BusinessModels;
 
 namespace Marketplace.Common.Contracts.Repositories
 {
@@ -21,5 +22,6 @@ namespace Marketplace.Common.Contracts.Repositories
         bool Update(ClientDto clientDto);
 
         bool Delete(int clientId);
+        
     }
 }
