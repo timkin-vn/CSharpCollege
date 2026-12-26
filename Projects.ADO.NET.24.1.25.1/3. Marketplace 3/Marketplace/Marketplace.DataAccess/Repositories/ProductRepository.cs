@@ -15,8 +15,8 @@ namespace Marketplace.DataAccess.Repositories
         public bool AddProductCount(ProductCountDto productCountDto)
         {
             const string query = """
-        insert into "ProductCounts" ("ProductId", "Count", "Date")
-        values (@productId, @count, @Date);
+        insert into "ProductCounts" ("ProductId", "Count", "Reason", "Date")
+        values (@productId, @count, @Reason, @Date) returning "Id";
         """;
 
             using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
@@ -26,7 +26,7 @@ namespace Marketplace.DataAccess.Repositories
             command.Parameters.AddWithValue("productId", productCountDto.ProductId);
             command.Parameters.AddWithValue("count", productCountDto.Count);
             command.Parameters.AddWithValue("Date", productCountDto.Date);
-
+            command.Parameters.AddWithValue("Reason", productCountDto.ChangeReason);
             return command.ExecuteNonQuery() > 0;
         }
 

@@ -21,17 +21,14 @@ namespace Marketplace.Wpf.Views
     /// </summary>
     public partial class AdministratorPage : UserControl
     {
-        private AdministratorPageViewModel ViewModel { get; set; }
         public AdministratorPage(AdministratorPageViewModel viewModel)
         {
             InitializeComponent();
             DataContext = viewModel;
-            ViewModel = viewModel;
         }
-        public void SetAdministrator(Administrator administrator)
+        public void Refresh()
         {
-            ViewModel.SetAdministrator(administrator);
-            DataContext = ViewModel;
+            (DataContext as AdministratorPageViewModel).Refresh();
         }
     }
 }

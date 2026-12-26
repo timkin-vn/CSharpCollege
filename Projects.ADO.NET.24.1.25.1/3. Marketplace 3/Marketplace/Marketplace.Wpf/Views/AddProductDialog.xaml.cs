@@ -26,6 +26,21 @@ namespace Marketplace.Wpf.Views
 
         private void OKClick(object sender, RoutedEventArgs e)
         {
+            var model = DataContext as AddProductViewModel;
+            if (model == null)
+            {
+                DialogResult = false;
+                return;
+            }
+            if(string.IsNullOrWhiteSpace(model.Name)
+                || string.IsNullOrWhiteSpace(model.Description)
+                || string.IsNullOrWhiteSpace(model.Category)
+                || model.Counts.Count == 0
+                || model.Prices.Count == 0)
+            {
+                DialogResult = false;
+                return;
+            }
             DialogResult = true;
         }
         private void Close(object sender, RoutedEventArgs e)

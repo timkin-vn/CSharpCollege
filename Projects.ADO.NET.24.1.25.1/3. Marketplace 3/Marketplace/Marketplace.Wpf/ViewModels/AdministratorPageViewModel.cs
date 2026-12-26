@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Text;
 using Marketplace.Common.BusinessModels;
 using Marketplace.Common.Contracts.Services;
@@ -39,6 +40,7 @@ namespace Marketplace.Wpf.ViewModels
         {
             OnPropertyChanged(nameof(Products));
         }
+        public void Refresh() => UpdateViewModel();
         public void SetAdministrator(Administrator administrator)
         {
             _applicationData.Administrator = administrator;
@@ -67,9 +69,48 @@ namespace Marketplace.Wpf.ViewModels
         public RelayCommand AddProductCommand => _addProductCommand ??= new RelayCommand(AddProductClick);
         private void AddProductClick()
         {
-            var dialogResult = _addProductDialog.ShowDialog();
+            Debug.WriteLine(_applicationData.Administrator.Id);
+            var dialog = new AddProductDialog(new AddProductViewModel(_productService));
+            var dialogResult = dialog.ShowDialog();
             if (!dialogResult ?? false) return;
+            var model = dialog.DataContext as AddProductViewModel;
+            if (model is null) return;
+            var category = _productService.GetAllCategories().FirstOrDefault(c => c.Id == model.CategoryId);
+            if(category is null) return;
+            var productId = _productService.CreateProduct(new Product
+            {
+                Name = model.Name,
+                Description = model.Description,
+                Category = category,
+                Counts = model.Counts.Select(c => new ProductCount
+                {
+                    Count = c.Count,
+                    ChangeReason = c.Reason,
+                    Date = DateTime.Today
+                }),
+                Prices = model.Prices.Select(p => new ProductPrice
+                {
+                    Date = DateTime.Today,
+                    Price = p
+                })
+            });
 
+            _productAdministratorService.Create(new ProductAdministrator
+            {
+                AdministratorId = _applicationData.Administrator.Id,
+                ProductId = productId,
+                Date = DateTime.Now,
+            });
+            UpdateViewModel();
+        }
+
+        private TypeCommand<ProductModel> _deleteProductCommand;
+
+        public TypeCommand<ProductModel> DeleteProductCommand => _deleteProductCommand ??= new TypeCommand<ProductModel>(DeleteProduct);
+
+        private void DeleteProduct(ProductModel model)
+        {
+            
         }
     }
 }

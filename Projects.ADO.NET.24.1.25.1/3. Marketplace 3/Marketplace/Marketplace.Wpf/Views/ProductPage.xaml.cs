@@ -10,6 +10,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Marketplace.Wpf.ViewModels;
 
 namespace Marketplace.Wpf.Views
 {
@@ -18,9 +19,10 @@ namespace Marketplace.Wpf.Views
     /// </summary>
     public partial class ProductPage : Page
     {
-        public ProductPage()
+        public ProductPage(ProductPageViewModel viewModel)
         {
             InitializeComponent();
+            DataContext = viewModel;
         }
     }
 }

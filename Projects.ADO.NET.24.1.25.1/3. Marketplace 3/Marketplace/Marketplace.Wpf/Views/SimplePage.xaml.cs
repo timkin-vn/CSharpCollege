@@ -35,6 +35,29 @@ namespace Marketplace.Wpf.Views
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
             SetContent(_productListPage);
+            ProductListPageViewModel viewModel = _productListPage.DataContext as ProductListPageViewModel;
+            viewModel.GoToPage += GoToProduct;
+        }
+        private void GoToProduct(ProductPage productPage)
+        {
+            SetContent(productPage);
+        }
+
+        private void OnBrowseBackExecuted(object sender, ExecutedRoutedEventArgs e)
+        {
+            MainContainer?.GoBack();
+        }
+        private void OnBrowseBackCanExecute(object sender, CanExecuteRoutedEventArgs e)
+        {
+            e.CanExecute = MainContainer?.CanGoBack ?? false;
+        }
+        private void OnBrowseForwardExecuted(object sender, ExecutedRoutedEventArgs e)
+        {
+            MainContainer?.GoForward();
+        }
+        private void OnBrowseForwardCanExecute(object sender, CanExecuteRoutedEventArgs e)
+        {
+            e.CanExecute = MainContainer?.CanGoForward ?? false;
         }
     }
 }

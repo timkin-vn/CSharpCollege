@@ -11,7 +11,7 @@ namespace Marketplace.Wpf.ViewServices
         private Action<Product> _execute;
         private Predicate<Product> _canExecute;
 
-        public ProductCommand(Action<Product> execute, Predicate<Product> canExecute)
+        public ProductCommand(Action<Product> execute, Predicate<Product> canExecute = null)
         {
             _execute = execute;
             _canExecute = canExecute;

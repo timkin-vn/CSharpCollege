@@ -54,7 +54,7 @@ namespace Marketplace.Business.Services
 
         public ProductCategory CreateCategory(ProductCategory category)
         {
-            throw new NotImplementedException();
+            return FromDto(_productRepository.CreateCategory(ToDto(category)));
         }
 
         public int CreateProduct(Product product)
@@ -88,7 +88,7 @@ namespace Marketplace.Business.Services
 
         public bool DeleteProduct(int productId)
         {
-            throw new NotImplementedException();
+            return _productRepository.DeleteProduct(productId);
         }
 
         public IEnumerable<ProductCategory> GetAllCategories()
@@ -98,7 +98,7 @@ namespace Marketplace.Business.Services
 
         public IEnumerable<Product> GetAllProducts()
         {
-            throw new NotImplementedException();
+            return _productRepository.GetAllProducts().Select(FromDto).ToList();
         }
 
         public Product GetProductById(int productId)
@@ -108,17 +108,26 @@ namespace Marketplace.Business.Services
 
         public IEnumerable<Product> GetProductsByCategory(int categoryId)
         {
-            throw new NotImplementedException();
+            return _productRepository.GetProductsByCategory(categoryId).Select(FromDto);
         }
 
         public ProductCategory UpdateCategory(ProductCategory category)
         {
-            throw new NotImplementedException();
+            return FromDto(_productRepository.UpdateCategory(ToDto(category)));
+        }
+
+        private ProductCategoryDto ToDto(ProductCategory category)
+        {
+            return new ProductCategoryDto
+            {
+                Id = category.Id,
+                CategoryName = category.CategoryName,
+            };
         }
 
         public bool UpdateProduct(Product product)
         {
-            throw new NotImplementedException();
+            return _productRepository.UpdateProduct(ToDto(product));
         }
 
         public bool UpdateProductCount(int productId, int countDiff, string reason)

@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Marketplace.Wpf.Views"
              xmlns:viewModels="clr-namespace:Marketplace.Wpf.ViewModels"
+             xmlns:viewServices="clr-namespace:Marketplace.Wpf.ViewServices"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Resources>
@@ -28,6 +29,7 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
+        <viewServices:CountConverter x:Key="CountConverter"/>
     </UserControl.Resources>
     <UserControl.DataContext>
         <viewModels:AdministratorPageViewModel/>
@@ -35,6 +37,8 @@
     <DockPanel>
         <Grid DockPanel.Dock="Top" Background="#ddd">
             <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition/>
                 <ColumnDefinition/>
@@ -49,19 +53,25 @@
                 <DataTemplate>
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition />
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                        </Grid.RowDefinitions>
-                        <TextBlock Text="{Binding Product.Name}"/>
-                        <TextBlock Text="{Binding Product.Description}"/>
-                        <TextBlock Text="{Binding Product.Category.CategoryName}"/>
+                        <Grid>
+                        
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="{Binding Product.Name}"/>
+                            <TextBlock Text="{Binding Product.Description}" Grid.Row="1"/>
+                            <TextBlock Text="{Binding Product.Category.CategoryName}" Grid.Row="2"/>
+                            <TextBlock Text="{Binding Product.Counts, Converter={StaticResource CountConverter}}" Grid.Row="3"/>
+                        </Grid>
+                        <Button Grid.Column="1" Content="Удалить" Margin="5" Padding="5"
+                                CommandParameter="{Binding}"
+                                Command="{Binding DataContext.DeleteProductCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
                     </Grid>
                 </DataTemplate>
             </ListBox.ItemTemplate>
