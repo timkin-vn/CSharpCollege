@@ -51,6 +51,13 @@
                 <Button Content="Найти" Margin="5" Padding="5" Grid.Column="1"/>
             </Grid>
             <GridSplitter HorizontalAlignment="Center" Width="1" Grid.Column="4"/>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="{Binding Name}"/>
+            </Grid>
         </Grid>
         <Frame x:Name="MainContainer" NavigationUIVisibility="Hidden">
             

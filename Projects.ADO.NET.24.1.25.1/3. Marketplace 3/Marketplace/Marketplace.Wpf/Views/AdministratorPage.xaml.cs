@@ -10,7 +10,9 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Marketplace.Common.BusinessModels;
 using Marketplace.Wpf.ViewModels;
+using Marketplace.Wpf.ViewServices;
 
 namespace Marketplace.Wpf.Views
 {
@@ -19,10 +21,17 @@ namespace Marketplace.Wpf.Views
     /// </summary>
     public partial class AdministratorPage : UserControl
     {
+        private AdministratorPageViewModel ViewModel { get; set; }
         public AdministratorPage(AdministratorPageViewModel viewModel)
         {
             InitializeComponent();
             DataContext = viewModel;
+            ViewModel = viewModel;
+        }
+        public void SetAdministrator(Administrator administrator)
+        {
+            ViewModel.SetAdministrator(administrator);
+            DataContext = ViewModel;
         }
     }
 }

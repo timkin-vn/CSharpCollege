@@ -23,13 +23,16 @@ namespace Marketplace.Wpf.ViewModels
         {
              
         }
-
-        public Client Client { get; private set; }
-
-        public void SetClient(Client client)
+        public string Name
         {
-            Client = client;
+            get
+            {
+                if (_applicationData == null || _applicationData.Client == null) return string.Empty;
+                return string.Join(" ", new string[]
+                {
+                    _applicationData.Client.LastName, _applicationData.Client.FirstName,
+                }.Where(s => !string.IsNullOrWhiteSpace(s)));
+            }
         }
-
     }
 }

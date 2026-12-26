@@ -39,12 +39,32 @@
                 <ColumnDefinition/>
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
-            <Button Margin="5" Padding="5">
+            <Button Margin="5" Padding="5" Command="{Binding AddProductCommand}">
                 Создать продукт
             </Button>
         </Grid>
-        <ListBox Style="{StaticResource ProductList}" ItemsSource="{Binding Products}">
-            
+        <ListBox Style="{StaticResource ProductList}" ItemsSource="{Binding Products}"
+                 Background="Transparent" BorderThickness="0">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="{Binding Product.Name}"/>
+                        <TextBlock Text="{Binding Product.Description}"/>
+                        <TextBlock Text="{Binding Product.Category.CategoryName}"/>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
         </ListBox>
     </DockPanel>
 </UserControl>

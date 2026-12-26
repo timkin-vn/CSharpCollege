@@ -51,6 +51,7 @@ namespace Marketplace.Wpf.ViewModels
             if(administrator != null)
             {
                 _applicationData.Administrator = administrator;
+                _administratorPage.SetAdministrator(_applicationData.Administrator);
                 _contentManager.SetContent(_administratorPage);
                 return;
             }

@@ -9,6 +9,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Marketplace.Wpf.ViewModels;
 
 namespace Marketplace.Wpf.Views
 {
@@ -17,9 +18,19 @@ namespace Marketplace.Wpf.Views
     /// </summary>
     public partial class AddProductDialog : Window
     {
-        public AddProductDialog()
+        public AddProductDialog(AddProductViewModel viewModel)
         {
             InitializeComponent();
+            DataContext = viewModel;
+        }
+
+        private void OKClick(object sender, RoutedEventArgs e)
+        {
+            DialogResult = true;
+        }
+        private void Close(object sender, RoutedEventArgs e)
+        {
+            DialogResult = false;
         }
     }
 }
