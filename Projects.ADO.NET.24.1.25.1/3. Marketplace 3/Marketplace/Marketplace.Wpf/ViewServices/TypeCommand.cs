@@ -21,5 +21,8 @@ namespace Marketplace.Wpf.ViewServices
         public bool CanExecute(object? parameter) => _canExecute?.Invoke((T)parameter) ?? true;
 
         public void Execute(object? parameter) => _execute((T)parameter);
+
+
+        public void OnCanExecuteChanged() => CanExecuteChanged?.Invoke(this, EventArgs.Empty);
     }
 }

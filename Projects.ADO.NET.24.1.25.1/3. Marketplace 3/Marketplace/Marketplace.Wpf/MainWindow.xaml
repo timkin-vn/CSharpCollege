@@ -10,7 +10,14 @@
     <Window.DataContext>
         <viewModels:MainWindowViewModel />
     </Window.DataContext>
-    
+    <Window.ContextMenu>
+        <ContextMenu>
+            <MenuItem Header="Показать заказы" Command="{Binding OrderShow, Mode=OneWay}" InputGestureText="Ctrl+Shift+O"/>
+        </ContextMenu>
+    </Window.ContextMenu>
+    <Window.InputBindings>
+        <KeyBinding Command="{Binding OrderShow, Mode=OneWay}" Gesture="Ctrl+Shift+O"/>
+    </Window.InputBindings>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="20" />

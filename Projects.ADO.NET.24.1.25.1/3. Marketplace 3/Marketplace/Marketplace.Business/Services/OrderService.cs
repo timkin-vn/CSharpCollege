@@ -23,7 +23,28 @@ namespace Marketplace.Business.Services
 
         public int CreateOrder(Order order)
         {
-            return _orderRepository.CreateOrder(ToDto(order));
+            var orderId = _orderRepository.CreateOrder(ToDto(order));
+            var createDate = DateTime.Now;
+            foreach (var item in order.Products ?? [])
+            {
+                _orderRepository.AddProductToOrder(new()
+                {
+                    ProductId = item.ProductId,
+                    OrderId = orderId,
+                    Count = item.Count,
+                    Price = item.Price,
+                });
+            }
+            foreach (var item in order.Statuses ?? [])
+            {
+                _orderRepository.AddOrderStatus(new()
+                {
+                    OrderId = orderId,
+                    Date = createDate,
+                    Status = ToDto(item.Status),
+                });
+            }
+            return orderId;
         }
 
         public bool DeleteOrderProduct(int orderProductId) => _orderRepository.DeleteOrderProduct(orderProductId);
@@ -39,7 +60,7 @@ namespace Marketplace.Business.Services
         private static OrderProductDto ToDto(OrderProduct orderProduct) => new()
         {
             Id = orderProduct.Id,
-            OrderId = orderProduct.Id,
+            OrderId = orderProduct.OrderId,
             Price = orderProduct.Price,
             Count = orderProduct.Count,
             ProductId = orderProduct.ProductId,
@@ -47,7 +68,7 @@ namespace Marketplace.Business.Services
         private static OrderProduct FromDto(OrderProductDto orderProduct) => orderProduct is null ? null : new()
         {
             Id = orderProduct.Id,
-            OrderId = orderProduct.Id,
+            OrderId = orderProduct.OrderId,
             Price = orderProduct.Price,
             Count = orderProduct.Count,
             ProductId = orderProduct.ProductId,
@@ -55,13 +76,13 @@ namespace Marketplace.Business.Services
         private static OrderStatusDto ToDto(OrderStatus orderStatus) => new()
         {
             Id = orderStatus.Id,
-            OrderId = orderStatus.Id,
+            OrderId = orderStatus.OrderId,
             Status = ToDto(orderStatus.Status),
         };
         private static OrderStatus FromDto(OrderStatusDto orderStatus) => orderStatus is null ? null : new()
         {
             Id = orderStatus.Id,
-            OrderId = orderStatus.Id,
+            OrderId = orderStatus.OrderId,
             Status = FromDto(orderStatus.Status),
         };
         private static StatusDto ToDto(Status status) => new()
@@ -90,12 +111,12 @@ namespace Marketplace.Business.Services
         private static Order FromDto(OrderDto order) => order is null ? null : new Order
         {
             Id = order.Id,
-            Products = order.Products.Select(FromDto).ToList(),
+            Products = (order.Products ?? Enumerable.Empty<OrderProductDto>()).Where(dto => dto is not null).Select(FromDto).ToList(),
             Client = FromDto(order.Client),
             CreatedAt = order.CreatedAt,
             TotalCost = order.TotalCost,
             ClientId = order.ClientId,
-            Statuses = order.Statuses.Select(FromDto).ToList()
+            Statuses = (order.Statuses ?? Enumerable.Empty<OrderStatusDto>()).Where(dto => dto is not null).Select(FromDto).ToList()
         };
         private static ClientDto ToDto(Client client)
         {

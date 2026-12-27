@@ -59,5 +59,10 @@ namespace Marketplace.Wpf.Views
         {
             e.CanExecute = MainContainer?.CanGoForward ?? false;
         }
+
+        public void Refresh()
+        {
+            (DataContext as SimplePageViewModel).Refresh();
+        }
     }
 }

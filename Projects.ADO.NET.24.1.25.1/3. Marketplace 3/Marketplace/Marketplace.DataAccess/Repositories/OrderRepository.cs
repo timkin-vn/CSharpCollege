@@ -15,8 +15,8 @@ namespace Marketplace.DataAccess.Repositories
         public int AddOrderStatus(OrderStatusDto orderStatusDto)
         {
             const string query = """
-        insert into "OrderStatuses" ("OrderId", "Status", "Date")
-        values (@orderId, @status, @Sate)
+        insert into "OrderStatuses" ("OrderId", "StatusId", "Date")
+        values (@orderId, @statusId, @Date)
         returning "Id";
         """;
 
@@ -25,7 +25,7 @@ namespace Marketplace.DataAccess.Repositories
 
             using var command = new NpgsqlCommand(query, connection) { CommandType = CommandType.Text };
             command.Parameters.AddWithValue("orderId", orderStatusDto.OrderId);
-            command.Parameters.AddWithValue("status", orderStatusDto.Status);
+            command.Parameters.AddWithValue("statusId", orderStatusDto.Status.Id);
             command.Parameters.AddWithValue("Date", orderStatusDto.Date);
 
             return Convert.ToInt32(command.ExecuteScalar());
@@ -34,7 +34,22 @@ namespace Marketplace.DataAccess.Repositories
 
         public int AddProductToOrder(OrderProductDto orderProductDto)
         {
-            throw new NotImplementedException();
+            const string query = """
+        insert into "OrderProducts" ("OrderId", "ProductId", "Count", "Price")
+        values (@orderId, @productId, @count, @price)
+        returning "Id";
+        """;
+
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
+
+            using var command = new NpgsqlCommand(query, connection) { CommandType = CommandType.Text };
+            command.Parameters.AddWithValue("orderId", orderProductDto.OrderId);
+            command.Parameters.AddWithValue("productId", orderProductDto.ProductId);
+            command.Parameters.AddWithValue("count", orderProductDto.Count);
+            command.Parameters.AddWithValue("price", orderProductDto.Price);
+
+            return (int)command.ExecuteScalar();
         }
 
         public int CreateOrder(OrderDto orderDto)

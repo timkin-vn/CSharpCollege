@@ -62,12 +62,12 @@ CommandParameter="{Binding ElementName=MainContainer}">
                 <Button Content="Найти" Margin="5" Padding="5" Grid.Column="1"/>
             </Grid>
             <GridSplitter HorizontalAlignment="Center" Width="1" Grid.Column="4"/>
-            <Grid>
+            <Grid Grid.Column="5">
                 <Grid.RowDefinitions>
                     <RowDefinition/>
                     <RowDefinition/>
                 </Grid.RowDefinitions>
-                <TextBlock Text="{Binding Name}"/>
+                <TextBlock Text="{Binding Name}" HorizontalAlignment="Right"/>
             </Grid>
         </Grid>
         <Frame x:Name="MainContainer" NavigationUIVisibility="Hidden">

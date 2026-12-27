@@ -41,6 +41,7 @@ namespace Marketplace.Wpf
             services.AddSingleton<IProductAdministratorService, ProductAdministratorService>();
 
             services.AddSingleton<MainWindow>();
+            services.AddSingleton<OrderWindow>();
             services.AddSingleton<AddProductDialog>();
             services.AddSingleton<StartPage>();
             services.AddSingleton<UserLoginPage>();
@@ -63,6 +64,7 @@ namespace Marketplace.Wpf
             services.AddSingleton<ProductListPageViewModel>();
             services.AddSingleton<ProductPageViewModel>();
             services.AddSingleton<AddProductViewModel>();
+            services.AddSingleton<OrderViewModel>();
 
             services.AddSingleton<ContentManager>();
             services.AddSingleton<ApplicationData>();
@@ -74,7 +76,7 @@ namespace Marketplace.Wpf
             var mainWindow = _serviceProvider.GetService<MainWindow>();
             var contentManager = _serviceProvider.GetService<ContentManager>();
             contentManager.MainWindow = mainWindow;
-
+            Current.MainWindow = mainWindow;
             mainWindow.Show();
         }
     }

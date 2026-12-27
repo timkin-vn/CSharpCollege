@@ -17,7 +17,7 @@ namespace Marketplace.Wpf.ViewServices
             {
                 string separator = parameter as string ?? Separator;
                 if (prices.ToList().Count == 0) return "Нет больше цен";
-                return "Цены:" + string.Join(separator, prices.Select(p => $"{p}₽ - {p.Date:D}"));
+                return "Цены:" + string.Join(separator, prices.Select(p => $"{p.Price}₽ - {p.Date:D}"));
             }
             return string.Empty;
         }

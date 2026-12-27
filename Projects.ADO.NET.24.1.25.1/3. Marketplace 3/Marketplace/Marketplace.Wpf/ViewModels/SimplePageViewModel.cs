@@ -34,5 +34,15 @@ namespace Marketplace.Wpf.ViewModels
                 }.Where(s => !string.IsNullOrWhiteSpace(s)));
             }
         }
+
+        private void UpdateViewModel()
+        {
+            OnPropertyChanged(nameof(Name));
+        }
+
+        public void Refresh()
+        {
+            UpdateViewModel();
+        }
     }
 }

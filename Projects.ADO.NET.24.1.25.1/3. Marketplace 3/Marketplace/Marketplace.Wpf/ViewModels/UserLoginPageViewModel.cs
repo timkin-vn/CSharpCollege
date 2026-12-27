@@ -51,6 +51,7 @@ namespace Marketplace.Wpf.ViewModels
                 _applicationData.Client = client;
                 // Отобразить страницу клиента:
                 // _contentManager.SetContent(_clientPage);
+                _simplePage.Refresh();
                 _contentManager.SetContent(_simplePage);
                 return;
             }

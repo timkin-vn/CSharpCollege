@@ -92,6 +92,7 @@ namespace Marketplace.Wpf.ViewModels
             var administratorId = _administratorService.Create(newAdministrator);
             administrator = _administratorService.GetById(administratorId);
             _applicationData.Administrator = administrator;
+            _administratorPage.Refresh();
             _contentManager.SetContent(_administratorPage);
         }
     }

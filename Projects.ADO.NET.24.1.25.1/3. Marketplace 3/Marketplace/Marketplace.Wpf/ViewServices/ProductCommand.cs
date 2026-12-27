@@ -28,5 +28,7 @@ namespace Marketplace.Wpf.ViewServices
         {
             _execute(parameter as Product);
         }
+
+        public void OnCanExecuteChanged() => CanExecuteChanged?.Invoke(this, EventArgs.Empty);
     }
 }
