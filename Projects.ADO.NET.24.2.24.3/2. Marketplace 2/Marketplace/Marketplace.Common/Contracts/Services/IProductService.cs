@@ -1,4 +1,4 @@
-﻿using Marketplace.Common.BusinessModels;
+using Marketplace.Common.BusinessModels;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -17,7 +17,7 @@ namespace Marketplace.Common.Contracts.Services
 
         IEnumerable<Product> GetProductsByCategory(int categoryId);
 
-        Product GetProductById(int productId);
+        Product? GetProductById(int productId);
 
         int CreateProduct(Product productDto);
 

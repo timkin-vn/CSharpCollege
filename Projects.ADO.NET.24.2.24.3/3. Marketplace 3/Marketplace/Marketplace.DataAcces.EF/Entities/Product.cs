@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -8,12 +8,12 @@ namespace Marketplace.DataAcces.EF.Entities
     {
         public int Id { get; set; }
 
-        public string Name { get; set; }
+        public string Name { get; set; } = "";
 
-        public string Description { get; set; }
+        public string Description { get; set; } = "";
 
         public int CategoryId { get; set; }
 
-        public ProductCategory Category { get; set; }
+        public ProductCategory Category { get; set; } = null!;
     }
 }

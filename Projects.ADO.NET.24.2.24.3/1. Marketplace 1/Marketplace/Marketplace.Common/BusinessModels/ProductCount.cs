@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -14,6 +14,6 @@ namespace Marketplace.Common.BusinessModels
 
         public DateTime Date { get; set; }
 
-        public string ChangeReason { get; set; }
+        public string ChangeReason { get; set; } = "";
     }
 }

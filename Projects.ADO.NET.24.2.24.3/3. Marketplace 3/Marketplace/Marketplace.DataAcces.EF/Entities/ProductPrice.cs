@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -14,6 +14,6 @@ namespace Marketplace.DataAcces.EF.Entities
 
         public DateOnly Date { get; set; }
 
-        public Product Product { get; set; }
+        public Product Product { get; set; } = null!;
     }
 }
