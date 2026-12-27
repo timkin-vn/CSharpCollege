@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -14,10 +14,10 @@ namespace Marketplace.DataAcces.EF.Entities
 
         public DateTime CreatedAt { get; set; }
 
-        public Client Client { get; set; }
+        public Client Client { get; set; } = null!;
 
-        public List<OrderProduct> Products { get; set; }
+        public List<OrderProduct> Products { get; set; } = [];
 
-        public List<OrderStatus> Statuses { get; set; }
+        public List<OrderStatus> Statuses { get; set; } = [];
     }
 }
