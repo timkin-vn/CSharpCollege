@@ -83,6 +83,7 @@ namespace Marketplace.Business.Services
                 FirstName = client.FirstName,
                 LastName = client.LastName,
                 Address = client.Address,
+                IsAdmin = client.IsAdmin,
             };
         }
 
@@ -101,6 +102,7 @@ namespace Marketplace.Business.Services
                 FirstName = clientDto.FirstName,
                 LastName = clientDto.LastName,
                 Address = clientDto.Address,
+                IsAdmin = clientDto.IsAdmin,
             };
         }
     }

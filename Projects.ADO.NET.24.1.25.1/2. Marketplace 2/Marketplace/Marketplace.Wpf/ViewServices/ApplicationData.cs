@@ -9,6 +9,8 @@ namespace Marketplace.Wpf.ViewServices
     {
         public Client Client { get; set; }
         public bool IsAdmin { get; set; }
+        
+        public string AdminName { get; set; }
 
         public ObservableCollection<OrderProductDto> CartItems { get; } = new();
 

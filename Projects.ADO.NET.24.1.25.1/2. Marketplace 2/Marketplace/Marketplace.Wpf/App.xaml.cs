@@ -8,6 +8,7 @@ using Marketplace.Wpf.ViewServices;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Windows;
+using Marketplace.DataAccess.EF.Repositories;
 
 namespace Marketplace.Wpf
 {
@@ -20,6 +21,12 @@ namespace Marketplace.Wpf
             var serviceCollection = new ServiceCollection();
             ConfigureServices(serviceCollection);
             _serviceProvider = serviceCollection.BuildServiceProvider();
+            
+            this.DispatcherUnhandledException += (s, args) =>
+            {
+                MessageBox.Show(args.Exception.ToString(), "Ошибка приложения", MessageBoxButton.OK, MessageBoxImage.Error);
+                args.Handled = true;
+            };
         }
 
         private void ConfigureServices(IServiceCollection services)
@@ -54,6 +61,13 @@ namespace Marketplace.Wpf
             
             services.AddSingleton<AdminPage>();
             services.AddSingleton<AdminPageViewModel>();
+            
+            services.AddSingleton<IClientRepository, ClientRepositoryEF>();
+            services.AddSingleton<IProductRepository, ProductRepositoryEF>();
+            services.AddSingleton<IOrderRepository, OrderRepositoryEF>();
+            
+            services.AddSingleton<AdminLoginPage>();
+            services.AddSingleton<AdminLoginPageViewModel>();
 
         }
 

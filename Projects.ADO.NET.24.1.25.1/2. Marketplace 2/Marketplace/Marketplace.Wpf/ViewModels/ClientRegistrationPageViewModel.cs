@@ -12,7 +12,6 @@ namespace Marketplace.Wpf.ViewModels
         private readonly ContentManager _contentManager;
         private readonly ApplicationData _applicationData;
         private readonly IClientService _clientService;
-        private readonly CartPage _nextPage;
         private readonly IServiceProvider _serviceProvider;
 
         public string Login { get; set; }
@@ -30,13 +29,11 @@ namespace Marketplace.Wpf.ViewModels
             ContentManager contentManager,
             ApplicationData applicationData,
             IClientService clientService,
-            CartPage nextPage,
             IServiceProvider serviceProvider)
         {
             _contentManager = contentManager;
             _applicationData = applicationData;
             _clientService = clientService;
-            _nextPage = nextPage;
             _serviceProvider = serviceProvider;
 
             CreateClientCommand = new RelayCommand(CreateClient);
@@ -69,9 +66,19 @@ namespace Marketplace.Wpf.ViewModels
                 var clientId = _clientService.Create(newClient);
                 var client = _clientService.GetById(clientId);
 
+                _applicationData.IsAdmin = false;
                 _applicationData.Client = client;
+
+                if (Application.Current.MainWindow?.DataContext is MainWindowViewModel mainVm)
+                    mainVm.RefreshAccountName();
+
                 MessageBox.Show("Регистрация прошла успешно!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
-                _contentManager.SetContent(_nextPage);
+
+                var startPage = (StartPage)_serviceProvider.GetService(typeof(StartPage));
+                if (startPage?.DataContext is StartPageViewModel startVm)
+                    startVm.LoadProducts();
+
+                _contentManager.SetContent(startPage);
             }
             catch (Exception ex)
             {

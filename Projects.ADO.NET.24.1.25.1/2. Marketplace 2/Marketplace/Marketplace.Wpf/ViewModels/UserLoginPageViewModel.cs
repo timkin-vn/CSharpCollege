@@ -1,6 +1,7 @@
 ﻿using Marketplace.Common.Contracts.Services;
 using Marketplace.Wpf.Views;
 using Marketplace.Wpf.ViewServices;
+using System;
 using System.Windows;
 
 namespace Marketplace.Wpf.ViewModels
@@ -11,14 +12,15 @@ namespace Marketplace.Wpf.ViewModels
         private readonly IClientService _clientService;
         private readonly ApplicationData _applicationData;
         private readonly ClientRegistrationPage _clientRegistrationPage;
-        private readonly StartPage _nextPage;
-        private readonly AdminPage _adminPage;
+        private readonly AdminLoginPage _adminLoginPage;
+        private readonly IServiceProvider _serviceProvider;
 
         public string ClientLogin { get; set; }
         public string Password { get; set; }
 
         public RelayCommand CheckUserLogin { get; }
         public RelayCommand GoToRegistrationCommand { get; }
+        public RelayCommand GoToAdminLoginCommand { get; }
 
         public UserLoginPageViewModel() { }
 
@@ -27,18 +29,19 @@ namespace Marketplace.Wpf.ViewModels
             IClientService clientService,
             ApplicationData applicationData,
             ClientRegistrationPage clientRegistrationPage,
-            StartPage nextPage,
-            AdminPage adminPage)
+            AdminLoginPage adminLoginPage,
+            IServiceProvider serviceProvider)
         {
             _contentManager = contentManager;
             _clientService = clientService;
             _applicationData = applicationData;
             _clientRegistrationPage = clientRegistrationPage;
-            _nextPage = nextPage;
-            _adminPage = adminPage;
+            _adminLoginPage = adminLoginPage;
+            _serviceProvider = serviceProvider;
 
             CheckUserLogin = new RelayCommand(LoginUser);
             GoToRegistrationCommand = new RelayCommand(() => _contentManager.SetContent(_clientRegistrationPage));
+            GoToAdminLoginCommand = new RelayCommand(() => _contentManager.SetContent(_adminLoginPage));
         }
 
         private void LoginUser()
@@ -49,36 +52,20 @@ namespace Marketplace.Wpf.ViewModels
                 return;
             }
 
-            // Вход для администратора (логин: admin, пароль: admin)
-            if (ClientLogin.Trim().ToLower() == "admin" && Password == "admin")
-            {
-                _applicationData.Client = null;
-                _applicationData.IsAdmin = true;
-
-                if (Application.Current.MainWindow?.DataContext is MainWindowViewModel mainVm)
-                    mainVm.RefreshAccountName();
-
-                if (_adminPage?.DataContext is AdminPageViewModel adminVm)
-                    adminVm.LoadAll();
-
-                _contentManager.SetContent(_adminPage);
-                return;
-            }
-
-            // Вход для обычного покупателя
             var client = _clientService.Login(ClientLogin, Password);
             if (client != null)
             {
-                _applicationData.IsAdmin = false;
+                _applicationData.IsAdmin = client.IsAdmin;
                 _applicationData.Client = client;
 
                 if (Application.Current.MainWindow?.DataContext is MainWindowViewModel mainVm)
                     mainVm.RefreshAccountName();
 
-                if (_nextPage?.DataContext is StartPageViewModel startVm)
+                var startPage = (StartPage)_serviceProvider.GetService(typeof(StartPage));
+                if (startPage?.DataContext is StartPageViewModel startVm)
                     startVm.LoadProducts();
 
-                _contentManager.SetContent(_nextPage);
+                _contentManager.SetContent(startPage);
                 return;
             }
 

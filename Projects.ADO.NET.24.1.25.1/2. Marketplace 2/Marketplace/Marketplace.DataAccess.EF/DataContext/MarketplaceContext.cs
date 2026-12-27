@@ -58,12 +58,12 @@ namespace Marketplace.DataAccess.EF.DataContext
 
             foreach (var categoryName in categoryNames)
             {
-                if (context.Categories.FirstOrDefault(pc => pc.CategoryName == categoryName) != null)
+                if (context.Categories.FirstOrDefault(pc => pc.Name == categoryName) != null)
                 {
                     continue;
                 }
 
-                context.Categories.Add(new ProductCategory { CategoryName = categoryName, });
+                context.Categories.Add(new ProductCategory { Name = categoryName, });
             }
 
             context.SaveChanges();

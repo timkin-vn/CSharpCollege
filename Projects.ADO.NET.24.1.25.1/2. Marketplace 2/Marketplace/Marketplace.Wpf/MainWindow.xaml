@@ -73,9 +73,15 @@
                 <TextBlock Text="TechMarket" FontSize="20" FontWeight="Bold" Foreground="#2563EB" VerticalAlignment="Center"/>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                    <Button Content="На главную" Style="{StaticResource NavButtonStyle}" Command="{Binding ToStartPage}"/>
-                    <Button Content="Корзина" Style="{StaticResource NavButtonStyle}" Command="{Binding ToCartPage}"/>
-                    <Button Content="Мои заказы" Style="{StaticResource NavButtonStyle}" Command="{Binding ToOrdersPage}"/>
+                    <Button Content="На главную" Style="{StaticResource NavButtonStyle}"
+                            Visibility="{Binding IsNotAdmin, Converter={StaticResource BoolToVis}}"
+                            Command="{Binding ToStartPage}"/>
+                    <Button Content="Корзина" Style="{StaticResource NavButtonStyle}"
+                            Visibility="{Binding IsNotAdmin, Converter={StaticResource BoolToVis}}"
+                            Command="{Binding ToCartPage}"/>
+                    <Button Content="Мои заказы" Style="{StaticResource NavButtonStyle}"
+                            Visibility="{Binding IsNotAdmin, Converter={StaticResource BoolToVis}}"
+                            Command="{Binding ToOrdersPage}"/>
                     <Button Content="Админ-панель" Style="{StaticResource NavButtonStyle}"
                             Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVis}}"
                             Command="{Binding ToAdminPage}"/>
