@@ -1,0 +1,21 @@
+Для работы репозитория должны существовать таблицы. Это твоя часть. Примерно такой вид:
+CREATE TABLE IF NOT EXISTS "OrderProducts" (
+    "Id"        SERIAL PRIMARY KEY,
+    "OrderId"   INTEGER NOT NULL REFERENCES "Orders"("Id"),
+    "ProductId" INTEGER NOT NULL REFERENCES "Products"("Id"),
+    "Count"     INTEGER NOT NULL,
+    "Price"     NUMERIC NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS "Statuses" (
+    "Id"          SERIAL PRIMARY KEY,
+    "StatusText"  TEXT NOT NULL,
+    "StatusValue" INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS "OrderStatuses" (
+    "Id"       SERIAL PRIMARY KEY,
+    "OrderId"  INTEGER NOT NULL REFERENCES "Orders"("Id"),
+    "StatusId" INTEGER NOT NULL REFERENCES "Statuses"("Id"),
+    "Date"     TIMESTAMP NOT NULL
+);
