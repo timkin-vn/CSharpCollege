@@ -1,0 +1,27 @@
+﻿<Page x:Class="Marketplace.Wpf.Views.ProductPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Marketplace.Wpf.Views"
+      xmlns:viewModels="clr-namespace:Marketplace.Wpf.ViewModels"
+      xmlns:viewServices="clr-namespace:Marketplace.Wpf.ViewServices"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="ProductPage">
+    <Page.DataContext>
+        <viewModels:ProductPageViewModel/>
+    </Page.DataContext>
+    <Page.Resources>
+        <viewServices:CategoryConverter x:Key="CategoryConverter"/>
+        <viewServices:CountConverter x:Key="CountConverter"/>
+        <viewServices:PriceConverter x:Key="PriceConverter"/>
+    </Page.Resources>
+    <StackPanel>
+        <TextBlock Text="{Binding Product.Name}" FontSize="50"/>
+        <TextBlock Text="{Binding Product.Description}"/>
+        <TextBlock Text="{Binding Product.Category, Converter={StaticResource CategoryConverter}}"/>
+        <TextBlock Text="{Binding Product.Prices, Converter={StaticResource PriceConverter}}"/>
+        <TextBlock Text="{Binding Product.Counts, Converter={StaticResource CountConverter}}"/>
+    </StackPanel>
+</Page>

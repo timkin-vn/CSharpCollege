@@ -11,11 +11,9 @@ namespace Marketplace.Wpf.ViewModels
         private readonly ContentManager _contentManager;
 
         private readonly UserLoginPage _userLoginPage;
-
         private readonly AdministratorLoginPage _administratorLoginPage;
 
         private RelayCommand _toUserLoginPage;
-
         private RelayCommand _toAdministratorLoginPage;
 
         public StartPageViewModel() { }
@@ -30,6 +28,7 @@ namespace Marketplace.Wpf.ViewModels
         public RelayCommand ToUserLoginPage => _toUserLoginPage ??
             (_toUserLoginPage = new RelayCommand(() => _contentManager.SetContent(_userLoginPage)));
 
-        public RelayCommand ToAdministratorLoginPage => _toAdministratorLoginPage ??= new RelayCommand(() => _contentManager.SetContent(_administratorLoginPage));
+        public RelayCommand ToAdministratorLoginPage => _toAdministratorLoginPage ??=
+            new RelayCommand(() => _contentManager.SetContent(_administratorLoginPage));
     }
 }

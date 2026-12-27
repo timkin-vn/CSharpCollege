@@ -13,8 +13,6 @@ namespace Marketplace.Common.Dtos
 
         public int ProductId { get; set; }
 
-        public ProductDto? Product { get; set; }
-
         public int Count { get; set; }
 
         public decimal Price { get; set; }

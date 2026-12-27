@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:Marketplace.Wpf.Views" xmlns:viewmodels="clr-namespace:Marketplace.Wpf.ViewModels"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <UserControl.DataContext>
+    <UserControl.DataContext>   
         <viewmodels:StartPageViewModel />
     </UserControl.DataContext>
     
@@ -27,6 +27,6 @@
 
         <Button Grid.Row="1" Grid.Column="1" Content="Войти как клиент" Command="{Binding ToUserLoginPage}" FontSize="24" Padding="5" />
 
-        <Button Grid.Row="3" Grid.Column="1" Content="Войти как администратор" FontSize="24" Padding="5" Command="{Binding ToAdministratorLoginPage}"/>
+        <Button Grid.Row="3" Grid.Column="1" Content="Войти как администратор" FontSize="24" Padding="5" Command="{Binding ToAdministratorLoginPage}" />
     </Grid>
 </UserControl>

@@ -15,6 +15,7 @@ namespace Marketplace.Wpf.ViewModels
         private readonly ApplicationData _applicationData;
 
         private readonly IClientService _clientService;
+        private readonly SimplePage _simplePage;
 
         private RelayCommand _createClientCommand;
 
@@ -32,11 +33,13 @@ namespace Marketplace.Wpf.ViewModels
 
         public ClientRegistrationPageViewModel(ContentManager contentManager, 
             ApplicationData applicationData, 
-            IClientService clientService)
+            IClientService clientService,
+            SimplePage simplePage)
         {
             _contentManager = contentManager;
             _applicationData = applicationData;
             _clientService = clientService;
+            _simplePage = simplePage;
         }
 
         public RelayCommand CreateClientCommand => _createClientCommand ??
@@ -74,6 +77,8 @@ namespace Marketplace.Wpf.ViewModels
             _applicationData.Client = client;
             // Отобразить страницу клиента:
             //_contentManager.SetContent(_clientPage);
+            _simplePage.Refresh();
+            _contentManager.SetContent(_simplePage);
         }
     }
 }

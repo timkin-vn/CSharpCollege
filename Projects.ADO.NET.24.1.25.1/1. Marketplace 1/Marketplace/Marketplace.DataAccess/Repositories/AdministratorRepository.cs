@@ -1,10 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text;
+using Marketplace.Common.BusinessModels;
 using Marketplace.Common.Contracts.Repositories;
 using Marketplace.Common.Dtos;
 using Marketplace.DataAccess.Infrastructure;
 using Npgsql;
+using NpgsqlTypes;
 
 namespace Marketplace.DataAccess.Repositories
 {
@@ -108,13 +111,26 @@ namespace Marketplace.DataAccess.Repositories
             {
                 CommandType = System.Data.CommandType.Text
             };
-            command.Parameters.AddWithValue("Login", login);
+
+            // имя совпадает с @Login в тексте запроса — по регистру, символ в символ
+            var loginParam = command.Parameters.Add("Login", NpgsqlDbType.Varchar);
+            loginParam.Value = login ?? (object)DBNull.Value;
+
             using var reader = command.ExecuteReader();
             if (!reader.Read())
             {
                 return null;
             }
-            return MapFromReader(reader);
+
+            var admin = MapFromReader(reader);
+
+            // пароль проверяется в коде, не в SQL: в базе должен лежать хеш, а не plain-text
+            if (!VerifyPassword(password, admin.Password))
+            {
+                return null;
+            }
+
+            return admin;
         }
 
         public bool Update(AdministratorDto administrator)
@@ -165,6 +181,13 @@ namespace Marketplace.DataAccess.Repositories
                     : reader.GetString(reader.GetOrdinal("Phone")),
                 Password = reader.GetString(reader.GetOrdinal("Password"))
             };
+        }
+
+        private static bool VerifyPassword(string input, string stored)
+        {
+            // пока в базе plain-text — прямое сравнение; при появлении хеша
+            // меняется только эта строка (BCrypt.Verify / Argon2), SQL не трогается
+            return string.Equals(input, stored, StringComparison.Ordinal);
         }
     }
 }

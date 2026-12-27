@@ -54,13 +54,7 @@ namespace Marketplace.Business.Services
 
         public ProductCategory CreateCategory(ProductCategory category)
         {
-            var dto = new ProductCategoryDto
-            {
-                Id = category.Id,
-                CategoryName = category.CategoryName
-            };
-            var created = _productRepository.CreateCategory(dto);
-            return GetAllCategories().FirstOrDefault(c => c.Id == created.Id);
+            return FromDto(_productRepository.CreateCategory(ToDto(category)));
         }
 
         public int CreateProduct(Product product)
@@ -94,10 +88,7 @@ namespace Marketplace.Business.Services
 
         public bool DeleteProduct(int productId)
         {
-            var product = _productRepository.GetProductById(productId);
-            if (product == null) return false;
-            _productRepository.DeleteProduct(productId);
-            return true;
+            return _productRepository.DeleteProduct(productId);
         }
 
         public IEnumerable<ProductCategory> GetAllCategories()
@@ -122,27 +113,21 @@ namespace Marketplace.Business.Services
 
         public ProductCategory UpdateCategory(ProductCategory category)
         {
-            var existing = _productRepository.GetAllCategories()
-                .FirstOrDefault(c => c.Id == category.Id);
-            if(existing == null)
-            {
-                return null;
-            }
-            var dto = new ProductCategoryDto
+            return FromDto(_productRepository.UpdateCategory(ToDto(category)));
+        }
+
+        private ProductCategoryDto ToDto(ProductCategory category)
+        {
+            return new ProductCategoryDto
             {
                 Id = category.Id,
                 CategoryName = category.CategoryName,
             };
-            _productRepository.UpdateCategory(dto);
-            return FromDto(_productRepository.GetAllCategories().First(c => c.Id == category.Id));
         }
 
         public bool UpdateProduct(Product product)
         {
-            var existing = _productRepository.GetProductById(product.Id);
-            if( existing == null) { return false; }
-            _productRepository.UpdateProduct(ToDto(product));
-            return true;
+            return _productRepository.UpdateProduct(ToDto(product));
         }
 
         public bool UpdateProductCount(int productId, int countDiff, string reason)
@@ -187,14 +172,14 @@ namespace Marketplace.Business.Services
                 Name = productDto.Name,
                 Description = productDto.Description,
                 Category = FromDto(productDto.Category),
-                Prices = productDto.Prices.Select(pp => new ProductPrice
+                Prices = (productDto.Prices ?? Enumerable.Empty<ProductPriceDto>()).Select(pp => new ProductPrice
                 {
                     Id = pp.Id,
                     ProductId = pp.ProductId,
                     Price = pp.Price,
                     Date = pp.Date,
                 }).ToList(),
-                Counts = productDto.Counts.Select(pc => new ProductCount
+                Counts = (productDto.Counts ?? Enumerable.Empty<ProductCountDto>()).Select(pc => new ProductCount
                 {
                     Id = pc.Id,
                     ProductId = pc.ProductId,

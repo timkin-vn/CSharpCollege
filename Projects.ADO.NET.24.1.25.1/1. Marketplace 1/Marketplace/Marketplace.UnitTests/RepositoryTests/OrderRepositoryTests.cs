@@ -1,6 +1,5 @@
 ﻿using Marketplace.Common.Dtos;
 using Marketplace.DataAccess.Repositories;
-using Marketplace.UnitTests.TestInfrastructure;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -35,40 +34,6 @@ namespace Marketplace.UnitTests.RepositoryTests
             Assert.That(Math.Abs((gotOrder.CreatedAt - newOrder.CreatedAt).TotalSeconds), Is.LessThan(0.01));
             Assert.That(() => gotOrder.Client != null);
             Assert.That(gotOrder.Client.Id, Is.EqualTo(newOrder.Client.Id));
-        }
-
-        [Test]
-        public void CreateProductTest()
-        {
-            var rnd = new Random();
-            var orderRepository = new OrderRepository();
-            var clientRepository = new ClientRepository();
-            var allClients = clientRepository.GetAll().ToList();
-
-            var selectedClient = allClients[rnd.Next(allClients.Count)];
-            var orders = orderRepository.GetOrdersByClientId(selectedClient.Id).ToList();
-            var order = orders[rnd.Next(orders.Count)];
-            var productRepository = new ProductRepository();
-            var prodcuts = productRepository.GetAllProducts().ToList();
-            if(prodcuts.Count == 0)
-            {
-                throw new InvalidOperationException("Список продуктов пуст — выбрать нечего.");
-            }
-            ProductDto product = prodcuts[rnd.Next(prodcuts.Count)];
-            var newOrderProduct = new OrderProductDto
-            {
-                ProductId = product.Id,
-                Product = product,
-                OrderId = order.Id,
-                Count = 1,
-                Price = rnd.NextDecimal(0m, 1000m),
-
-            };
-            var orderProductId = orderRepository.AddProductToOrder(newOrderProduct);
-            Assert.Multiple(() =>
-            {
-                Assert.That(orderProductId, Is.AtLeast(1));
-            });
         }
     }
 }

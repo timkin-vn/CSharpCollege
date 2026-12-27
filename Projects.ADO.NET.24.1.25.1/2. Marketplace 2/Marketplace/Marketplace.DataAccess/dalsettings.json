@@ -1,0 +1,5 @@
+{
+  "ConnectionStrings": {
+    "Main": "Server=localhost;Port=5432;Database=Cranberries;User Id=postgres;Password=2ylT8W08;"
+  }
+}

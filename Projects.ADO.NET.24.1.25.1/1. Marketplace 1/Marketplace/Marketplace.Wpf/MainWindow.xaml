@@ -6,11 +6,18 @@
         xmlns:local="clr-namespace:Marketplace.Wpf"
         xmlns:viewModels="clr-namespace:Marketplace.Wpf.ViewModels"
         mc:Ignorable="d"
-        Title="Интернет-магазин" Height="450" Width="800" Loaded="Window_Loaded">
+        Title="Интернет-магазин Cranberries" Height="500" Width="1000" MinWidth="1000" Loaded="Window_Loaded">
     <Window.DataContext>
         <viewModels:MainWindowViewModel />
     </Window.DataContext>
-    
+    <Window.ContextMenu>
+        <ContextMenu>
+            <MenuItem Header="Показать заказы" Command="{Binding OrderShow, Mode=OneWay}" InputGestureText="Ctrl+Shift+O"/>
+        </ContextMenu>
+    </Window.ContextMenu>
+    <Window.InputBindings>
+        <KeyBinding Command="{Binding OrderShow, Mode=OneWay}" Gesture="Ctrl+Shift+O"/>
+    </Window.InputBindings>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="20" />

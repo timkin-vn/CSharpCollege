@@ -9,7 +9,6 @@ using Microsoft.Extensions.DependencyInjection;
 using System.Configuration;
 using System.Data;
 using System.Windows;
-using System.Windows.Controls;
 
 namespace Marketplace.Wpf
 {
@@ -33,26 +32,43 @@ namespace Marketplace.Wpf
             services.AddSingleton<IProductRepository, ProductRepository>();
             services.AddSingleton<IOrderRepository, OrderRepository>();
             services.AddSingleton<IAdministratorRepository, AdministratorRepository>();
+            services.AddSingleton<IProductAdministratorRepository, ProductAdministratorRepository>();
 
-            services.AddSingleton<IAdministratorService, AdministratorService>();
             services.AddSingleton<IClientService, ClientService>();
             services.AddSingleton<IProductService, ProductService>();
             services.AddSingleton<IOrderService, OrderService>();
-            
+            services.AddSingleton<IAdministratorService, AdministratorService>();
+            services.AddSingleton<IProductAdministratorService, ProductAdministratorService>();
 
             services.AddSingleton<MainWindow>();
+            services.AddSingleton<OrderWindow>();
+            services.AddSingleton<AddProductDialog>();
             services.AddSingleton<StartPage>();
             services.AddSingleton<UserLoginPage>();
             services.AddSingleton<ClientRegistrationPage>();
-
+            services.AddSingleton<AdministratorRegistrationPage>();
+            services.AddSingleton<AdministratorLoginPage>();
+            services.AddSingleton<AdministratorPage>();
+            services.AddSingleton<SimplePage>();
+            services.AddSingleton<ProductPage>();
+            services.AddSingleton<ProductListPage>();
 
             services.AddSingleton<MainWindowViewModel>();
             services.AddSingleton<StartPageViewModel>();
             services.AddSingleton<UserLoginPageViewModel>();
             services.AddSingleton<ClientRegistrationPageViewModel>();
+            services.AddSingleton<SimplePageViewModel>();
+            services.AddSingleton<AdministratorRegisterPageViewModel>();
+            services.AddSingleton<AdministratorLoginPageViewModel>();
+            services.AddSingleton<AdministratorPageViewModel>();
+            services.AddSingleton<ProductListPageViewModel>();
+            services.AddSingleton<ProductPageViewModel>();
+            services.AddSingleton<AddProductViewModel>();
+            services.AddSingleton<OrderViewModel>();
 
             services.AddSingleton<ContentManager>();
             services.AddSingleton<ApplicationData>();
+            services.AddSingleton<PageManager>();
         }
 
         private void Application_Startup(object sender, StartupEventArgs e)
@@ -60,7 +76,7 @@ namespace Marketplace.Wpf
             var mainWindow = _serviceProvider.GetService<MainWindow>();
             var contentManager = _serviceProvider.GetService<ContentManager>();
             contentManager.MainWindow = mainWindow;
-
+            Current.MainWindow = mainWindow;
             mainWindow.Show();
         }
     }
