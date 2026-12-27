@@ -1,4 +1,4 @@
-﻿using Marketplace.Business.Services;
+using Marketplace.Business.Services;
 using Marketplace.Common.Contracts.Repositories;
 using Marketplace.Common.Contracts.Services;
 using Marketplace.DataAccess.Repositories;
@@ -51,8 +51,20 @@ namespace Marketplace.Wpf
 
         private void Application_Startup(object sender, StartupEventArgs e)
         {
-            var mainWindow = _serviceProvider.GetService<MainWindow>();
-            var contentManager = _serviceProvider.GetService<ContentManager>();
+            try
+            {
+                Marketplace.DataAccess.Database.Initialize();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Не удалось подготовить базу. Проверьте appsettings.json рядом с программой и доступ к PostgreSQL.\n" +
+                    ex.GetBaseException().Message, "Контур", MessageBoxButton.OK, MessageBoxImage.Warning);
+                Shutdown(1);
+                return;
+            }
+
+            var mainWindow = _serviceProvider.GetRequiredService<MainWindow>();
+            var contentManager = _serviceProvider.GetRequiredService<ContentManager>();
             contentManager.MainWindow = mainWindow;
 
             mainWindow.Show();
