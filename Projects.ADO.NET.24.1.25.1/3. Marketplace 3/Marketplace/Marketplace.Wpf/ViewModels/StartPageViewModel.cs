@@ -31,7 +31,7 @@ namespace Marketplace.Wpf.ViewModels
 
         public ObservableCollection<ProductCardItem> Products { get; } = new();
 
-        public bool IsGuest => _applicationData?.Client == null;
+        public bool IsGuest => _applicationData?.Client == null && !(_applicationData?.IsAdmin ?? false);
 
         public RelayCommand ToLoginPageCommand { get; }
         public RelayCommand ToRegistrationPageCommand { get; }
@@ -61,9 +61,16 @@ namespace Marketplace.Wpf.ViewModels
             {
                 if (param is ProductCardItem item)
                 {
-                    if (!item.IsInStock)
+                    if (!item.IsInStock || item.AvailableCount <= 0)
                     {
                         MessageBox.Show("Товара нет в наличии.", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        return;
+                    }
+
+                    var inCart = _applicationData.CartItems.FirstOrDefault(x => x.ProductId == item.Product.Id)?.Count ?? 0;
+                    if (inCart + 1 > item.AvailableCount)
+                    {
+                        MessageBox.Show($"Нельзя добавить больше, чем есть на складе (доступно: {item.AvailableCount} шт.).", "Ограничение склада", MessageBoxButton.OK, MessageBoxImage.Warning);
                         return;
                     }
 

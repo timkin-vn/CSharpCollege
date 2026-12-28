@@ -8,6 +8,7 @@ using Marketplace.Wpf.ViewServices;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Windows;
+using Marketplace.DataAccess.Dapper.Repositories;
 using Marketplace.DataAccess.EF.Repositories;
 
 namespace Marketplace.Wpf
@@ -68,6 +69,10 @@ namespace Marketplace.Wpf
             
             services.AddSingleton<AdminLoginPage>();
             services.AddSingleton<AdminLoginPageViewModel>();
+            
+            services.AddSingleton<IClientRepository, ClientRepositoryDapper>();
+            services.AddSingleton<IProductRepository, ProductRepositoryDapper>();
+            services.AddSingleton<IOrderRepository, OrderRepositoryDapper>();
 
         }
 

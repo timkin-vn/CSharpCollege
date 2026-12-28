@@ -24,6 +24,19 @@ namespace Marketplace.Business.Services
             if (!itemList.Any())
                 throw new InvalidOperationException("Корзина пуста.");
 
+            // Проверяем наличие всех товаров на складе до создания заказа
+            foreach (var item in itemList)
+            {
+                var productFromDb = _productRepository.GetProductById(item.ProductId);
+                int currentStock = productFromDb?.Counts?.LastOrDefault()?.Count ?? 0;
+
+                if (currentStock <= 0)
+                    throw new InvalidOperationException($"Товар «{productFromDb?.Name}» закончился на складе.");
+
+                if (currentStock < item.Count)
+                    throw new InvalidOperationException($"Недостаточно товара «{productFromDb?.Name}» (в наличии: {currentStock} шт., выбрано: {item.Count} шт.).");
+            }
+
             decimal totalCost = itemList.Sum(i => i.Price * i.Count);
 
             var orderDto = new OrderDto

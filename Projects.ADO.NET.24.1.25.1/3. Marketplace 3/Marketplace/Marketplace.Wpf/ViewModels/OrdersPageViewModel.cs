@@ -18,7 +18,10 @@ namespace Marketplace.Wpf.ViewModels
         public decimal TotalCost => Order.TotalCost;
         public System.Collections.Generic.IEnumerable<OrderProductDto> Products => Order.Products;
 
-        // Текущий ID статуса (1=Создан, 2=Оплачен, 3=В пути, 4=Доставлен, 5=Отменён)
+        public string ClientInfo => Order.Client != null
+            ? $"Покупатель: {Order.Client.FirstName} {Order.Client.LastName} (@{Order.Client.Login}) • Адрес: {Order.Client.Address}"
+            : $"Покупатель ID: {Order.ClientId}";
+
         public int CurrentStatusId => Order.Statuses?.LastOrDefault()?.Status?.Id ?? 1;
 
         public string CurrentStatusName => CurrentStatusId switch
@@ -31,7 +34,6 @@ namespace Marketplace.Wpf.ViewModels
             _ => "Создан"
         };
 
-        // Флаги для подсветки этапов шкалы
         public bool IsStep1Done => CurrentStatusId >= 1 && CurrentStatusId != 5;
         public bool IsStep2Done => CurrentStatusId >= 2 && CurrentStatusId != 5;
         public bool IsStep3Done => CurrentStatusId >= 3 && CurrentStatusId != 5;
