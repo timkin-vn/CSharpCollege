@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Text;
 using Marketplace.Common.BusinessModels;
+using Marketplace.Common.BusinessModels.Enums;
 using Marketplace.Common.Contracts.Repositories;
 using Marketplace.Common.Dtos;
 using Marketplace.DataAccess.Infrastructure;
@@ -148,7 +149,8 @@ namespace Marketplace.DataAccess.Repositories
                 }
 
                 // TODO: Добавить выборку списков товаров и статусов
-
+                result.Statuses = ReadOrderStatuses(result.Id);
+                result.Products = ReadOrderProducts(result.Id);
                 return result;
             }
         }
@@ -199,7 +201,11 @@ namespace Marketplace.DataAccess.Repositories
                     }
                 });
             }
-
+            foreach(var order in orders)
+            {
+                order.Statuses = ReadOrderStatuses(order.Id);
+                order.Products = ReadOrderProducts(order.Id);
+            }
             return orders;
 
         }
@@ -253,5 +259,74 @@ namespace Marketplace.DataAccess.Repositories
 
             return command.ExecuteNonQuery() > 0;
         }
+
+        private static IEnumerable<OrderStatusDto> ReadOrderStatuses(int orderId)
+        {
+            const string query = """
+                select os."Id" "OrderStatusId",
+                os."OrderId",
+                s."Id" "StatusId",
+                s."Status",
+                s."OrderValue",
+                os."Date"
+                from "OrderStatuses" os
+                join "Statuses" s on s."Id" = os."StatusId"
+                where os."OrderId" = @orderId
+                """;
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            connection.Open();
+            using var command = new NpgsqlCommand(query, connection)
+            {
+                CommandType = CommandType.Text
+            };
+            command.Parameters.AddWithValue("orderId", orderId);
+            using var reader = command.ExecuteReader();
+            while(reader.Read())
+            {
+                yield return new OrderStatusDto
+                {
+                    Id = reader.GetInt32(0),
+                    OrderId = reader.GetInt32(1),
+                    Status = new()
+                    {
+                        Id = reader.GetInt32(2),
+                        StatusText = reader.GetString(3),
+                        StatusValue = (OrderStatusEnum)reader.GetInt32(4)
+                    },
+                    Date = reader.GetDateTime(5).ToLocalTime(),
+                };
+            }
+        }
+        private static IEnumerable<OrderProductDto> ReadOrderProducts(int orderId)
+        {
+            const string query = """
+                select op."Id" "OrderProductId",
+                op."OrderId",
+                op."ProductId",
+                op."Price",
+                op."Count"
+                from "OrderProducts" op
+                where op."OrderId" = @orderId
+                """;
+            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString()); connection.Open();
+            using var command = new NpgsqlCommand(query, connection)
+            {
+                CommandType = CommandType.Text
+            };
+            command.Parameters.AddWithValue($"orderId", orderId);
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                yield return new()
+                {
+                    Id = reader.GetInt32(0),
+                    OrderId = reader.GetInt32(1),
+                    ProductId = reader.GetInt32(2),
+                    Price = reader.GetDecimal(3),
+                    Count = reader.GetInt32(4)
+                };
+            }
+        }
+
     }
 }

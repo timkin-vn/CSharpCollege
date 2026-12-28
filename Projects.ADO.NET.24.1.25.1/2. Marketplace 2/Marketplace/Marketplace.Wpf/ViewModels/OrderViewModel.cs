@@ -57,6 +57,7 @@ namespace Marketplace.Wpf.ViewModels
                     {
                         Status = new OrderEnumConverter(OrderStatusEnum.PaymentRefused),
                         Date = DateTime.Now,
+                        OrderId = o.Id,
                     });
                     PartCommand.OnCanExecuteChanged();
                     return;
@@ -66,6 +67,7 @@ namespace Marketplace.Wpf.ViewModels
             {
                 Status = new OrderEnumConverter(newStatus),
                 Date = DateTime.Now,
+                OrderId = o.Id,
             });
             PartCommand.OnCanExecuteChanged();
         }, o =>
