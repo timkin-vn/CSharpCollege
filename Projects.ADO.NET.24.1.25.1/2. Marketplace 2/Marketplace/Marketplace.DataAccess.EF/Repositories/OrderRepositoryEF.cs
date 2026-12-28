@@ -23,7 +23,7 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public int CreateOrder(OrderDto orderDto)
         {
-            using (var context = new MarketplaceContext())
+            using (var context = new CranberriesContext())
             {
                 var newOrder = FromDto(orderDto);
                 context.Orders.Add(newOrder);
@@ -40,7 +40,7 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public OrderDto GetOrder(int orderId)
         {
-            using (var context = new MarketplaceContext())
+            using (var context = new CranberriesContext())
             {
                 var orderQuery = from o in context.Orders
                                  join c in context.Clients on o.ClientId equals c.Id
@@ -69,7 +69,7 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public IEnumerable<OrderDto> GetOrdersByClientId(int clientId)
         {
-            using var context = new MarketplaceContext();
+            using var context = new CranberriesContext();
             var orderQuery = from o in context.Orders
                              join c in context.Clients on o.ClientId equals c.Id
                              where c.Id == clientId

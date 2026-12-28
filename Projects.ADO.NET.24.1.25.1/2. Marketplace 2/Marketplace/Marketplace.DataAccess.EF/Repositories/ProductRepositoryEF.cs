@@ -13,8 +13,19 @@ namespace Marketplace.DataAccess.EF.Repositories
     {
         public bool AddProductCount(ProductCountDto productCountDto)
         {
-            throw new NotImplementedException();
+            using var context = new CranberriesContext();
+            context.ProductCounts.Add(FromDto(productCountDto));
+            return context.SaveChanges() > 0;
         }
+
+        private ProductCount FromDto(ProductCountDto productCountDto) => new()
+        {
+            Id = productCountDto.Id,
+            ProductId = productCountDto.ProductId,
+            ChangeReason = productCountDto.ChangeReason,
+            Date = productCountDto.Date,
+            Count = productCountDto.Count,
+        };
 
         public bool AddProductPrice(ProductPriceDto productPriceDto)
         {
@@ -28,7 +39,7 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public int CreateProduct(ProductDto productDto)
         {
-            using (var context = new MarketplaceContext())
+            using (var context = new CranberriesContext())
             {
                 var newProduct = FromDto(productDto);
                 context.Products.Add(newProduct);
@@ -45,7 +56,7 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public IEnumerable<ProductCategoryDto> GetAllCategories()
         {
-            using (var context = new MarketplaceContext())
+            using (var context = new CranberriesContext())
             {
                 return context.Categories.OrderBy(pc => pc.CategoryName).Select(ToDto).ToList();
             }
@@ -58,7 +69,7 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public ProductDto GetProductById(int productId)
         {
-            using (var context = new MarketplaceContext())
+            using (var context = new CranberriesContext())
             {
                 //var product = context.Products.Include(p => p.Category).FirstOrDefault(p => p.Id == productId);
                 //return ToDto(product, product.Category);
