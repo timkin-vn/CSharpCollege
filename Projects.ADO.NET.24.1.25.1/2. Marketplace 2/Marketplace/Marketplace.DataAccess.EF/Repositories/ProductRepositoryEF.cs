@@ -29,12 +29,27 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public bool AddProductPrice(ProductPriceDto productPriceDto)
         {
-            throw new NotImplementedException();
+            using var context = new CranberriesContext();
+            var entity = new ProductPrice
+            {
+                ProductId = productPriceDto.ProductId,
+                Date = DateOnly.FromDateTime(productPriceDto.Date),
+                Price = productPriceDto.Price,
+            };
+            context.ProductPrices.Add(entity);
+            return context.SaveChanges() > 0;
         }
 
         public ProductCategoryDto CreateCategory(ProductCategoryDto category)
         {
-            throw new NotImplementedException();
+            using var context = new CranberriesContext();
+            var entity = new ProductCategory
+            {
+                CategoryName = category.CategoryName
+            };
+            context.Categories.Add(entity);
+            context.SaveChanges();
+            return ToDto(entity);
         }
 
         public int CreateProduct(ProductDto productDto)
@@ -51,7 +66,12 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public bool DeleteProduct(int productId)
         {
-            throw new NotImplementedException();
+            using var context = new CranberriesContext();
+            var product = context.Products.FirstOrDefault(p => p.Id == productId);
+            if (product == null) return false;
+            context.Products.Remove(product);
+            context.SaveChanges();
+            return true;
         }
 
         public IEnumerable<ProductCategoryDto> GetAllCategories()
@@ -64,7 +84,22 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public IEnumerable<ProductDto> GetAllProducts()
         {
-            throw new NotImplementedException();
+            using var context = new CranberriesContext();
+            var query = from p in context.Products
+                        join c in context.Categories on p.CategoryId equals c.Id
+                        select new
+                        {
+                            Product = p,
+                            Category = c
+                        };
+            var result = query.Select(pc => ToDto(pc.Product, pc.Category)).ToList();
+            if (result == null) return null;
+            foreach(var item in result)
+            {
+                item.Counts = context.ProductCounts.Select(ToDto).ToList();
+                item.Prices = context.ProductPrices.Select(ToDto).ToList();
+            }
+            return result;
         }
 
         public ProductDto GetProductById(int productId)
@@ -94,17 +129,44 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public IEnumerable<ProductDto> GetProductsByCategory(int categoryId)
         {
-            throw new NotImplementedException();
+            using var context = new CranberriesContext();
+            var query = from p in context.Products
+                        join c in context.Categories on p.CategoryId equals c.Id
+                        where p.CategoryId == categoryId
+                        select new
+                        {
+                            Product = p,
+                            Category = c
+                        };
+            var result = query.Select(pc => ToDto(pc.Product, pc.Category)).ToList();
+            if (result == null) return null;
+            foreach (var item in result)
+            {
+                item.Counts = context.ProductCounts.Select(ToDto).ToList();
+                item.Prices = context.ProductPrices.Select(ToDto).ToList();
+            }
+            return result;
         }
 
         public ProductCategoryDto UpdateCategory(ProductCategoryDto category)
         {
-            throw new NotImplementedException();
+            using var context = new CranberriesContext();
+            var entity = context.Categories.Find(category.Id);
+            if (entity == null) return null;
+            entity.CategoryName = category.CategoryName;
+            context.SaveChanges();
+            return ToDto(entity);
         }
 
         public bool UpdateProduct(ProductDto productDto)
         {
-            throw new NotImplementedException();
+            using var context = new CranberriesContext();
+            var entity = context.Products.Find(productDto.Id);
+            if(entity == null) return false;
+            entity.Name = productDto.Name;
+            entity.Description = productDto.Description;
+            entity.CategoryId = productDto.Category?.Id ?? 0;
+            return context.SaveChanges() > 0;
         }
 
         private Product FromDto(ProductDto productDto)

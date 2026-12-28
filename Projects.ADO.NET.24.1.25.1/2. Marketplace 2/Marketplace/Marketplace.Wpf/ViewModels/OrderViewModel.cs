@@ -60,6 +60,7 @@ namespace Marketplace.Wpf.ViewModels
                         OrderId = o.Id,
                     });
                     PartCommand.OnCanExecuteChanged();
+                    OnPropertyChanged(nameof(Orders));
                     return;
                 }
             }
