@@ -1,6 +1,7 @@
 ﻿using Marketplace.Business.Services;
 using Marketplace.Common.Contracts.Repositories;
 using Marketplace.Common.Contracts.Services;
+using Marketplace.DataAccess.Dapper.Repositories;
 using Marketplace.DataAccess.Repositories;
 using Marketplace.Wpf.ViewModels;
 using Marketplace.Wpf.Views;
@@ -28,11 +29,11 @@ namespace Marketplace.Wpf
 
         private void ConfigureServices(IServiceCollection services)
         {
-            services.AddSingleton<IClientRepository, ClientRepository>();
-            services.AddSingleton<IProductRepository, ProductRepository>();
-            services.AddSingleton<IOrderRepository, OrderRepository>();
-            services.AddSingleton<IAdministratorRepository, AdministratorRepository>();
-            services.AddSingleton<IProductAdministratorRepository, ProductAdministratorRepository>();
+            services.AddSingleton<IClientRepository, ClientRepositoryDapper>();
+            services.AddSingleton<IProductRepository, ProductRepositoryDapper>();
+            services.AddSingleton<IOrderRepository, OrderRepositoryDapper>();
+            services.AddSingleton<IAdministratorRepository, AdministratorRepositoryDapper>();
+            services.AddSingleton<IProductAdministratorRepository, ProductAdministratorRepositoryDapper>();
 
             services.AddSingleton<IClientService, ClientService>();
             services.AddSingleton<IProductService, ProductService>();
