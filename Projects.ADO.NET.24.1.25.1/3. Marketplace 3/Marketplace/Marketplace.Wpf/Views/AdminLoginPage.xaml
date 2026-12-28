@@ -1,0 +1,38 @@
+﻿<UserControl x:Class="Marketplace.Wpf.Views.AdminLoginPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="900"
+             Background="#F5F7FA">
+
+    <Grid>
+        <Border Background="White" CornerRadius="16" Padding="36" Width="400" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Border.Effect>
+                <DropShadowEffect Color="#101828" Opacity="0.08" BlurRadius="24" ShadowDepth="4"/>
+            </Border.Effect>
+
+            <StackPanel>
+                <Border Background="#FEF3C7" CornerRadius="8" Padding="10,4" HorizontalAlignment="Center" Margin="0,0,0,12">
+                    <TextBlock Text="ПАНЕЛЬ УПРАВЛЕНИЯ" FontSize="11" FontWeight="Bold" Foreground="#B45309"/>
+                </Border>
+
+                <TextBlock Text="Вход для администратора" FontSize="24" FontWeight="Bold" Foreground="#0F172A" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                <TextBlock Text="Введите логин и пароль учётной записи админа" FontSize="13" Foreground="#64748B" HorizontalAlignment="Center" Margin="0,0,0,24"/>
+
+                <TextBlock Text="Логин администратора" FontSize="13" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,6"/>
+                <TextBox Text="{Binding AdminLogin, UpdateSourceTrigger=PropertyChanged}" Padding="12,10" FontSize="14" Background="#F8FAFC" BorderBrush="#CBD5E1" Margin="0,0,0,16"/>
+
+                <TextBlock Text="Пароль" FontSize="13" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,6"/>
+                <TextBox Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}" Padding="12,10" FontSize="14" Background="#F8FAFC" BorderBrush="#CBD5E1" Margin="0,0,0,24"/>
+
+                <Button Content="Войти в админ-панель" Command="{Binding LoginAdminCommand}"
+                        Background="#0F172A" Foreground="White" FontSize="15" FontWeight="SemiBold" Padding="14" BorderThickness="0" Cursor="Hand" Margin="0,0,0,14"/>
+
+                <Button Content="← Вернуться ко входу покупателя" Command="{Binding BackToClientLoginCommand}"
+                        Background="Transparent" Foreground="#2563EB" FontSize="13" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

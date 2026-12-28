@@ -2,9 +2,8 @@
 using Marketplace.Common.Dtos;
 using Marketplace.DataAccess.EF.DataContext;
 using Marketplace.DataAccess.EF.Entities;
-using System;
 using System.Collections.Generic;
-using System.Text;
+using System.Linq;
 
 namespace Marketplace.DataAccess.EF.Repositories
 {
@@ -74,9 +73,11 @@ namespace Marketplace.DataAccess.EF.Repositories
                 }
 
                 client.Login = clientDto.Login;
+                client.Password = clientDto.Password;
                 client.FirstName = clientDto.FirstName;
                 client.LastName = clientDto.LastName;
                 client.Address = clientDto.Address;
+                client.IsAdmin = clientDto.IsAdmin;
 
                 context.SaveChanges();
                 return true;
@@ -89,9 +90,11 @@ namespace Marketplace.DataAccess.EF.Repositories
             {
                 Id = clientDto.Id,
                 Login = clientDto.Login,
+                Password = clientDto.Password ?? "1234",
                 FirstName = clientDto.FirstName,
                 LastName = clientDto.LastName,
                 Address = clientDto.Address,
+                IsAdmin = clientDto.IsAdmin,
             };
         }
 
@@ -106,9 +109,11 @@ namespace Marketplace.DataAccess.EF.Repositories
             {
                 Id = client.Id,
                 Login = client.Login,
+                Password = client.Password,
                 FirstName = client.FirstName,
                 LastName = client.LastName,
                 Address = client.Address,
+                IsAdmin = client.IsAdmin,
             };
         }
     }

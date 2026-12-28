@@ -6,15 +6,12 @@ using Marketplace.Wpf.ViewModels;
 using Marketplace.Wpf.Views;
 using Marketplace.Wpf.ViewServices;
 using Microsoft.Extensions.DependencyInjection;
-using System.Configuration;
-using System.Data;
+using System;
 using System.Windows;
+using Marketplace.DataAccess.EF.Repositories;
 
 namespace Marketplace.Wpf
 {
-    /// <summary>
-    /// Interaction logic for App.xaml
-    /// </summary>
     public partial class App : Application
     {
         private IServiceProvider _serviceProvider;
@@ -24,6 +21,12 @@ namespace Marketplace.Wpf
             var serviceCollection = new ServiceCollection();
             ConfigureServices(serviceCollection);
             _serviceProvider = serviceCollection.BuildServiceProvider();
+            
+            this.DispatcherUnhandledException += (s, args) =>
+            {
+                MessageBox.Show(args.Exception.ToString(), "Ошибка приложения", MessageBoxButton.OK, MessageBoxImage.Error);
+                args.Handled = true;
+            };
         }
 
         private void ConfigureServices(IServiceCollection services)
@@ -40,14 +43,32 @@ namespace Marketplace.Wpf
             services.AddSingleton<StartPage>();
             services.AddSingleton<UserLoginPage>();
             services.AddSingleton<ClientRegistrationPage>();
+            services.AddSingleton<CartPage>();
+            services.AddSingleton<OrdersPage>();
 
             services.AddSingleton<MainWindowViewModel>();
             services.AddSingleton<StartPageViewModel>();
             services.AddSingleton<UserLoginPageViewModel>();
             services.AddSingleton<ClientRegistrationPageViewModel>();
+            services.AddSingleton<CartPageViewModel>();
+            services.AddSingleton<OrdersPageViewModel>();
 
             services.AddSingleton<ContentManager>();
             services.AddSingleton<ApplicationData>();
+            
+            services.AddSingleton<ProfilePage>();
+            services.AddSingleton<ProfilePageViewModel>();
+            
+            services.AddSingleton<AdminPage>();
+            services.AddSingleton<AdminPageViewModel>();
+            
+            services.AddSingleton<IClientRepository, ClientRepositoryEF>();
+            services.AddSingleton<IProductRepository, ProductRepositoryEF>();
+            services.AddSingleton<IOrderRepository, OrderRepositoryEF>();
+            
+            services.AddSingleton<AdminLoginPage>();
+            services.AddSingleton<AdminLoginPageViewModel>();
+
         }
 
         private void Application_Startup(object sender, StartupEventArgs e)

@@ -1,6 +1,4 @@
 ﻿using Marketplace.Common.Dtos;
-using Marketplace.DataAccess.Dapper.Repositories;
-using Marketplace.DataAccess.EF.Repositories;
 using Marketplace.DataAccess.Repositories;
 using System;
 using System.Collections.Generic;
@@ -14,8 +12,8 @@ namespace Marketplace.UnitTests.RepositoryTests
         public void CreateAndGetTest()
         {
             var rnd = new Random();
-            var clientRepository = new ClientRepositoryDapper();
-            var orderRepository = new OrderRepositoryDapper();
+            var clientRepository = new ClientRepository();
+            var orderRepository = new OrderRepository();
             var allClients = clientRepository.GetAll().ToList();
 
             var selectedClient = allClients[rnd.Next(allClients.Count)];

@@ -19,5 +19,8 @@ namespace Marketplace.Common.Contracts.Services
         bool Update(Client client);
 
         bool Delete(int clientId);
+        
+        Client Login(string login, string password);
+
     }
 }

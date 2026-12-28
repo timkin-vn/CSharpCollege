@@ -2,10 +2,9 @@
 using Marketplace.Common.Dtos;
 using Marketplace.DataAccess.EF.DataContext;
 using Marketplace.DataAccess.EF.Entities;
-using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
-using System.Text;
+using System.Linq;
 
 namespace Marketplace.DataAccess.EF.Repositories
 {
@@ -13,87 +12,146 @@ namespace Marketplace.DataAccess.EF.Repositories
     {
         public bool AddProductCount(ProductCountDto productCountDto)
         {
-            throw new NotImplementedException();
+            using var context = new MarketplaceContext();
+            context.ProductCounts.Add(new ProductCount
+            {
+                ProductId = productCountDto.ProductId,
+                Count = productCountDto.Count,
+                Date = productCountDto.Date.ToUniversalTime(),
+                ChangeReason = productCountDto.ChangeReason ?? "Изменение остатка"
+            });
+            return context.SaveChanges() > 0;
         }
 
         public bool AddProductPrice(ProductPriceDto productPriceDto)
         {
-            throw new NotImplementedException();
+            using var context = new MarketplaceContext();
+            context.ProductPrices.Add(new ProductPrice
+            {
+                ProductId = productPriceDto.ProductId,
+                Price = productPriceDto.Price,
+                Date = DateOnly.FromDateTime(productPriceDto.Date)
+            });
+            return context.SaveChanges() > 0;
         }
 
         public ProductCategoryDto CreateCategory(ProductCategoryDto category)
         {
-            throw new NotImplementedException();
+            using var context = new MarketplaceContext();
+            var entity = new ProductCategory { Name = category.CategoryName };
+            context.Categories.Add(entity);
+            context.SaveChanges();
+            category.Id = entity.Id;
+            return category;
         }
 
         public int CreateProduct(ProductDto productDto)
         {
-            using (var context = new MarketplaceContext())
-            {
-                var newProduct = FromDto(productDto);
-                context.Products.Add(newProduct);
-                context.SaveChanges();
-
-                return newProduct.Id;
-            }
+            using var context = new MarketplaceContext();
+            var newProduct = FromDto(productDto);
+            context.Products.Add(newProduct);
+            context.SaveChanges();
+            return newProduct.Id;
         }
 
         public bool DeleteProduct(int productId)
         {
-            throw new NotImplementedException();
+            using var context = new MarketplaceContext();
+            var product = context.Products.FirstOrDefault(p => p.Id == productId);
+            if (product == null) return false;
+
+            var prices = context.ProductPrices.Where(pp => pp.ProductId == productId);
+            context.ProductPrices.RemoveRange(prices);
+
+            var counts = context.ProductCounts.Where(pc => pc.ProductId == productId);
+            context.ProductCounts.RemoveRange(counts);
+
+            context.Products.Remove(product);
+            context.SaveChanges();
+            return true;
         }
 
         public IEnumerable<ProductCategoryDto> GetAllCategories()
         {
-            using (var context = new MarketplaceContext())
-            {
-                return context.Categories.OrderBy(pc => pc.CategoryName).Select(ToDto).ToList();
-            }
+            using var context = new MarketplaceContext();
+            return context.Categories.OrderBy(pc => pc.Name).Select(ToDto).ToList();
         }
 
         public IEnumerable<ProductDto> GetAllProducts()
         {
-            throw new NotImplementedException();
+            using var context = new MarketplaceContext();
+            var list = (from p in context.Products
+                        join c in context.Categories on p.CategoryId equals c.Id
+                        select new { Product = p, Category = c }).ToList();
+
+            var result = new List<ProductDto>();
+            foreach (var item in list)
+            {
+                var dto = ToDto(item.Product, item.Category);
+                dto.Counts = context.ProductCounts.Where(pc => pc.ProductId == item.Product.Id).OrderBy(pc => pc.Id).Select(ToDto).ToList();
+                dto.Prices = context.ProductPrices.Where(pp => pp.ProductId == item.Product.Id).OrderBy(pp => pp.Id).Select(ToDto).ToList();
+                result.Add(dto);
+            }
+            return result;
         }
 
         public ProductDto GetProductById(int productId)
         {
-            using (var context = new MarketplaceContext())
-            {
-                //var product = context.Products.Include(p => p.Category).FirstOrDefault(p => p.Id == productId);
-                //return ToDto(product, product.Category);
+            using var context = new MarketplaceContext();
+            var pc = (from p in context.Products
+                      join c in context.Categories on p.CategoryId equals c.Id
+                      where p.Id == productId
+                      select new { Product = p, Category = c }).FirstOrDefault();
 
-                var query = from p in context.Products
-                            join c in context.Categories on p.CategoryId equals c.Id
-                            where p.Id == productId
-                            select new { Product = p, Category = c, };
-                var pc = query.FirstOrDefault();
-                if (pc == null)
-                {
-                    return null;
-                }
+            if (pc == null) return null;
 
-                var result = ToDto(pc.Product, pc.Category);
-                result.Counts = context.ProductCounts.Select(ToDto).ToList();
-                result.Prices = context.ProductPrices.Select(ToDto).ToList();
-
-                return result;
-            }
+            var result = ToDto(pc.Product, pc.Category);
+            result.Counts = context.ProductCounts.Where(x => x.ProductId == productId).OrderBy(x => x.Id).Select(ToDto).ToList();
+            result.Prices = context.ProductPrices.Where(x => x.ProductId == productId).OrderBy(x => x.Id).Select(ToDto).ToList();
+            return result;
         }
 
         public IEnumerable<ProductDto> GetProductsByCategory(int categoryId)
         {
-            throw new NotImplementedException();
+            using var context = new MarketplaceContext();
+            var list = (from p in context.Products
+                        join c in context.Categories on p.CategoryId equals c.Id
+                        where p.CategoryId == categoryId
+                        select new { Product = p, Category = c }).ToList();
+
+            var result = new List<ProductDto>();
+            foreach (var item in list)
+            {
+                var dto = ToDto(item.Product, item.Category);
+                dto.Counts = context.ProductCounts.Where(pc => pc.ProductId == item.Product.Id).OrderBy(pc => pc.Id).Select(ToDto).ToList();
+                dto.Prices = context.ProductPrices.Where(pp => pp.ProductId == item.Product.Id).OrderBy(pp => pp.Id).Select(ToDto).ToList();
+                result.Add(dto);
+            }
+            return result;
         }
 
         public ProductCategoryDto UpdateCategory(ProductCategoryDto category)
         {
-            throw new NotImplementedException();
+            using var context = new MarketplaceContext();
+            var entity = context.Categories.FirstOrDefault(c => c.Id == category.Id);
+            if (entity == null) return null;
+
+            entity.Name = category.CategoryName;
+            context.SaveChanges();
+            return category;
         }
 
         public bool UpdateProduct(ProductDto productDto)
         {
-            throw new NotImplementedException();
+            using var context = new MarketplaceContext();
+            var entity = context.Products.FirstOrDefault(p => p.Id == productDto.Id);
+            if (entity == null) return false;
+
+            entity.Name = productDto.Name;
+            entity.Description = productDto.Description;
+            entity.CategoryId = productDto.Category.Id;
+            context.SaveChanges();
+            return true;
         }
 
         private Product FromDto(ProductDto productDto)
@@ -109,25 +167,13 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         private ProductCategoryDto ToDto(ProductCategory category)
         {
-            if (category == null)
-            {
-                return null;
-            }
-
-            return new ProductCategoryDto
-            {
-                Id = category.Id,
-                CategoryName = category.CategoryName,
-            };
+            if (category == null) return null;
+            return new ProductCategoryDto { Id = category.Id, CategoryName = category.Name };
         }
 
         private ProductDto ToDto(Product product, ProductCategory category)
         {
-            if (product == null)
-            {
-                return null;
-            }
-
+            if (product == null) return null;
             return new ProductDto
             {
                 Id = product.Id,

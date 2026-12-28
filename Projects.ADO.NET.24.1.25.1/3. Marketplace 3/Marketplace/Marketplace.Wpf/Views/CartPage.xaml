@@ -1,0 +1,142 @@
+﻿<UserControl x:Class="Marketplace.Wpf.Views.CartPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="650" d:DesignWidth="950"
+             Background="#F5F7FA">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#101828" Opacity="0.06" BlurRadius="12" ShadowDepth="2"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PrimaryBtn" TargetType="Button">
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Padding" Value="16,12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1D4ED8"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#94A3B8"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+            <TextBlock Text="Корзина" FontSize="26" FontWeight="Bold" Foreground="#1E293B"/>
+            <Border Background="#E0E7FF" CornerRadius="10" Padding="10,4" Margin="12,0,0,0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding TotalCount, StringFormat={}{0} шт.}" Foreground="#3730A3" FontWeight="SemiBold"/>
+            </Border>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="1*" MinWidth="280"/>
+            </Grid.ColumnDefinitions>
+
+            <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Border Style="{StaticResource CardStyle}" Visibility="{Binding IsCartEmpty, Converter={StaticResource BoolToVis}}" Padding="40">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="В корзине пока пусто" FontSize="18" FontWeight="SemiBold" Foreground="#475569" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Добавьте технику или запчасти из каталога" FontSize="14" Foreground="#94A3B8" Margin="0,6,0,0" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <ItemsControl ItemsSource="{Binding Items}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="110"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Product.Name}" FontSize="16" FontWeight="SemiBold" Foreground="#0F172A"/>
+                                            <TextBlock Text="{Binding Price, StringFormat={}{0:N0} ₽ / шт.}" FontSize="13" Foreground="#64748B" Margin="0,4,0,0"/>
+                                        </StackPanel>
+
+                                        <Border Grid.Column="1" Background="#F1F5F9" CornerRadius="8" Padding="4" Margin="16,0">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button Content="−" Width="28" Height="28" Background="White" BorderThickness="0" FontWeight="Bold" Cursor="Hand"
+                                                        Command="{Binding DataContext.DecreaseCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}"/>
+                                                <TextBlock Text="{Binding Count}" Width="32" TextAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                                                <Button Content="+" Width="28" Height="28" Background="White" BorderThickness="0" FontWeight="Bold" Cursor="Hand"
+                                                        Command="{Binding DataContext.IncreaseCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <TextBlock Grid.Column="2" Text="{Binding Price, StringFormat={}{0:N0} ₽}" FontSize="16" FontWeight="Bold" Foreground="#0F172A"
+                                                   VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,12,0"/>
+
+                                        <Button Grid.Column="3" Content="✕" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="#94A3B8" Cursor="Hand"
+                                                Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Border Grid.Column="2" Style="{StaticResource CardStyle}" VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="Ваш заказ" FontSize="18" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,16"/>
+
+                    <Grid Margin="0,0,0,8">
+                        <TextBlock Text="Товары:" Foreground="#64748B"/>
+                        <TextBlock Text="{Binding TotalCount, StringFormat={}{0} шт.}" HorizontalAlignment="Right" FontWeight="SemiBold"/>
+                    </Grid>
+
+                    <Separator Margin="0,12" Background="#E2E8F0"/>
+
+                    <Grid Margin="0,0,0,20">
+                        <TextBlock Text="Итого:" FontSize="18" FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="{Binding TotalCost, StringFormat={}{0:N0} ₽}" FontSize="20" FontWeight="Bold" Foreground="#2563EB" HorizontalAlignment="Right"/>
+                    </Grid>
+
+                    <Button Content="Оформить заказ" Style="{StaticResource PrimaryBtn}" Command="{Binding CheckoutCommand}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -9,8 +9,6 @@ namespace Marketplace.Common.Dtos
     {
         public int Id { get; set; }
 
-        public int CategoryId => Category?.Id ?? 0;
-
         public string Name { get; set; }
 
         public string Description { get; set; }

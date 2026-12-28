@@ -1,6 +1,4 @@
 ﻿using Marketplace.Common.Dtos;
-using Marketplace.DataAccess.Dapper.Repositories;
-using Marketplace.DataAccess.EF.Repositories;
 using Marketplace.DataAccess.Repositories;
 using System;
 using System.Collections.Generic;
@@ -14,7 +12,7 @@ namespace Marketplace.UnitTests.RepositoryTests
         public void CreateAndGetTest()
         {
             var rnd = new Random();
-            var repository = new ClientRepositoryDapper();
+            var repository = new ClientRepository();
             var newClient = new ClientDto
             {
                 Login = $"Client{rnd.Next(100)}",
@@ -49,7 +47,7 @@ namespace Marketplace.UnitTests.RepositoryTests
         public void GetAllTest()
         {
             var rnd = new Random();
-            var repository = new ClientRepositoryDapper();
+            var repository = new ClientRepository();
             var newClient = new ClientDto
             {
                 Login = $"Client{rnd.Next(100)}",
@@ -72,7 +70,7 @@ namespace Marketplace.UnitTests.RepositoryTests
         public void UpdateTest()
         {
             var rnd = new Random();
-            var repository = new ClientRepositoryDapper();
+            var repository = new ClientRepository();
             var newClient = new ClientDto
             {
                 Login = $"Client{rnd.Next(100)}",
