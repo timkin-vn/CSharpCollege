@@ -1,394 +1,408 @@
-﻿using Marketplace.Common.BusinessModels;
+﻿using Dapper;
+using Marketplace.Common.BusinessModels.Enums;
 using Marketplace.Common.Contracts.Repositories;
 using Marketplace.Common.Dtos;
 using Marketplace.DataAccess.Infrastructure;
 using Npgsql;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using Marketplace.Common.BusinessModels.Enums;
-
 
 namespace Marketplace.DataAccess.Repositories
 {
     public class OrderRepository : IOrderRepository
     {
+        private static NpgsqlConnection CreateConnection()
+            => new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+
         public int CreateOrder(OrderDto orderDto)
         {
-            var insertQuery = """
+            const string sql = """
                 insert into "Orders" ("ClientId", "Created", "TotalCost")
-                values (@clientId, @created, @totalCost)
+                values (@ClientId, @CreatedAt, @TotalCost)
                 returning "Id"
                 """;
 
-            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
-            connection.Open();
-
-            using var command = new NpgsqlCommand(insertQuery, connection)
-            {
-                CommandType = System.Data.CommandType.Text
-            };
-            command.Parameters.AddWithValue("clientId", orderDto.ClientId);
-            command.Parameters.AddWithValue("created", orderDto.CreatedAt);
-            command.Parameters.AddWithValue("totalCost", orderDto.TotalCost);
-
-            return (int)command.ExecuteScalar()!;
+            using var connection = CreateConnection();
+            return connection.ExecuteScalar<int>(sql, orderDto);
         }
 
         public bool UpdateOrder(OrderDto orderDto)
         {
-            var updateQuery = """
+            const string sql = """
                 update "Orders"
-                set
-                    "ClientId" = @clientId,
-                    "Created" = @created,
-                    "TotalCost" = @totalCost
-                where
-                    "Id" = @orderId
+                set "ClientId" = @ClientId,
+                    "Created" = @CreatedAt,
+                    "TotalCost" = @TotalCost
+                where "Id" = @Id
                 """;
 
-            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
-            connection.Open();
-
-            using var command = new NpgsqlCommand(updateQuery, connection)
-            {
-                CommandType = System.Data.CommandType.Text
-            };
-            command.Parameters.AddWithValue("orderId", orderDto.Id);
-            command.Parameters.AddWithValue("clientId", orderDto.ClientId);
-            command.Parameters.AddWithValue("created", orderDto.CreatedAt);
-            command.Parameters.AddWithValue("totalCost", orderDto.TotalCost);
-
-            return command.ExecuteNonQuery() == 1;
+            using var connection = CreateConnection();
+            return connection.Execute(sql, orderDto) == 1;
         }
 
         public int AddProductToOrder(OrderProductDto orderProductDto)
         {
-            var insertQuery = """
-                insert into "OrderProducts" ("OrderId", "ProductId", "Count", "Price")
-                values (@orderId, @productId, @count, @price)
-                returning "Id"
-                """;
-
-            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            using var connection = CreateConnection();
             connection.Open();
+            using var transaction = connection.BeginTransaction();
 
-            using var command = new NpgsqlCommand(insertQuery, connection)
+            try
             {
-                CommandType = System.Data.CommandType.Text
-            };
-            command.Parameters.AddWithValue("orderId", orderProductDto.OrderId);
-            command.Parameters.AddWithValue("productId", orderProductDto.ProductId);
-            command.Parameters.AddWithValue("count", orderProductDto.Count);
-            command.Parameters.AddWithValue("price", orderProductDto.Price);
+                // Блокируем строку товара - сериализуем проверку остатков по одному товару
+                var productExists = connection.ExecuteScalar<int?>(
+                    """select "Id" from "Products" where "Id" = @productId for update""",
+                    new { productId = orderProductDto.ProductId }, transaction);
 
-            return (int)command.ExecuteScalar()!;
+                if (productExists == null)
+                    throw new InvalidOperationException(
+                        $"Product {orderProductDto.ProductId} not found.");
+
+                // Текущий остаток = последняя запись в ProductCounts
+                var stock = GetCurrentStock(connection, transaction, orderProductDto.ProductId);
+
+                // Сколько этого товара уже в этом заказе
+                var alreadyInOrder = connection.ExecuteScalar<int>(
+                    """
+                    select coalesce(sum("Count"), 0)
+                    from "OrderProducts"
+                    where "OrderId" = @orderId and "ProductId" = @productId
+                    """,
+                    new { orderId = orderProductDto.OrderId, productId = orderProductDto.ProductId },
+                    transaction);
+
+                var requestedTotal = alreadyInOrder + orderProductDto.Count;
+                if (requestedTotal > stock)
+                {
+                    throw new InvalidOperationException(
+                        $"Insufficient stock for product {orderProductDto.ProductId}. " +
+                        $"Available: {stock}, already in order: {alreadyInOrder}, requested: {orderProductDto.Count}.");
+                }
+
+                var id = connection.ExecuteScalar<int>(
+                    """
+                    insert into "OrderProducts" ("OrderId", "ProductId", "Count", "Price")
+                    values (@OrderId, @ProductId, @Count, @Price)
+                    returning "Id"
+                    """,
+                    orderProductDto, transaction);
+
+                transaction.Commit();
+                return id;
+            }
+            catch
+            {
+                transaction.Rollback();
+                throw;
+            }
         }
 
         public bool UpdateOrderProduct(OrderProductDto orderProductDto)
         {
-            var updateQuery = """
-                update "OrderProducts"
-                set
-                    "ProductId" = @productId,
-                    "Count" = @count,
-                    "Price" = @price
-                where
-                    "Id" = @orderProductId
-                """;
-
-            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            using var connection = CreateConnection();
             connection.Open();
+            using var transaction = connection.BeginTransaction();
 
-            using var command = new NpgsqlCommand(updateQuery, connection)
+            try
             {
-                CommandType = System.Data.CommandType.Text
-            };
-            command.Parameters.AddWithValue("orderProductId", orderProductDto.Id);
-            command.Parameters.AddWithValue("productId", orderProductDto.ProductId);
-            command.Parameters.AddWithValue("count", orderProductDto.Count);
-            command.Parameters.AddWithValue("price", orderProductDto.Price);
+                var existing = connection.QuerySingleOrDefault<OrderProductDto>(
+                    """select "Id", "OrderId", "ProductId", "Count", "Price" from "OrderProducts" where "Id" = @Id""",
+                    new { orderProductDto.Id }, transaction);
 
-            return command.ExecuteNonQuery() == 1;
+                if (existing == null)
+                {
+                    transaction.Rollback();
+                    return false;
+                }
+
+                // Если количество увеличивается - проверяем остаток
+                if (orderProductDto.Count > existing.Count)
+                {
+                    var stock = GetCurrentStock(connection, transaction, orderProductDto.ProductId);
+                    var alreadyInOrder = connection.ExecuteScalar<int>(
+                        """
+                        select coalesce(sum("Count"), 0)
+                        from "OrderProducts"
+                        where "OrderId" = @orderId and "ProductId" = @productId and "Id" <> @currentId
+                        """,
+                        new
+                        {
+                            orderId = orderProductDto.OrderId,
+                            productId = orderProductDto.ProductId,
+                            currentId = orderProductDto.Id,
+                        },
+                        transaction);
+
+                    if (alreadyInOrder + orderProductDto.Count > stock)
+                    {
+                        throw new InvalidOperationException(
+                            $"Insufficient stock for product {orderProductDto.ProductId}. " +
+                            $"Available: {stock}, in order: {alreadyInOrder}, requested: {orderProductDto.Count}.");
+                    }
+                }
+
+                connection.Execute(
+                    """
+                    update "OrderProducts"
+                    set "ProductId" = @ProductId, "Count" = @Count, "Price" = @Price
+                    where "Id" = @Id
+                    """,
+                    orderProductDto, transaction);
+
+                transaction.Commit();
+                return true;
+            }
+            catch
+            {
+                transaction.Rollback();
+                throw;
+            }
         }
 
         public bool DeleteOrderProduct(int orderProductId)
         {
-            var deleteQuery = """
-                delete from "OrderProducts"
-                where "Id" = @orderProductId
-                """;
+            const string sql = """delete from "OrderProducts" where "Id" = @orderProductId""";
 
-            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
-            connection.Open();
-
-            using var command = new NpgsqlCommand(deleteQuery, connection)
-            {
-                CommandType = System.Data.CommandType.Text
-            };
-            command.Parameters.AddWithValue("orderProductId", orderProductId);
-
-            return command.ExecuteNonQuery() == 1;
+            using var connection = CreateConnection();
+            return connection.Execute(sql, new { orderProductId }) == 1;
         }
 
         public int AddOrderStatus(OrderStatusDto orderStatusDto)
         {
             if (orderStatusDto.Status == null)
-            {
                 throw new ArgumentException("Status must be set", nameof(orderStatusDto));
-            }
 
-            var insertQuery = """
-                insert into "OrderStatuses" ("OrderId", "StatusId", "Date")
-                values (@orderId, @statusId, @date)
-                returning "Id"
-                """;
-
-            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
+            using var connection = CreateConnection();
             connection.Open();
+            using var transaction = connection.BeginTransaction();
 
-            using var command = new NpgsqlCommand(insertQuery, connection)
+            try
             {
-                CommandType = System.Data.CommandType.Text
-            };
-            command.Parameters.AddWithValue("orderId", orderStatusDto.OrderId);
-            command.Parameters.AddWithValue("statusId", orderStatusDto.Status.Id);
-            command.Parameters.AddWithValue("date", orderStatusDto.Date);
+                // При переходе в статус "Created" перепроверяем все товары заказа
+                if (orderStatusDto.Status.StatusValue == OrderStatusEnum.Created)
+                {
+                    ValidateOrderStock(connection, transaction, orderStatusDto.OrderId);
+                }
 
-            return (int)command.ExecuteScalar()!;
+                var id = connection.ExecuteScalar<int>(
+                    """
+                    insert into "OrderStatuses" ("OrderId", "StatusId", "Date")
+                    values (@OrderId, @StatusId, @Date)
+                    returning "Id"
+                    """,
+                    new
+                    {
+                        orderStatusDto.OrderId,
+                        StatusId = orderStatusDto.Status.Id,
+                        orderStatusDto.Date,
+                    },
+                    transaction);
+
+                transaction.Commit();
+                return id;
+            }
+            catch
+            {
+                transaction.Rollback();
+                throw;
+            }
         }
 
         public OrderDto GetOrder(int orderId)
         {
-            var orders = LoadOrders("""
-                select
-                    o."Id",
-                    o."Created",
-                    o."TotalCost",
-                    c."Id",
-                    c."Login",
-                    c."FirstName",
-                    c."LastName",
-                    c."Address"
-                from
-                    "Orders" o
-                    join "Clients" c on o."ClientId" = c."Id"
-                where
-                    o."Id" = @orderId
-                """, ("orderId", orderId));
-
-            return orders.FirstOrDefault()!;
+            using var connection = CreateConnection();
+            return LoadOrders(connection,
+                whereSql: """where o."Id" = @orderId""",
+                parameters: new { orderId }).FirstOrDefault()!;
         }
 
         public IEnumerable<OrderDto> GetOrdersByClientId(int clientId)
         {
-            return LoadOrders("""
-                select
-                    o."Id",
-                    o."Created",
-                    o."TotalCost",
-                    c."Id",
-                    c."Login",
-                    c."FirstName",
-                    c."LastName",
-                    c."Address"
-                from
-                    "Orders" o
-                    join "Clients" c on o."ClientId" = c."Id"
-                where
-                    o."ClientId" = @clientId
-                order by o."Id"
-                """, ("clientId", clientId));
+            using var connection = CreateConnection();
+            return LoadOrders(connection,
+                whereSql: """where o."ClientId" = @clientId""",
+                parameters: new { clientId });
         }
 
-        private List<OrderDto> LoadOrders(string query, params (string Name, object Value)[] parameters)
+        private static int GetCurrentStock(NpgsqlConnection connection, NpgsqlTransaction transaction, int productId)
         {
-            using var connection = new NpgsqlConnection(ConnectionStringFactory.GetConnectionString());
-            connection.Open();
+            return connection.ExecuteScalar<int>(
+                """
+                select coalesce(
+                    (select "Count" from "ProductCounts"
+                     where "ProductId" = @productId
+                     order by "Id" desc
+                     limit 1), 0)
+                """,
+                new { productId }, transaction);
+        }
 
-            var orders = new List<OrderDto>();
+        private static void ValidateOrderStock(NpgsqlConnection connection, NpgsqlTransaction transaction, int orderId)
+        {
+            var products = connection.Query<OrderProductDto>(
+                """
+                select "Id", "OrderId", "ProductId", "Count", "Price"
+                from "OrderProducts"
+                where "OrderId" = @orderId
+                """,
+                new { orderId }, transaction).ToList();
 
-            using (var command = new NpgsqlCommand(query, connection)
+            foreach (var op in products)
             {
-                CommandType = System.Data.CommandType.Text
-            })
-            {
-                foreach (var (name, value) in parameters)
+                var stock = GetCurrentStock(connection, transaction, op.ProductId);
+                if (op.Count > stock)
                 {
-                    command.Parameters.AddWithValue(name, value);
-                }
-
-                using var reader = command.ExecuteReader();
-                while (reader.Read())
-                {
-                    orders.Add(new OrderDto
-                    {
-                        Id = reader.GetInt32(0),
-                        CreatedAt = reader.GetDateTime(1).ToLocalTime(),
-                        TotalCost = reader.GetDecimal(2),
-                        ClientId = reader.GetInt32(3),
-                        Client = new ClientDto
-                        {
-                            Id = reader.GetInt32(3),
-                            Login = reader.GetString(4),
-                            FirstName = reader.GetString(5),
-                            LastName = reader.GetString(6),
-                            Address = reader.GetString(7),
-                        },
-                        Products = new List<OrderProductDto>(),
-                        Statuses = new List<OrderStatusDto>(),
-                    });
+                    throw new InvalidOperationException(
+                        $"Insufficient stock for product {op.ProductId}. " +
+                        $"Available: {stock}, in order: {op.Count}.");
                 }
             }
+        }
+
+        private static List<OrderDto> LoadOrders(
+            NpgsqlConnection connection,
+            string whereSql,
+            object parameters)
+        {
+            var ordersQuery = $"""
+                select
+                    o."Id", o."Created", o."TotalCost",
+                    c."Id" as "ClientId", c."Login", c."FirstName", c."LastName", c."Address"
+                from "Orders" o
+                join "Clients" c on o."ClientId" = c."Id"
+                {whereSql}
+                order by o."Id"
+                """;
+
+            var orders = connection.Query<OrderDto, ClientDto, OrderDto>(
+                ordersQuery,
+                (order, client) =>
+                {
+                    order.ClientId = client.Id;
+                    order.Client = client;
+                    return order;
+                },
+                parameters,
+                splitOn: "ClientId").ToList();
 
             if (orders.Count == 0)
-            {
                 return orders;
-            }
 
             var orderIds = orders.Select(o => o.Id).ToArray();
 
-            var productsByOrder = LoadOrderProducts(orderIds, connection);
-            var statusesByOrder = LoadOrderStatuses(orderIds, connection);
+            var productsByOrder = LoadOrderProducts(connection, orderIds);
+            var statusesByOrder = LoadOrderStatuses(connection, orderIds);
 
             foreach (var order in orders)
             {
-                if (productsByOrder.TryGetValue(order.Id, out var products))
-                {
-                    order.Products = products;
-                }
-
-                if (statusesByOrder.TryGetValue(order.Id, out var statuses))
-                {
-                    order.Statuses = statuses;
-                }
+                order.Products = productsByOrder.GetValueOrDefault(order.Id, new List<OrderProductDto>());
+                order.Statuses = statusesByOrder.GetValueOrDefault(order.Id, new List<OrderStatusDto>());
             }
 
             return orders;
         }
 
-        private static Dictionary<int, List<OrderProductDto>> LoadOrderProducts(int[] orderIds, NpgsqlConnection connection)
+        private static Dictionary<int, List<OrderProductDto>> LoadOrderProducts(
+            NpgsqlConnection connection, int[] orderIds)
         {
-            var productsQuery = """
+            var rows = connection.Query<OrderProductRow>(
+                """
                 select
-                    op."Id",
+                    op."Id" as "OrderProductId",
                     op."OrderId",
                     op."ProductId",
                     op."Count",
                     op."Price",
-                    p."Id",
-                    p."Name",
-                    p."Description",
-                    c."Id",
-                    c."Name"
-                from
-                    "OrderProducts" op
-                    join "Products" p on op."ProductId" = p."Id"
-                    join "Categories" c on p."CategoryId" = c."Id"
-                where
-                    op."OrderId" = any(@orderIds)
+                    p."Name" as "ProductName",
+                    p."Description" as "ProductDescription",
+                    c."Id" as "CategoryId",
+                    c."Name" as "CategoryName"
+                from "OrderProducts" op
+                join "Products" p on op."ProductId" = p."Id"
+                join "Categories" c on p."CategoryId" = c."Id"
+                where op."OrderId" = any(@orderIds)
                 order by op."Id"
-                """;
+                """,
+                new { orderIds }).ToList();
 
-            var result = new Dictionary<int, List<OrderProductDto>>();
-
-            using var command = new NpgsqlCommand(productsQuery, connection)
-            {
-                CommandType = System.Data.CommandType.Text
-            };
-            command.Parameters.AddWithValue("orderIds", orderIds);
-
-            using var reader = command.ExecuteReader();
-            while (reader.Read())
-            {
-                var orderId = reader.GetInt32(1);
-                var dto = new OrderProductDto
+            return rows.GroupBy(r => r.OrderId).ToDictionary(
+                g => g.Key,
+                g => g.Select(r => new OrderProductDto
                 {
-                    Id = reader.GetInt32(0),
-                    OrderId = orderId,
-                    ProductId = reader.GetInt32(2),
-                    Count = reader.GetInt32(3),
-                    Price = reader.GetDecimal(4),
+                    Id = r.OrderProductId,
+                    OrderId = r.OrderId,
+                    ProductId = r.ProductId,
+                    Count = r.Count,
+                    Price = r.Price,
                     Product = new ProductDto
                     {
-                        Id = reader.GetInt32(5),
-                        Name = reader.GetString(6),
-                        Description = reader.GetString(7),
+                        Id = r.ProductId,
+                        Name = r.ProductName,
+                        Description = r.ProductDescription,
                         Category = new ProductCategoryDto
                         {
-                            Id = reader.GetInt32(8),
-                            CategoryName = reader.GetString(9),
+                            Id = r.CategoryId,
+                            CategoryName = r.CategoryName,
                         },
                         Prices = new List<ProductPriceDto>(),
                         Counts = new List<ProductCountDto>(),
-                    }
-                };
-
-                if (!result.TryGetValue(orderId, out var list))
-                {
-                    list = new List<OrderProductDto>();
-                    result[orderId] = list;
-                }
-
-                list.Add(dto);
-            }
-
-            return result;
+                    },
+                }).ToList());
         }
 
-        private static Dictionary<int, List<OrderStatusDto>> LoadOrderStatuses(int[] orderIds, NpgsqlConnection connection)
+        private static Dictionary<int, List<OrderStatusDto>> LoadOrderStatuses(
+            NpgsqlConnection connection, int[] orderIds)
         {
-            var statusesQuery = """
+            var rows = connection.Query<OrderStatusRow>(
+                """
                 select
                     os."Id",
                     os."OrderId",
                     os."Date",
-                    s."Id",
+                    s."Id" as "StatusId",
                     s."StatusText",
                     s."StatusValue"
-                from
-                    "OrderStatuses" os
-                    join "Statuses" s on os."StatusId" = s."Id"
-                where
-                    os."OrderId" = any(@orderIds)
+                from "OrderStatuses" os
+                join "Statuses" s on os."StatusId" = s."Id"
+                where os."OrderId" = any(@orderIds)
                 order by os."Id"
-                """;
+                """,
+                new { orderIds }).ToList();
 
-            var result = new Dictionary<int, List<OrderStatusDto>>();
-
-            using var command = new NpgsqlCommand(statusesQuery, connection)
-            {
-                CommandType = System.Data.CommandType.Text
-            };
-            command.Parameters.AddWithValue("orderIds", orderIds);
-
-            using var reader = command.ExecuteReader();
-            while (reader.Read())
-            {
-                var orderId = reader.GetInt32(1);
-                var dto = new OrderStatusDto
+            return rows.GroupBy(r => r.OrderId).ToDictionary(
+                g => g.Key,
+                g => g.Select(r => new OrderStatusDto
                 {
-                    Id = reader.GetInt32(0),
-                    OrderId = orderId,
-                    Date = reader.GetDateTime(2).ToLocalTime(),
+                    Id = r.Id,
+                    OrderId = r.OrderId,
+                    Date = r.Date,
                     Status = new StatusDto
                     {
-                        Id = reader.GetInt32(3),
-                        StatusText = reader.GetString(4),
-                        StatusValue = (OrderStatusEnum)reader.GetInt32(5),
-                    }
-                };
+                        Id = r.StatusId,
+                        StatusText = r.StatusText,
+                        StatusValue = r.StatusValue,
+                    },
+                }).ToList());
+        }
 
-                if (!result.TryGetValue(orderId, out var list))
-                {
-                    list = new List<OrderStatusDto>();
-                    result[orderId] = list;
-                }
+        private class OrderProductRow
+        {
+            public int OrderProductId { get; set; }
+            public int OrderId { get; set; }
+            public int ProductId { get; set; }
+            public int Count { get; set; }
+            public decimal Price { get; set; }
+            public string ProductName { get; set; } = null!;
+            public string ProductDescription { get; set; } = null!;
+            public int CategoryId { get; set; }
+            public string CategoryName { get; set; } = null!;
+        }
 
-                list.Add(dto);
-            }
-
-            return result;
+        private class OrderStatusRow
+        {
+            public int Id { get; set; }
+            public int OrderId { get; set; }
+            public DateTime Date { get; set; }
+            public int StatusId { get; set; }
+            public string StatusText { get; set; } = null!;
+            public OrderStatusEnum StatusValue { get; set; }
         }
     }
 }
