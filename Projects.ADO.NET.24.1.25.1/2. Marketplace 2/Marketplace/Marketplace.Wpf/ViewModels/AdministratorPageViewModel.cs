@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Text;
 using Marketplace.Common.BusinessModels;
 using Marketplace.Common.Contracts.Services;
+using Marketplace.DataAccess.EF.DataContext;
 using Marketplace.Wpf.Models;
 using Marketplace.Wpf.Views;
 using Marketplace.Wpf.ViewServices;
@@ -50,17 +51,22 @@ namespace Marketplace.Wpf.ViewModels
         {
             get
             {
-                if (_applicationData == null || _applicationData.Administrator == null) return new ObservableCollection<ProductModel>();
-                var products = _productAdministratorService.GetByOwner(_applicationData.Administrator.Id).Select(p =>
-                {
-                    return new ProductModel
+                if (_applicationData?.Administrator == null)
+                    return new ObservableCollection<ProductModel>();
+
+                var ownerId = _applicationData.Administrator.Id;
+                using var context = new MarketplaceContext();
+                var rows = context.ProductAdministrators.Where(p => p.AdministratorId == ownerId).ToList();
+                var products = rows
+                    .Select(p => new ProductModel
                     {
                         Product = _productService.GetProductById(p.ProductId),
                         Administrator = _administratorService.GetById(p.AdministratorId),
                         Date = p.Date,
                         Id = p.Id,
-                    };
-                }).ToList();
+                    })
+                    .ToList();
+
                 return new ObservableCollection<ProductModel>(products);
             }
         }

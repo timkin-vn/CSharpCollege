@@ -1,6 +1,8 @@
 ﻿using Marketplace.Business.Services;
 using Marketplace.Common.Contracts.Repositories;
 using Marketplace.Common.Contracts.Services;
+using Marketplace.DataAccess.EF.DataContext;
+using Marketplace.DataAccess.EF.Repositories;
 using Marketplace.DataAccess.Repositories;
 using Marketplace.Wpf.ViewModels;
 using Marketplace.Wpf.Views;
@@ -28,17 +30,18 @@ namespace Marketplace.Wpf
 
         private void ConfigureServices(IServiceCollection services)
         {
-            services.AddSingleton<IClientRepository, ClientRepository>();
-            services.AddSingleton<IProductRepository, ProductRepository>();
-            services.AddSingleton<IOrderRepository, OrderRepository>();
-            services.AddSingleton<IAdministratorRepository, AdministratorRepository>();
-            services.AddSingleton<IProductAdministratorRepository, ProductAdministratorRepository>();
+            services.AddDbContext<MarketplaceContext>();
+            services.AddSingleton<IClientRepository, ClientRepositoryEF>();
+            services.AddSingleton<IProductRepository, ProductRepositoryEF>();
+            services.AddSingleton<IOrderRepository, OrderRepositoryEF>();
+            services.AddSingleton<IAdministratorRepository, AdministratorRepositoryEF>();
+            services.AddSingleton<IProductAdministratorRepository, ProductAdministratorRepositoryEF>();
 
-            services.AddSingleton<IClientService, ClientService>();
-            services.AddSingleton<IProductService, ProductService>();
-            services.AddSingleton<IOrderService, OrderService>();
-            services.AddSingleton<IAdministratorService, AdministratorService>();
-            services.AddSingleton<IProductAdministratorService, ProductAdministratorService>();
+            services.AddScoped<IClientService, ClientService>();
+            services.AddScoped<IProductService, ProductService>();
+            services.AddScoped<IOrderService, OrderService>();
+            services.AddScoped<IAdministratorService, AdministratorService>();
+            services.AddScoped<IProductAdministratorService, ProductAdministratorService>();
 
             services.AddSingleton<MainWindow>();
             services.AddSingleton<OrderWindow>();

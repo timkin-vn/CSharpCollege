@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Marketplace.DataAccess.EF.DataContext
 {
-    public class CranberriesContext : DbContext
+    public class MarketplaceContext : DbContext
     {
         public DbSet<Client> Clients { get; set; }
 
@@ -28,6 +28,9 @@ namespace Marketplace.DataAccess.EF.DataContext
         public DbSet<OrderStatus> OrderStatuses { get; set; }
 
         public DbSet<Status> Statuses { get; set; }
+        public DbSet<Administrator> Administrators { get; set; }
+
+        public DbSet<ProductAdministrator> ProductAdministrators { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -42,9 +45,28 @@ namespace Marketplace.DataAccess.EF.DataContext
         }
         private void Seed(DbContext dbContext, bool _)
         {
-            var context = (CranberriesContext)dbContext;
+            var context = (MarketplaceContext)dbContext;
             var statuses = Enum.GetValues<OrderStatusEnum>();
+            var categoryNames = new[]
+            {
+                "Мобильные телефоны",
+                "Ноутбуки",
+                "Телевизоры",
+                "Холодильники",
+                "Кондиционеры",
+                "Наушники",
+            };
 
+            foreach (var categoryName in categoryNames)
+            {
+                if (context.Categories.FirstOrDefault(pc => pc.CategoryName == categoryName) != null)
+                {
+                    continue;
+                }
+
+                context.Categories.Add(new ProductCategory { CategoryName = categoryName, });
+            }
+            context.SaveChanges();
             foreach (var status in statuses)
             {
                 var gotStatus = context.Statuses.FirstOrDefault(s => s.Value == (int)status);

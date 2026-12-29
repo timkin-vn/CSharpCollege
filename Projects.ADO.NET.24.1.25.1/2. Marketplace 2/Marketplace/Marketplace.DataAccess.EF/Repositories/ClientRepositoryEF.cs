@@ -12,7 +12,7 @@ namespace Marketplace.DataAccess.EF.Repositories
     {
         public int Create(ClientDto clientDto)
         {
-            using (var context = new CranberriesContext())
+            using (var context = new MarketplaceContext())
             {
                 var client = FromDto(clientDto);
                 context.Clients.Add(client);
@@ -24,7 +24,7 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public bool Delete(int clientId)
         {
-            using (var context = new CranberriesContext())
+            using (var context = new MarketplaceContext())
             {
                 var client = context.Clients.FirstOrDefault(c => c.Id == clientId);
                 if (client == null)
@@ -41,7 +41,7 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public IEnumerable<ClientDto> GetAll()
         {
-            using (var context = new CranberriesContext())
+            using (var context = new MarketplaceContext())
             {
                 return context.Clients.Select(ToDto).ToList();
             }
@@ -49,7 +49,7 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public ClientDto GetById(int clientId)
         {
-            using (var context = new CranberriesContext())
+            using (var context = new MarketplaceContext())
             {
                 return ToDto(context.Clients.FirstOrDefault(c => c.Id == clientId));
             }
@@ -57,7 +57,7 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public ClientDto GetByLogin(string clientLogin)
         {
-            using (var context = new CranberriesContext())
+            using (var context = new MarketplaceContext())
             {
                 return ToDto(context.Clients.FirstOrDefault(c => c.Login == clientLogin));
             }
@@ -65,7 +65,7 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public bool Update(ClientDto clientDto)
         {
-            using (var context = new CranberriesContext())
+            using (var context = new MarketplaceContext())
             {
                 var client = context.Clients.FirstOrDefault(c => c.Id == clientDto.Id);
                 if (client == null)

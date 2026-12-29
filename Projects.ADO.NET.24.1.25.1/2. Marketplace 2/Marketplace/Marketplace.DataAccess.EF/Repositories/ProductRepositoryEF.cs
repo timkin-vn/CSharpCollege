@@ -13,7 +13,7 @@ namespace Marketplace.DataAccess.EF.Repositories
     {
         public bool AddProductCount(ProductCountDto productCountDto)
         {
-            using var context = new CranberriesContext();
+            using var context = new MarketplaceContext();
             context.ProductCounts.Add(FromDto(productCountDto));
             return context.SaveChanges() > 0;
         }
@@ -29,7 +29,7 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public bool AddProductPrice(ProductPriceDto productPriceDto)
         {
-            using var context = new CranberriesContext();
+            using var context = new MarketplaceContext();
             var entity = new ProductPrice
             {
                 ProductId = productPriceDto.ProductId,
@@ -42,7 +42,7 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public ProductCategoryDto CreateCategory(ProductCategoryDto category)
         {
-            using var context = new CranberriesContext();
+            using var context = new MarketplaceContext();
             var entity = new ProductCategory
             {
                 CategoryName = category.CategoryName
@@ -54,7 +54,7 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public int CreateProduct(ProductDto productDto)
         {
-            using (var context = new CranberriesContext())
+            using (var context = new MarketplaceContext())
             {
                 var newProduct = FromDto(productDto);
                 context.Products.Add(newProduct);
@@ -66,7 +66,7 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public bool DeleteProduct(int productId)
         {
-            using var context = new CranberriesContext();
+            using var context = new MarketplaceContext();
             var product = context.Products.FirstOrDefault(p => p.Id == productId);
             if (product == null) return false;
             context.Products.Remove(product);
@@ -76,7 +76,7 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public IEnumerable<ProductCategoryDto> GetAllCategories()
         {
-            using (var context = new CranberriesContext())
+            using (var context = new MarketplaceContext())
             {
                 return context.Categories.OrderBy(pc => pc.CategoryName).Select(ToDto).ToList();
             }
@@ -84,27 +84,49 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public IEnumerable<ProductDto> GetAllProducts()
         {
-            using var context = new CranberriesContext();
-            var query = from p in context.Products
-                        join c in context.Categories on p.CategoryId equals c.Id
-                        select new
-                        {
-                            Product = p,
-                            Category = c
-                        };
-            var result = query.Select(pc => ToDto(pc.Product, pc.Category)).ToList();
-            if (result == null) return null;
-            foreach(var item in result)
+            using var context = new MarketplaceContext();
+
+            // 1. Товары + категории — один запрос
+            var products = (from p in context.Products
+                            join c in context.Categories on p.CategoryId equals c.Id
+                            select new { Product = p, Category = c })
+                           .AsEnumerable()                       // граница EF → клиентский код
+                           .Select(pc => ToDto(pc.Product, pc.Category))
+                           .ToList();
+
+            if (products.Count == 0)
+                return products;                                 // ToList() не даёт null
+
+            // 2. Counts и Prices — по одному запросу на таблицу, только для этих товаров
+            var productIds = products.Select(p => p.Id).ToList();
+
+            var countsByProduct = context.ProductCounts
+                .Where(pc => productIds.Contains(pc.ProductId))
+                .AsEnumerable()
+                .Select(ToDto)
+                .GroupBy(pc => pc.ProductId)
+                .ToDictionary(g => g.Key, g => g.ToList());
+
+            var pricesByProduct = context.ProductPrices
+                .Where(pp => productIds.Contains(pp.ProductId))
+                .AsEnumerable()
+                .Select(ToDto)
+                .GroupBy(pp => pp.ProductId)
+                .ToDictionary(g => g.Key, g => g.ToList());
+
+            // 3. Присваиваем — без единого лишнего запроса
+            foreach (var item in products)
             {
-                item.Counts = context.ProductCounts.Select(ToDto).ToList();
-                item.Prices = context.ProductPrices.Select(ToDto).ToList();
+                item.Counts = countsByProduct.TryGetValue(item.Id, out var c) ? c : new List<ProductCountDto>();
+                item.Prices = pricesByProduct.TryGetValue(item.Id, out var p) ? p : new List<ProductPriceDto>();
             }
-            return result;
+
+            return products;
         }
 
         public ProductDto GetProductById(int productId)
         {
-            using (var context = new CranberriesContext())
+            using (var context = new MarketplaceContext())
             {
                 //var product = context.Products.Include(p => p.Category).FirstOrDefault(p => p.Id == productId);
                 //return ToDto(product, product.Category);
@@ -129,7 +151,7 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public IEnumerable<ProductDto> GetProductsByCategory(int categoryId)
         {
-            using var context = new CranberriesContext();
+            using var context = new MarketplaceContext();
             var query = from p in context.Products
                         join c in context.Categories on p.CategoryId equals c.Id
                         where p.CategoryId == categoryId
@@ -150,7 +172,7 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public ProductCategoryDto UpdateCategory(ProductCategoryDto category)
         {
-            using var context = new CranberriesContext();
+            using var context = new MarketplaceContext();
             var entity = context.Categories.Find(category.Id);
             if (entity == null) return null;
             entity.CategoryName = category.CategoryName;
@@ -160,7 +182,7 @@ namespace Marketplace.DataAccess.EF.Repositories
 
         public bool UpdateProduct(ProductDto productDto)
         {
-            using var context = new CranberriesContext();
+            using var context = new MarketplaceContext();
             var entity = context.Products.Find(productDto.Id);
             if(entity == null) return false;
             entity.Name = productDto.Name;
